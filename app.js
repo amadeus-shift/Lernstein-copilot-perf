@@ -884,7 +884,7 @@ function renderMatching() {
   if (matchData.matched.size === matchData.pairs.length) {
     hasAnswered = true;
     countRoundResult(true);
-    matchData.pairs.forEach((pair) => recordResult(pair.gem, true));
+    recordResult(currentGem, true);
     showFeedback(translationsFor("allMatched"), "correct");
     ui.next.hidden = false;
   }
