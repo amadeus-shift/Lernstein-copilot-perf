@@ -659,7 +659,7 @@ function applyLanguage() {
 function setTheme() {
   document.documentElement.dataset.theme = state.theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor.content = state.theme === "dark" ? "#1f281e" : "#f5f1e4";
+  themeColor.content = state.theme === "dark" ? "#172626" : "#edf3ef";
   applyLanguage();
 }
 
@@ -1106,8 +1106,9 @@ function renderSpecimen() {
   renderCrystalSystem(currentGem);
   ui.source.href = currentGem.source[state.language];
   ui.source.hidden = false;
-  ui.bookmark.setAttribute("aria-pressed", String(state.markedStones.includes(currentGem.id)));
-  ui.bookmark.firstElementChild.textContent = state.markedStones.includes(currentGem.id) ? "★" : "☆";
+  const isMarked = state.markedStones.includes(currentGem.id);
+  ui.bookmark.setAttribute("aria-pressed", String(isMarked));
+  ui.bookmark.classList.toggle("is-marked", isMarked);
   ui.sequence.textContent = `${Math.max(1, sessionNumber)} / ${roundLength}`;
 }
 
@@ -1286,6 +1287,7 @@ function completeAnswer(userAnswer) {
   const expected = expectedForCurrent();
   const correct = answersMatch(userAnswer, expected);
   hasAnswered = true;
+  if (state.mode === "choice") markChoiceFeedback(userAnswer, expected);
   countRoundResult(correct);
   recordResult(currentGem, correct);
   showFeedback(
@@ -1295,6 +1297,17 @@ function completeAnswer(userAnswer) {
   ui.next.hidden = false;
   disableCurrentControls();
   renderProgress();
+}
+
+function markChoiceFeedback(userAnswer, expected) {
+  const selectedAnswer = normalizeAnswer(userAnswer);
+  ui.answerArea.querySelectorAll(".choice-option").forEach((button) => {
+    const value = button.dataset.answerValue || "";
+    const isCorrect = answersMatch(value, expected);
+    const isSelected = normalizeAnswer(value) === selectedAnswer;
+    button.classList.toggle("is-correct", isCorrect);
+    button.classList.toggle("is-incorrect", isSelected && !isCorrect);
+  });
 }
 
 function disableCurrentControls() {
@@ -1347,6 +1360,7 @@ function renderChoices() {
     const letter = createElement("span", "option-letter", letters[index]);
     letter.setAttribute("aria-hidden", "true");
     const label = createElement("span", "", displayValue(value));
+    button.dataset.answerValue = displayValue(value);
     button.append(letter, label);
     button.addEventListener("click", () => completeAnswer(displayValue(value)));
     list.append(button);
@@ -1428,7 +1442,7 @@ function renderMatching() {
     button.addEventListener("click", () => selectMatch("left", pair.gem.id));
     left.append(button);
   }
-  for (const pair of rightOrder) {
+  for (const [index, pair] of rightOrder.entries()) {
     const button = createElement("button", "match-option");
     button.type = "button";
     button.dataset.side = "right";
@@ -1442,7 +1456,7 @@ function renderMatching() {
     } else {
       const image = createElement("img", "match-image");
       image.src = pair.gem.image;
-      image.alt = "";
+      image.alt = `${translationsFor("displayPair")} ${index + 1}`;
       image.loading = "lazy";
       button.append(image);
     }

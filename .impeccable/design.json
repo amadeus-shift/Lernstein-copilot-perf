@@ -7,20 +7,20 @@
       "mineral-paper": {
         "role": "neutral",
         "displayName": "Cool Mineral Paper",
-        "canonical": "#edf3f2",
-        "tonalRamp": ["#142323", "#263938", "#405452", "#5b706d", "#7d918d", "#a4b4af", "#c8d3cf", "#edf3f2"]
+        "canonical": "#edf3ef",
+        "tonalRamp": ["#142323", "#263938", "#405452", "#5b706d", "#7d918d", "#a4b4af", "#c8d3cf", "#edf3ef"]
       },
       "measured-teal": {
         "role": "primary",
         "displayName": "Measured Teal",
-        "canonical": "#176f67",
+        "canonical": "#5c9d79",
         "tonalRamp": ["#083632", "#0c544f", "#176f67", "#38887c", "#62a498", "#91c0b5", "#c0dbd4", "#edf6f3"]
       },
       "deep-ink": {
         "role": "neutral",
         "displayName": "Deep Mineral Ink",
-        "canonical": "#172f32",
-        "tonalRamp": ["#101b1c", "#172f32", "#2d4445", "#485c5d", "#657778", "#899a99", "#b2beb9", "#edf3f2"]
+        "canonical": "#203433",
+        "tonalRamp": ["#101b1c", "#203433", "#2d4445", "#485c5d", "#657778", "#899a99", "#b2beb9", "#edf3ef"]
       }
     },
     "typographyMeta": {
@@ -60,15 +60,15 @@
       "refersTo": "button-primary",
       "description": "A decisive action for checking an answer or moving to the next specimen.",
       "html": "<button class=\"ds-primary\">Check answer <span aria-hidden=\"true\">→</span></button>",
-      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 48px; padding: 10px 17px; border: 1px solid var(--accent-strong, #0c544f); border-radius: 0; background: var(--accent-strong, #0c544f); color: #fff; font: 700 13px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-primary:hover { background: #073f3b; } .ds-primary:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 48px; padding: 10px 17px; border: 1px solid var(--accent-strong, #176f67); border-radius: 12px; background: var(--accent-strong, #176f67); color: #fff; font: 700 13px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-primary:hover { background: #0c544f; } .ds-primary:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
     },
     {
       "name": "Practice Mode",
       "kind": "button",
       "refersTo": "button-mode-active",
-      "description": "A compact icon-and-label choice; the active state is precise rather than pill-shaped.",
+      "description": "A compact icon-and-label choice; the home practice selector uses a capsule so it reads as a route control.",
       "html": "<button class=\"ds-mode ds-mode-active\"><span aria-hidden=\"true\">Aa</span> Type answer</button>",
-      "css": ".ds-mode { min-height: 40px; padding: 7px 10px; border: 1px solid transparent; background: transparent; color: var(--muted, #4d6565); font: 650 12px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-mode-active { border-color: var(--rule, #a8b8b5); background: var(--surface, #f9fbf9); color: var(--accent-strong, #0c544f); } .ds-mode:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
+      "css": ".ds-mode { min-height: 40px; padding: 7px 10px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted, #526865); font: 650 12px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-mode-active { border-color: var(--rule, #a9beb7); background: var(--surface, #fafcf9); color: var(--accent-strong, #176f67); } .ds-mode:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
     },
     {
       "name": "Answer Field",
@@ -76,44 +76,45 @@
       "refersTo": "input-answer",
       "description": "A labeled, high-contrast field with enough height for touch and keyboard use.",
       "html": "<label class=\"ds-label\" for=\"ds-answer\">Your answer</label><input id=\"ds-answer\" class=\"ds-input\" placeholder=\"Type your answer …\">",
-      "css": ".ds-label { display: block; margin-bottom: 5px; color: var(--muted, #4d6565); font: 650 12px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-input { width: 100%; min-height: 49px; padding: 10px 13px; border: 1px solid var(--rule, #a8b8b5); border-radius: 0; background: var(--surface, #f9fbf9); color: var(--ink, #172f32); font: 400 15px/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-input:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
+      "css": ".ds-label { display: block; margin-bottom: 5px; color: var(--muted, #526865); font: 650 12px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-input { width: 100%; min-height: 49px; padding: 10px 13px; border: 1px solid var(--rule, #a9beb7); border-radius: 0; background: var(--surface, #fafcf9); color: var(--ink, #203433); font: 400 15px/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-input:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
     },
     {
       "name": "Learning Navigation",
       "kind": "nav",
       "refersTo": "learning-tab-active",
-      "description": "Three clearly named study areas with a thin active rule and an outlined glyph.",
+      "description": "Text-labeled study areas with a thin active rule and a restrained outlined glyph.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-tab ds-tab-active\" href=\"#names\"><span aria-hidden=\"true\">Aa</span> Names</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 8px; border-bottom: 1px solid var(--rule, #a8b8b5); } .ds-tab { min-height: 57px; display: inline-flex; align-items: center; gap: 10px; padding: 0 17px; border-bottom: 3px solid transparent; color: var(--muted, #4d6565); font: 650 14px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; text-decoration: none; } .ds-tab-active { border-bottom-color: var(--accent, #176f67); color: var(--ink, #172f32); } .ds-tab:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
+      "css": ".ds-nav { display: flex; gap: 8px; border-bottom: 1px solid var(--rule, #a9beb7); } .ds-tab { min-height: 57px; display: inline-flex; align-items: center; gap: 10px; padding: 0 17px; border-bottom: 3px solid transparent; color: var(--muted, #526865); font: 650 14px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; text-decoration: none; } .ds-tab-active { border-bottom-color: var(--accent, #5c9d79); color: var(--ink, #203433); } .ds-tab:focus-visible { outline: 3px solid #a34a10; outline-offset: 3px; }"
     },
     {
-      "name": "Specimen Measurement Field",
+      "name": "Specimen Evidence Field",
       "kind": "custom",
       "refersTo": "specimen-field",
-      "description": "A coordinate-marked surface for source photography or a faceted SVG.",
+      "description": "A neutral field for a complete source photograph or faceted fallback; the home specimen mount stays distinct from the map art.",
       "html": "<figure class=\"ds-specimen\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Faceted gemstone\"><path d=\"M50 5 83 21 96 48 82 82 50 95 18 82 4 48 17 21Z\" fill=\"#4b946d\" stroke=\"#fff\"/><path d=\"M17 21 31 42h38l14-21M31 42l19 53 19-53\" fill=\"none\" stroke=\"#fff\"/></svg><figcaption>Specimen 001</figcaption></figure>",
-      "css": ".ds-specimen { min-height: 250px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--rule, #a8b8b5); background-color: var(--paper, #edf3f2); background-image: linear-gradient(to right, rgb(41 80 78 / 7%) 1px, transparent 1px), linear-gradient(to bottom, rgb(41 80 78 / 7%) 1px, transparent 1px); background-size: 28px 28px; } .ds-specimen svg { width: min(60%, 220px); } .ds-specimen figcaption { color: var(--muted, #4d6565); font: 760 11px/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: .11em; text-transform: uppercase; }"
+      "css": ".ds-specimen { min-height: 250px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--rule-soft, #d2e0da); background-color: var(--paper, #edf3ef); } .ds-specimen img, .ds-specimen svg { width: min(84%, 480px); max-height: 84%; object-fit: contain; } .ds-specimen figcaption { color: var(--muted, #526865); font: 760 11px/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: .11em; text-transform: uppercase; }"
     }
   ],
   "narrative": {
-    "northStar": "The Mineral Study Station",
-    "overview": "Lernstein feels like a clear working surface for looking closely: a cool mineral-paper field, precise measurement marks, and one vivid specimen at a time. Simple diagrams carry real study information—color swatches and measured ranges—rather than acting as decoration. Source photography and a faceted vector fallback keep the object visible without relying on network-only media.\n\nThe interface encourages short, focused study. It makes the active question and its response obvious, then keeps the answer attached to its cited profile. Progress is local and useful, not a competitive reward system.",
+    "northStar": "The Mineral Field Atlas",
+    "overview": "Lernstein pairs a locally illustrated field expedition on the home surface with a precise mineral study station in each round. The map frames a bounded learning goal and daily route; the round leaves the scenery behind for one complete specimen, a clear question, a useful response, and its source facts. Specimen photos are never cropped, and mobile actions stay within thumb reach without covering the answer.\n\nShort, focused study remains the priority. Progress and collection feedback are local, gentle, and subordinate to learning.",
     "keyCharacteristics": [
-      "Cool, low-glare surfaces with deep green-blue ink.",
-      "Sharp, ruled forms and a faceted mineral silhouette.",
-      "Color and measurement graphics represent source facts.",
-      "Responsive learning controls keep text labels with their icons.",
-      "Light and dark themes use the same field-study structure."
+      "Cool mineral-paper surfaces, deep green-blue ink, and restrained teal actions.",
+      "A locally illustrated expedition map at home; an uncluttered evidence bench during study.",
+      "Complete specimen photography, with a faceted fallback only when a photo is unavailable.",
+      "Color swatches and property scales represent source facts.",
+      "Locally bundled MIT Tabler line icons remain paired with meaningful text labels.",
+      "Light and dark themes preserve the goal-to-feedback learning flow."
     ],
     "rules": [
       {
         "name": "The Evidence Color Rule",
-        "body": "Gemstone hues identify sourced color facts; teal identifies an action or a measured range.",
+        "body": "Gemstone hues identify sourced color facts; teal identifies actions and study structure.",
         "section": "colors"
       },
       {
         "name": "The Question First Rule",
-        "body": "Keep the prompt larger than its hint, and never let a decorative label compete with the task.",
+        "body": "Keep the prompt larger than its hint. Expedition framing belongs at home; the specimen and question own the round.",
         "section": "typography"
       }
     ],
@@ -122,11 +123,14 @@
       "Do link every specimen to its localized source profile.",
       "Do show unavailable facts as unavailable rather than filling gaps.",
       "Do keep all image and study paths local so they can be cached offline.",
-      "Do include text alongside every learning-mode icon."
+      "Do include text alongside every learning-mode icon.",
+      "Do contain, never crop, specimen images.",
+      "Do keep the expedition map on the home surface and out of the active round."
     ],
     "donts": [
       "Don't use a guessed geological formation or a color as if it were a verified fact.",
       "Don't turn the learning surface into a crowded game dashboard or competitive scoreboard.",
+      "Don't let map art obscure a specimen, caption, or answer control.",
       "Don't add decorative charts, gradients, or nested cards that distract from the active question."
     ]
   }

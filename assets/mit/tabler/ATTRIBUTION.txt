@@ -1,0 +1,5 @@
+Tabler Icons by Tabler contributors
+Source: https://github.com/tabler/tabler-icons
+License: MIT (see LICENSE)
+Revision: 219e486d52361e449e4c975256e16bb767e332a8
+Included icons: route, diamond, bookmark, check, circle-x

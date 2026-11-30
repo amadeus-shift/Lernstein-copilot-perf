@@ -23,7 +23,7 @@ Static, responsive PWA; no account or network dependency for study and progress.
 
 ## Direction and memorable moment
 
-A colorful, organic mineral expedition map replaces the settings-form feel. The home card should guide the learner from a chosen learning goal and practice mode to the specimen image and a clear start action, with the daily expedition immediately following that action. Keep the specimen image fully visible without cropping, and keep the primary action in the mobile thumb zone. Locally authored landform illustrations add atmosphere without competing with the real mineral photograph or study controls.
+The Mineral Field Atlas joins two complementary roles: the home surface uses a quiet, locally illustrated expedition map to frame the learner's chosen goal and daily route; the active round becomes a precise evidence bench with no map scenery. Keep goal, exercise mode, start action, daily expedition, and Steinbibliothek in a clear sequence. In every round the complete specimen stays above its question, with `object-fit: contain`; never crop it. Keep mobile continuation actions in the thumb zone without covering the answer. Bundle decorative art and MIT-licensed Tabler utility icons locally for offline use.
 
 ## Unresolved deployment detail
 

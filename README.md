@@ -24,6 +24,7 @@ Die aktuelle App-Version steht in `version.json` und wird in der Kopfzeile angez
 - `data/gemstones.json` ist der statische, von der Web-App offline lesbare Export derselben Einträge.
 - `assets/gems/` enthält lokale Bilder. Dateinamen basieren auf dem deutschen Eintragsnamen.
 - `assets/crystal-systems/` enthält sieben lokal gespeicherte Kristallform-Abbildungen aus den passenden Patrick-Voillot-Steckbriefen. In der Kristallsystem-Übung erscheinen sie mit Beispielstein und verlinkter Quelle; amorphe Stoffe erhalten bewusst keine erfundene Kristallform.
+- `assets/mit/tabler/` enthält lokal gebündelte Tabler-Icons für Navigation und Antwortfeedback. Tabler Icons stehen unter MIT-Lizenz; die Lizenz und Dateiattribution liegen im selben Ordner.
 - Die deutsche und englische Enzyklopädie sowie der direkte Steckbrief sind je Eintrag als Quelle verlinkt; auch die Bildquelle ist in der Datenbank vermerkt.
 - Der Importer speichert ausschließlich Angaben, die in den Steckbriefen belegt sind. Fehlende Werte bleiben leer. Die Quelle weist keine separate geologische Entstehung aus; dieses Feld bleibt daher ausdrücklich unbelegt statt ergänzt.
 - Bei manchen Mohs-Angaben nennt die Quelle `0.0` als obere Grenze. Da das kein gültiger Wert der Mohs-Skala ist, zeigt die App nur den vorhandenen Wert und markiert die Angabe als unvollständig.

@@ -1,18 +1,18 @@
 ---
 name: Lernstein
-description: A sourced mineral study station for short, offline practice.
+description: A mineral field atlas for short, source-led offline practice.
 colors:
-  mineral-paper: "#edf3f2"
-  specimen-surface: "#f9fbf9"
-  field-surface: "#e1e9e7"
-  deep-ink: "#172f32"
-  measured-teal: "#176f67"
-  deep-teal: "#0c544f"
-  muted-ink: "#4d6565"
-  measurement-rule: "#a8b8b5"
-  dark-paper: "#152426"
-  dark-ink: "#e8f0ed"
-  dark-accent: "#97ddc7"
+  mineral-paper: "#edf3ef"
+  specimen-surface: "#fafcf9"
+  field-surface: "#e3ece7"
+  deep-ink: "#203433"
+  measured-teal: "#5c9d79"
+  deep-teal: "#176f67"
+  muted-ink: "#526865"
+  measurement-rule: "#a9beb7"
+  dark-paper: "#172626"
+  dark-ink: "#edf5f0"
+  dark-accent: "#89d6c6"
 typography:
   display:
     fontFamily: '"Avenir Next", Avenir, "Segoe UI", sans-serif'
@@ -33,12 +33,17 @@ typography:
 rounded:
   square: "0px"
   micro: "2px"
+  response: "10px"
+  action: "12px"
+  specimen-mount: "20px"
+  workbench: "22px"
+  pill: "999px"
   round: "50%"
 components:
   button-primary:
     backgroundColor: "{colors.deep-teal}"
     textColor: "#ffffff"
-    rounded: "{rounded.square}"
+    rounded: "{rounded.action}"
     padding: "10px 17px"
     height: "48px"
   input-answer:
@@ -50,7 +55,7 @@ components:
   button-mode-active:
     backgroundColor: "{colors.specimen-surface}"
     textColor: "{colors.deep-teal}"
-    rounded: "{rounded.square}"
+    rounded: "{rounded.pill}"
     padding: "7px 10px"
     height: "40px"
   learning-tab-active:
@@ -70,25 +75,26 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Mineral Study Station"**
+**Creative North Star: "The Mineral Field Atlas"**
 
-Lernstein feels like a clear working surface for looking closely: a cool mineral-paper field, precise measurement marks, and one vivid specimen at a time. Simple diagrams carry real study information—color swatches and measured ranges—rather than acting as decoration. Source photography and a faceted vector fallback keep the object visible without relying on network-only media.
+Lernstein pairs the invitation of a field expedition with the clarity of a mineral study station. The home surface uses a quiet, locally illustrated landscape to make a bounded learning goal feel like a route; the round itself leaves that scenery behind and becomes a precise evidence bench: one complete specimen, a clear question, a useful response, and its source facts. The map frames the journey but never competes with the mineral.
 
-The interface encourages short, focused study. It makes the active question and its response obvious, then keeps the answer attached to its cited profile. Progress is local and useful, not a competitive reward system.
+The interface supports short, focused practice on any screen. Photos stay fully visible, study controls retain clear labels, and mobile actions sit within thumb reach without covering the answer. Progress and collection feedback remain local, gentle, and subordinate to learning.
 
 **Key Characteristics:**
-- Cool, low-glare surfaces with deep green-blue ink.
-- Sharp, ruled forms and a faceted mineral silhouette.
-- Color and measurement graphics represent source facts.
-- Responsive learning controls keep text labels with their icons.
-- Light and dark themes use the same field-study structure.
+- Cool mineral-paper surfaces, deep green-blue ink, and a restrained teal action color.
+- A locally illustrated expedition map on the home surface; a clean, unillustrated evidence bench during a round.
+- Complete source photography, with no crop; a faceted fallback only when a photo is unavailable.
+- Color swatches and property scales represent source facts instead of decoration.
+- Tabler line icons are bundled locally under the MIT license; every icon that carries meaning retains a text label.
+- Light and dark themes keep the same goal → specimen → answer → feedback structure.
 
 ## Colors
 
 The palette pairs cool paper and dark ink with a single teal action color; gemstone hues appear only when they identify a source color.
 
 ### Primary
-- **Measured Teal** (`{colors.measured-teal}`): Active learning tabs, progress, and the range marker on a real scale.
+- **Measured Teal** (`{colors.measured-teal}`): Active learning tabs, progress, and specimen measurement marks.
 - **Deep Teal** (`{colors.deep-teal}`): Primary answer and next-step actions.
 
 ### Neutral
@@ -102,7 +108,7 @@ The palette pairs cool paper and dark ink with a single teal action color; gemst
 - **Dark Accent** (`{colors.dark-accent}`): Dark-theme active control color.
 
 ### Named Rules
-**The Evidence Color Rule.** Gemstone hues identify sourced color facts; teal identifies an action or a measured range.
+**The Evidence Color Rule.** Gemstone hues identify sourced color facts; teal identifies actions and study structure. Never use a decorative color as an unsupported mineral property.
 
 ## Typography
 
@@ -120,27 +126,27 @@ The palette pairs cool paper and dark ink with a single teal action color; gemst
 - **Label** (760, 9–12px, 1.5, tracked uppercase where used): Specimen index, scale labels, and metadata.
 
 ### Named Rules
-**The Question First Rule.** Keep the prompt larger than its hint, and never let a decorative label compete with the task.
+**The Question First Rule.** Keep the prompt larger than its hint, and never let a decorative label compete with the task. The expedition framing belongs to the home surface; the question and specimen own the round.
 
 ## Layout
 
-The app uses a centered fluid shell (up to 1440px) and a two-column specimen-and-question workbench on wide screens. The measured specimen field occupies the left side; answer controls and source link occupy the right. At 760px and below, the specimen and answer steps stack, and the learning-area tab strip remains reachable by horizontal scrolling with the active tab kept in view. At 430px, answer choices and controls become single-column where needed. Collection rows retain a readable name and source fact while lower-priority metadata drops away.
+The home surface pairs a framed specimen on a locally illustrated field map with a separate goal-and-mode column. The start action follows its configuration; the daily expedition and library shortcut stay close by. The active round switches to a focused workbench: specimen above question and response, never beside them. At 760px and below, the specimen scales with the viewport and the answer remains above thumb-zone actions; at 430px, choices and controls become single-column where needed. Learning tabs remain horizontally reachable, while collection rows preserve a readable name and source fact before lower-priority metadata.
 
-Use the 1050px, 760px, and 430px breakpoints already defined in `styles.css`. The specimen's coordinate grid is reserved for its study surface, where it reads as measurement notation rather than page decoration.
+Use the 1050px, 760px, and 430px breakpoints already defined in `styles.css`. Keep the home photograph in its own framed mount above its caption. In a round, images use `object-fit: contain` and viewport-aware height limits so the complete specimen stays visible without wasting the available area. The round specimen field stays a neutral mineral-paper stage with a fine rule; map artwork remains on the home surface.
 
 ## Elevation & Depth
 
-The surface is flat at rest. Tonal fields and one-pixel rules separate the specimen area, controls, and evidence; a soft offset shadow belongs only to the faceted illustration. Feedback uses explicit success, retry, and note colors instead of elevation.
+The surface is flat at rest. Tonal fields and one-pixel rules separate the expedition map, specimen, controls, and evidence; the map illustration stays behind the mounted specimen and never overlays its photo or caption. A soft offset shadow belongs only to the faceted fallback. Feedback uses explicit success, retry, and note colors instead of elevation.
 
 ## Shapes
 
-Controls and data fields use square corners (0px) so the study surface reads as a labeled instrument, not a stack of floating cards. Tiny 2px corners appear only on compact status and utility controls; round swatches display color samples. Faceted linework gives the gemstone fallback its silhouette.
+Shape communicates role: answer fields and measurement marks stay square; answer choices use a modest 10px corner; primary actions use 12px, with the home start action and practice-mode selector using a capsule. The specimen mount and workbench have larger 20–22px corners to distinguish the expedition frame from the focused study surface. Utility controls use a restrained 2px corner, and color swatches remain circular.
 
 ## Components
 
 ### Buttons
-- **Primary:** Deep teal, square, high-contrast actions with a concise verb and right-arrow cue.
-- **Mode:** Compact icon-plus-label controls; the active mode gains a surface and a thin rule, not a pill.
+- **Primary:** Deep teal, high-contrast actions with a concise verb and right-arrow cue; the home start action is a capsule, while in-round controls use a compact 12px corner.
+- **Mode:** Compact icon-plus-label controls; the home practice selector uses a capsule and a clear active surface.
 - **Focus:** A clearly visible, offset 3px outline in amber.
 - **Disabled:** The control remains legible while its reduced opacity signals that the answer is already recorded.
 
@@ -157,8 +163,10 @@ Controls and data fields use square corners (0px) so the study surface reads as 
 - **Learning areas:** Text-labeled tabs with a small outlined glyph and a thin teal active rule. The tab strip scrolls horizontally when needed, shows a directional cue, and keeps the selected tab visible.
 - **Practice modes:** Keyboard, flashcard, choice, matching, and review remain labeled beside their icons.
 
-### Signature Component
-- **Specimen field:** A locally sourced photo or faceted SVG rests on a coordinate-marked surface. Its source link stays adjacent to the answer; numeric properties can add a small, labeled range scale.
+### Signature Components
+- **Home field map:** Locally bundled landscape art establishes the route; the specimen photo sits in a separate, captioned mount with no image crop.
+- **Round evidence bench:** The complete specimen leads, followed by its sourced color/property evidence, prompt, answer, and feedback. Keep the primary continuation action near the bottom edge on mobile.
+- **Specimen field:** A locally sourced photo or faceted SVG rests on a neutral mineral-paper field. Its source link stays adjacent to the answer; numeric properties can add a small, labeled range scale.
 
 ## Do's and Don'ts
 
@@ -168,8 +176,11 @@ Controls and data fields use square corners (0px) so the study surface reads as 
 - **Do** show unavailable facts as unavailable rather than filling gaps.
 - **Do** keep all image and study paths local so they can be cached offline.
 - **Do** include text alongside every learning-mode icon.
+- **Do** keep every specimen image fully visible; use containment rather than cropping.
+- **Do** keep the map on the home surface and let the active learning task take over in a round.
 
 ### Don't:
 - **Don't** use a guessed geological formation or a color as if it were a verified fact.
 - **Don't** turn the learning surface into a crowded game dashboard or competitive scoreboard.
 - **Don't** add decorative charts, gradients, or nested cards that distract from the active question.
+- **Don't** let the expedition illustration sit behind an answer control or obscure a specimen caption.
