@@ -1,0 +1,135 @@
+"use strict";
+
+const CACHE_NAME = "lernstein-v2";
+const BASE_URL = self.registration.scope;
+const CORE_FILES = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./manifest.webmanifest",
+  "./assets/icon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/apple-touch-icon.png",
+  "./data/gemstones.json",
+];
+
+async function tellClients(message) {
+  const windows = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
+  windows.forEach((client) => client.postMessage(message));
+}
+
+async function readGemstones() {
+  const response = await fetch(new URL("./data/gemstones.json", BASE_URL));
+  if (!response.ok) throw new Error(`Gemstone data request failed: ${response.status}`);
+  const gems = await response.json();
+  if (!Array.isArray(gems)) throw new Error("Gemstone data is not a list");
+  return gems;
+}
+
+async function precacheImages() {
+  const cache = await caches.open(CACHE_NAME);
+  const gems = await readGemstones();
+  const images = [...new Set(gems.map((gem) => gem.image).filter(Boolean))];
+  const missing = [];
+  let cachedImages = 0;
+  const batchSize = 8;
+
+  for (let start = 0; start < images.length; start += batchSize) {
+    const batch = images.slice(start, start + batchSize);
+    const results = await Promise.allSettled(batch.map(async (image) => {
+      const url = new URL(`./${image}`, BASE_URL);
+      if (await cache.match(url)) return;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Image request failed: ${response.status}`);
+      await cache.put(url, response);
+    }));
+    results.forEach((result, index) => {
+      if (result.status === "fulfilled") cachedImages += 1;
+      else missing.push(batch[index]);
+    });
+    await tellClients({
+      type: "OFFLINE_CACHE_PROGRESS",
+      cachedImages,
+      totalImages: images.length,
+      missing: missing.length,
+    });
+  }
+
+  await tellClients({
+    type: "OFFLINE_CACHE_STATUS",
+    cachedImages,
+    totalImages: images.length,
+    missing: missing.length,
+  });
+  return { cachedImages, totalImages: images.length, missing };
+}
+
+async function checkCache() {
+  const cache = await caches.open(CACHE_NAME);
+  const gems = await readGemstones();
+  const images = [...new Set(gems.map((gem) => gem.image).filter(Boolean))];
+  let cachedImages = 0;
+  for (const image of images) {
+    if (await cache.match(new URL(`./${image}`, BASE_URL))) cachedImages += 1;
+  }
+  await tellClients({
+    type: "OFFLINE_CACHE_STATUS",
+    cachedImages,
+    totalImages: images.length,
+    missing: images.length - cachedImages,
+  });
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(CORE_FILES.map((path) => new URL(path, BASE_URL)));
+    await precacheImages();
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names
+      .filter((name) => name.startsWith("lernstein-") && name !== CACHE_NAME)
+      .map((name) => caches.delete(name)));
+    await self.clients.claim();
+    await checkCache();
+  })());
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "CHECK_CACHE") {
+    event.waitUntil(checkCache());
+  } else if (event.data?.type === "PRECACHE_IMAGES") {
+    event.waitUntil(precacheImages());
+  }
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === "basic") await cache.put(request, response.clone());
+      return response;
+    } catch (error) {
+      if (request.mode === "navigate") {
+        const index = await cache.match(new URL("./index.html", BASE_URL));
+        if (index) return index;
+      }
+      throw error;
+    }
+  })());
+});

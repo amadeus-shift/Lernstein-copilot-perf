@@ -1,2 +1,36 @@
 # Lernstein
-Eine Web App welche auch offline funktioniert um Edelstein Namen und Eigenschaften zu lernen.
+
+Eine zweisprachige, offlinefähige Web-App zum Lernen von Edelstein-Namen und ihren Eigenschaften. Die App ist eine statische PWA ohne Laufzeit-Abhängigkeiten und kann auf Mobilgeräten, Tablets und Desktop-Browsern verwendet werden.
+
+## Lokal starten
+
+Die Dateien müssen über HTTP ausgeliefert werden, damit Service Worker und Offline-Speicherung funktionieren:
+
+```sh
+python3 -m http.server 8000
+```
+
+Anschließend `http://localhost:8000` öffnen. Die erste Online-Sitzung lädt die Browser-Datendatei und alle verfügbaren Steinbilder in den Service-Worker-Cache. Der Status oben zeigt an, ob die Offline-Bibliothek vollständig ist.
+
+## Inhalte und Herkunft
+
+- `data/gemstones.sqlite` ist die SQLite-Quelldatenbank.
+- `data/gemstones.json` ist der statische, von der Web-App offline lesbare Export derselben Einträge.
+- `assets/gems/` enthält lokale Bilder. Dateinamen basieren auf dem deutschen Eintragsnamen.
+- Die deutsche und englische Enzyklopädie sowie der direkte Steckbrief sind je Eintrag als Quelle verlinkt; auch die Bildquelle ist in der Datenbank vermerkt.
+- Der Importer speichert ausschließlich Angaben, die in den Steckbriefen belegt sind. Fehlende Werte bleiben leer. Die Quelle weist keine separate geologische Entstehung aus; dieses Feld bleibt daher ausdrücklich unbelegt statt ergänzt.
+- Bei manchen Mohs-Angaben nennt die Quelle `0.0` als obere Grenze. Da das kein gültiger Wert der Mohs-Skala ist, zeigt die App nur den vorhandenen Wert und markiert die Angabe als unvollständig.
+- Zur Aktualisierung der Quelle: `python3 scripts/import_encyclopedia.py`. Das benötigt eine Internetverbindung; die fertige App nicht.
+- Lernstand, Wiederholungsplan, Serie und schwierige Steine liegen ausschließlich im lokalen Browser-Speicher. Es gibt keine Konten oder Synchronisierung.
+
+Quelle: [Patrick Voillot – Enzyklopädie](https://www.patrickvoillot.com/de/enzyklopaedie/). Bild- und Faktennutzung wurde vom Projektverantwortlichen bestätigt; Attribution und Links bleiben erhalten.
+
+## GitHub Pages
+
+Der Workflow unter `.github/workflows/pages.yml` veröffentlicht die statischen Dateien bei Push auf `main` oder manuellem Start des Workflows. GitHub Pages muss im Repository auf **GitHub Actions** als Quelle gesetzt sein.
+
+Die gewünschte Root-Adresse ist `https://lernstein.github.io/`. Dafür müssen diese Dateien in einem Repository `lernstein/lernstein.github.io` veröffentlicht werden. Der aktuelle Checkout gehört zu `wasserfall-matrix/Lernstein`; ein Ziel-Repository `lernstein/lernstein.github.io` ist mit dem aktuellen GitHub-Zugang nicht erreichbar. Ein Deployment aus diesem Repository würde die Projektseite `https://wasserfall-matrix.github.io/Lernstein/` ergeben, nicht die gewünschte Root-Adresse.
+
+## Übungsarten
+
+Namen, Mohs-Härte und weitere Eigenschaften sind jeweils mit Eingabe, Karteikarten, Auswahl, Zuordnen und zeitlich gestaffelter Wiederholung verfügbar. Fortschritt und Quellenangaben funktionieren offline; Sprache und Hell-/Dunkelmodus werden lokal gemerkt.
