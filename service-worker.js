@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v8";
+const CACHE_NAME = "lernstein-v9";
 const BASE_URL = self.registration.scope;
 const CRYSTAL_SYSTEM_IMAGES = [
   "assets/crystal-systems/actinolite.gif",
@@ -27,6 +27,8 @@ const CORE_FILES = [
   "./assets/crystal-guide.svg",
   "./assets/expedition-trail.svg",
   "./assets/found-seal.svg",
+  "./assets/mineral-learning-landscape.svg",
+  "./assets/mineral-expedition-route.svg",
   "./data/gemstones.json",
 ];
 

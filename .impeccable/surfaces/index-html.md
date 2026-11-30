@@ -23,7 +23,7 @@ Static, responsive PWA; no account or network dependency for study and progress.
 
 ## Direction and memorable moment
 
-A mineral study station replaces a generic stack of quiz cards with one specimen, a focused prompt, and the evidence trail for its answer. The evidence-transect staging keeps each revealed property attached to its sourced profile, while a quiet faceted diagram remains the visual fallback.
+A colorful, organic mineral expedition map replaces the settings-form feel. The home card should guide the learner from a chosen learning goal and practice mode to the specimen image and a clear start action, with the daily expedition immediately following that action. Keep the specimen image fully visible without cropping, and keep the primary action in the mobile thumb zone. Locally authored landform illustrations add atmosphere without competing with the real mineral photograph or study controls.
 
 ## Unresolved deployment detail
 

@@ -10,10 +10,10 @@ const translations = {
     names: "Namen",
     hardnessTab: "Mohs-Härte",
     propertiesTab: "Eigenschaften",
-    pageTitle: "Lerne Stein für Stein.",
-    pageDescription: "Erkenne den Edelstein. Entdecke, was ihn ausmacht.",
+    pageTitle: "Finde deinen nächsten Fund.",
+    pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     modeTitle: "Übungsart",
-    homeSpecimenLabel: "Ein Stein aus deinem Lernpfad",
+    homeSpecimenLabel: "Dein nächster Fund",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
     specimen: "Präparat",
@@ -200,10 +200,10 @@ const translations = {
     names: "Names",
     hardnessTab: "Mohs hardness",
     propertiesTab: "Properties",
-    pageTitle: "Learn one stone at a time.",
-    pageDescription: "Recognize the gemstone. Discover what makes it distinct.",
+    pageTitle: "Find your next discovery.",
+    pageDescription: "Choose your learning goal and start a round at your own pace.",
     modeTitle: "Practice format",
-    homeSpecimenLabel: "A stone from your learning path",
+    homeSpecimenLabel: "Your next discovery",
     streak: "day streak",
     due: "ready to review",
     specimen: "Specimen",
@@ -659,7 +659,7 @@ function applyLanguage() {
 function setTheme() {
   document.documentElement.dataset.theme = state.theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor.content = state.theme === "dark" ? "#152426" : "#edf3f2";
+  themeColor.content = state.theme === "dark" ? "#1f281e" : "#f5f1e4";
   applyLanguage();
 }
 
