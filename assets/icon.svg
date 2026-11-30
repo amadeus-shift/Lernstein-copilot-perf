@@ -1,7 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#edf3f2"/>
-  <g fill="none" stroke="#176f67" stroke-linejoin="round">
-    <path d="M17 9h30l10 16-25 30L7 25 17 9Z" stroke-width="3"/>
-    <path d="m17 9 7 16h20l6-16M7 25h50M24 25l8 30 12-30" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Lernstein Edelstein-Logo</title>
+  <desc id="desc">Ein violetter facettierter Edelstein mit goldener Kreislinie und offenem Buch vor dunkelblauem Grund.</desc>
+  <rect width="640" height="640" fill="#0b3157"/>
+
+  <path d="M155 430A195 195 0 0 1 442 108" fill="none" stroke="#f4c67a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M155 430A195 195 0 0 0 485 430" fill="none" stroke="#d48a43" stroke-width="12" stroke-linecap="round"/>
+
+  <circle cx="320" cy="310" r="172" fill="#faf8ff"/>
+  <g clip-path="url(#gemClip)">
+    <path d="M148 310 320 138 492 310 320 482Z" fill="#f4efff"/>
+    <path d="m148 310 172-172-56 96Z" fill="#5a2aa6"/>
+    <path d="m320 138-56 96 56 76Z" fill="#b99aff"/>
+    <path d="m320 138 61 96-61 76Z" fill="#ffffff"/>
+    <path d="m320 138 172 172-111-76Z" fill="#bfa8ec"/>
+    <path d="m381 234 111 76-54 0Z" fill="#ece6ff"/>
+    <path d="m264 234-116 76 88 0Z" fill="#7b43be"/>
+    <path d="m148 310 88 0-44 74Z" fill="#b7a1e9"/>
+    <path d="m236 310 84-172v172Z" fill="#3c1d86"/>
+    <path d="m320 310 61-76 57 76Z" fill="#c6b4f2"/>
+    <path d="m381 234 57 76 54 0Z" fill="#fff"/>
+    <path d="m320 310-84 0-44 74Z" fill="#5c2ab1"/>
+    <path d="m320 310 118 0 54 74Z" fill="#7741b8"/>
+    <path d="m320 310 118 0-74 82Z" fill="#eeeaff"/>
+    <path d="m320 310-84 0 74 82Z" fill="#7d50c5"/>
+    <path d="m236 310-44 74 118 8Z" fill="#5d249f"/>
+    <path d="m192 384 118 8-90 90Z" fill="#a37bd8"/>
+    <path d="m310 392 74-82 108 74Z" fill="#fff"/>
+    <path d="m384 310 108 74 0 98Z" fill="#54279a"/>
+    <path d="m492 384-44 98-64-98Z" fill="#fdfcff"/>
+    <path d="m384 384-74 98-118-90Z" fill="#d6c8f5"/>
+    <path d="m310 392-90 90 100 74Z" fill="#b48ae4"/>
+    <path d="m310 392 74-82 0 164Z" fill="#ffffff"/>
+    <path d="m384 310 54 74-54 90Z" fill="#4d218f"/>
+    <path d="m220 482 100-90 64 164Z" fill="#7d47c4"/>
+    <path d="m320 556 64-164 64 90Z" fill="#f4efff"/>
   </g>
+  <clipPath id="gemClip">
+    <circle cx="320" cy="310" r="172"/>
+  </clipPath>
+
+  <path d="M492 88 505 132 550 145 505 158 492 202 479 158 434 145 479 132Z" fill="#fff8d7"/>
+  <path d="M492 96 502 136 542 145 502 154 492 194 482 154 442 145 482 136Z" fill="#fff"/>
+
+  <path d="M118 427 320 472 522 427 511 503 320 555 129 503Z" fill="#f6f7ff"/>
+  <path d="M118 427c93-2 164 22 202 128C282 463 210 435 118 427Z" fill="#fff"/>
+  <path d="M522 427c-93-2-164 22-202 128 38-92 110-120 202-128Z" fill="#fff"/>
+  <path d="M320 555c-74-38-132-67-201-52l-59 33 260 129 260-129-59-33c-69-15-127 14-201 52Z" fill="#f7c46f"/>
+  <path d="M320 555c-74-38-132-67-201-52l-45 38c92-10 180 15 246 124Z" fill="#fff5df"/>
+  <path d="M320 555c74-38 132-67 201-52l45 38c-92-10-180 15-246 124Z" fill="#fff0c9"/>
+  <path d="M320 555c-66 15-151 45-217 61 79-3 157 11 217 49 60-38 138-52 217-49-66-16-151-46-217-61Z" fill="#dcae58"/>
+  <path d="M320 555c-55 35-116 69-217 61 79-3 157 11 217 49Z" fill="#0a2749"/>
+  <path d="M320 555c55 35 116 69 217 61-79-3-157 11-217 49Z" fill="#143f75"/>
+  <path d="M320 555c-48 44-99 80-178 109 63-23 127-37 178-7Z" fill="#fff"/>
+  <path d="M320 555c48 44 99 80 178 109-63-23-127-37-178-7Z" fill="#fff"/>
+  <path d="M320 555v110l-178-109c70-25 137-32 178-1Z" fill="#d7e7f8"/>
+  <path d="M320 555v110l178-109c-70-25-137-32-178-1Z" fill="#edf5ff"/>
 </svg>
