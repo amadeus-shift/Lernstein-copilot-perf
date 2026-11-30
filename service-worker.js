@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v7";
+const CACHE_NAME = "lernstein-v8";
 const BASE_URL = self.registration.scope;
 const CRYSTAL_SYSTEM_IMAGES = [
   "assets/crystal-systems/actinolite.gif",
@@ -18,6 +18,7 @@ const CORE_FILES = [
   "./app.js",
   "./state.js",
   "./manifest.webmanifest",
+  "./version.json",
   "./assets/icon.png",
   "./assets/icon.svg",
   "./assets/icon-192.png",
@@ -132,12 +133,14 @@ self.addEventListener("fetch", (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const networkFirst = request.mode === "navigate"
-      || ["/index.html", "/app.js", "/state.js", "/styles.css", "/manifest.webmanifest", "/service-worker.js"]
+      || ["/index.html", "/app.js", "/state.js", "/styles.css", "/manifest.webmanifest", "/service-worker.js", "/version.json"]
         .some((path) => url.pathname.endsWith(path));
 
     if (networkFirst) {
       try {
-        const response = await fetch(request);
+        const response = url.pathname.endsWith("/version.json")
+          ? await fetch(request, { cache: "no-store" })
+          : await fetch(request);
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch {

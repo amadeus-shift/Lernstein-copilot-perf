@@ -133,6 +133,9 @@ const translations = {
     currentVersion: "Du verwendest die aktuelle Version.",
     updateError: "Aktualisierung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.",
     reloadApp: "App neu laden",
+    reloadAppShort: "Neu laden",
+    updateShort: "Update",
+    versionLabel: "Version {version}",
     resetConfirm: "Alle Lernstände und Einstellungen auf diesem Gerät zurücksetzen? Exportiere vorher eine Sicherung, wenn du sie behalten möchtest.",
     resetDone: "Die App-Daten wurden zurückgesetzt.",
     exportDone: "Sicherung wurde heruntergeladen.",
@@ -312,6 +315,9 @@ const translations = {
     currentVersion: "You’re using the latest version.",
     updateError: "Update check failed. Check your internet connection and try again.",
     reloadApp: "Reload app",
+    reloadAppShort: "Reload",
+    updateShort: "Update",
+    versionLabel: "Version {version}",
     resetConfirm: "Reset all learning progress and settings on this device? Export a backup first if you want to keep them.",
     resetDone: "App data has been reset.",
     exportDone: "Backup downloaded.",
@@ -509,6 +515,7 @@ const ui = {
   importFile: document.querySelector("#import-file"),
   resetButton: document.querySelector("#reset-button"),
   dataFeedback: document.querySelector("#data-feedback"),
+  appVersion: document.querySelector("#app-version"),
   checkUpdatesButton: document.querySelector("#check-updates-button"),
   updateFeedback: document.querySelector("#update-feedback"),
 };
@@ -517,6 +524,7 @@ let storageAvailable = true;
 let state = StateStore.freshState();
 let updateReady = false;
 let updateFeedbackKey = "";
+let appVersion = "1.0.0";
 let hasActiveServiceWorker = false;
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -596,8 +604,12 @@ function applyLanguage() {
   document.querySelectorAll("[data-placeholder]").forEach((element) => {
     element.placeholder = translationsFor(element.dataset.placeholder);
   });
-  if (updateReady) ui.checkUpdatesButton.textContent = translationsFor("reloadApp");
+  ui.checkUpdatesButton.querySelector(".update-label").textContent = translationsFor(updateReady ? "reloadApp" : "checkUpdates");
+  ui.checkUpdatesButton.querySelector(".update-short").textContent = translationsFor(updateReady ? "reloadAppShort" : "updateShort");
+  ui.checkUpdatesButton.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
   if (updateFeedbackKey) ui.updateFeedback.textContent = translationsFor(updateFeedbackKey);
+  ui.appVersion.textContent = `v${appVersion}`;
+  ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
   ui.languageButton.textContent = state.language === "de" ? "EN" : "DE";
   ui.languageButton.setAttribute("aria-label", state.language === "de" ? "Switch to English" : "Zu Deutsch wechseln");
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
@@ -2018,9 +2030,27 @@ function showUpdateFeedback(key) {
   ui.updateFeedback.hidden = false;
 }
 
+async function loadAppVersion() {
+  try {
+    const response = await fetch("./version.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Version request failed (${response.status})`);
+    const metadata = await response.json();
+    if (typeof metadata.version !== "string" || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(metadata.version)) {
+      throw new Error("Version metadata is invalid");
+    }
+    appVersion = metadata.version;
+  } catch (error) {
+    console.error("Could not load app version:", error);
+  }
+  ui.appVersion.textContent = `v${appVersion}`;
+  ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
+}
+
 function markUpdateReady() {
   updateReady = true;
-  ui.checkUpdatesButton.textContent = translate("reloadApp");
+  ui.checkUpdatesButton.querySelector(".update-label").textContent = translate("reloadApp");
+  ui.checkUpdatesButton.querySelector(".update-short").textContent = translate("reloadAppShort");
+  ui.checkUpdatesButton.setAttribute("aria-label", translate("reloadApp"));
   ui.checkUpdatesButton.disabled = false;
   showUpdateFeedback("updateReady");
 }
@@ -2037,8 +2067,24 @@ async function checkForUpdates() {
   ui.checkUpdatesButton.disabled = true;
   showUpdateFeedback("checkingUpdates");
   try {
+    const versionResponse = await fetch("./version.json", { cache: "no-store" });
+    if (!versionResponse.ok) throw new Error(`Version request failed (${versionResponse.status})`);
+    const metadata = await versionResponse.json();
+    if (typeof metadata.version !== "string" || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(metadata.version)) {
+      throw new Error("Version metadata is invalid");
+    }
+    appVersion = metadata.version;
+    ui.appVersion.textContent = `v${appVersion}`;
+    ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
+    if (!("serviceWorker" in navigator)) {
+      showUpdateFeedback("currentVersion");
+      return;
+    }
     const registration = await navigator.serviceWorker.getRegistration();
-    if (!registration) throw new Error("No service worker registration is available");
+    if (!registration) {
+      showUpdateFeedback("currentVersion");
+      return;
+    }
     let updateFound = Boolean(registration.installing || registration.waiting);
     const onUpdateFound = () => {
       updateFound = true;
@@ -2194,6 +2240,7 @@ function wireControls() {
 async function start() {
   wireControls();
   applyLanguage();
+  void loadAppVersion();
   setTheme();
   buildLearningTabs();
   setOfflineStatus("checking");

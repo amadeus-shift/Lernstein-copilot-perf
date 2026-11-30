@@ -45,6 +45,15 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
             <span class="status-dot" aria-hidden="true"></span>
             <span id="offline-label">Offline-Daten werden geprüft …</span>
           </button>
+          <span id="app-version" class="app-version" aria-label="App-Version">v1.0.0</span>
+          <div class="update-control">
+            <button id="check-updates-button" class="tool-button update-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
+              <span class="update-label" data-copy="checkUpdates">Auf Aktualisierungen prüfen</span>
+              <span class="update-short" aria-hidden="true">Update</span>
+            </button>
+            <span id="update-feedback" class="update-feedback" role="status" hidden></span>
+          </div>
           <button id="install-button" class="tool-button install-button" type="button" hidden>
             <span aria-hidden="true">↓</span><span data-copy="install">Installieren</span>
           </button>
@@ -306,12 +315,8 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
               <label class="soft-button import-button" for="import-file" data-copy="restoreData">Sicherung wiederherstellen</label>
               <input id="import-file" type="file" accept="application/json,.json" hidden>
               <button id="reset-button" class="soft-button reset-button" type="button" data-copy="resetData">App-Daten zurücksetzen</button>
-              <button id="check-updates-button" class="soft-button" type="button" data-copy="checkUpdates">Auf Aktualisierungen prüfen</button>
             </div>
             <p id="data-feedback" role="status" class="data-feedback" hidden></p>
-            <div class="update-actions">
-              <p id="update-feedback" role="status" class="data-feedback" hidden></p>
-            </div>
           </div>
         </details>
           </div>

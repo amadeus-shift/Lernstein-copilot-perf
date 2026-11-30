@@ -16,6 +16,8 @@ python3 -m http.server 8000
 
 Anschließend `http://localhost:8000` öffnen. Die erste Online-Sitzung lädt die Browser-Datendatei und alle verfügbaren Steinbilder in den Service-Worker-Cache. Der Status oben zeigt an, ob die Offline-Bibliothek vollständig ist.
 
+Die aktuelle App-Version steht in `version.json` und wird in der Kopfzeile angezeigt. Bei einer Veröffentlichung müssen `version.json` und `CACHE_NAME` in `service-worker.js` gemeinsam aktualisiert werden; der sichtbare Button prüft den Service Worker auf eine neue Fassung.
+
 ## Inhalte und Herkunft
 
 - `data/gemstones.sqlite` ist die SQLite-Quelldatenbank.
