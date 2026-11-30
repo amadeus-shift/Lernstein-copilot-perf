@@ -3,6 +3,10 @@
 const translations = {
   de: {
     install: "Installieren",
+    installDialogTitle: "App installieren",
+    installDialogClose: "Verstanden",
+    installFirefoxHint: "Firefox bietet je nach Version und Betriebssystem keinen automatischen Installationsknopf. Öffne das Firefox-Menü und suche nach „Als App installieren“ oder „Zu Startbildschirm hinzufügen“. Fehlt die Option, kann diese Firefox-Version PWA-Installationen nicht anbieten.",
+    installOtherHint: "Öffne das Browser-Menü und suche nach „Zum Startbildschirm hinzufügen“, „App installieren“ oder „Seite hinzufügen“. Die genaue Bezeichnung hängt von Browser und Gerät ab.",
     names: "Namen",
     hardnessTab: "Mohs-Härte",
     propertiesTab: "Eigenschaften",
@@ -178,6 +182,10 @@ const translations = {
   },
   en: {
     install: "Install",
+    installDialogTitle: "Install app",
+    installDialogClose: "Got it",
+    installFirefoxHint: "Firefox does not offer an automatic install button on every version and operating system. Open the Firefox menu and look for “Install” or “Add to home screen.” If the option is missing, this Firefox version cannot install PWAs.",
+    installOtherHint: "Open the browser menu and look for “Add to home screen,” “Install app,” or “Add page.” The exact label depends on your browser and device.",
     names: "Names",
     hardnessTab: "Mohs hardness",
     propertiesTab: "Properties",
@@ -419,6 +427,9 @@ const ui = {
   offlineButton: document.querySelector("#offline-status"),
   offlineLabel: document.querySelector("#offline-label"),
   installButton: document.querySelector("#install-button"),
+  installDialog: document.querySelector("#install-dialog"),
+  installDialogCopy: document.querySelector("#install-dialog-copy"),
+  installDialogClose: document.querySelector("#install-dialog-close"),
   languageButton: document.querySelector("#language-button"),
   themeButton: document.querySelector("#theme-button"),
   learningTabs: document.querySelector("#learning-tabs"),
@@ -590,6 +601,9 @@ function applyLanguage() {
   ui.languageButton.textContent = state.language === "de" ? "EN" : "DE";
   ui.languageButton.setAttribute("aria-label", state.language === "de" ? "Switch to English" : "Zu Deutsch wechseln");
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
+  ui.installDialogCopy.textContent = /Firefox\//i.test(navigator.userAgent)
+    ? translationsFor("installFirefoxHint")
+    : translationsFor("installOtherHint");
   ui.themeButton.setAttribute(
     "aria-label",
     state.theme === "dark"
@@ -2125,16 +2139,35 @@ function wireControls() {
   window.addEventListener("resize", updateViewportInsets);
   window.visualViewport?.addEventListener("resize", updateViewportInsets);
   window.visualViewport?.addEventListener("scroll", updateViewportInsets);
+  const isFirefox = /Firefox\//i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches
+    || window.navigator.standalone === true;
+  if (!isStandalone && (isFirefox || /Safari\//i.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg\//i.test(navigator.userAgent))) {
+    ui.installButton.hidden = false;
+  }
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
     ui.installButton.hidden = false;
   });
-  ui.installButton.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    await deferredInstallPrompt.prompt();
+  window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
     ui.installButton.hidden = true;
+  });
+  ui.installButton.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      await deferredInstallPrompt.prompt();
+      deferredInstallPrompt = null;
+      ui.installButton.hidden = true;
+      return;
+    }
+    ui.installDialogCopy.textContent = isFirefox
+      ? translationsFor("installFirefoxHint")
+      : translationsFor("installOtherHint");
+    if (typeof ui.installDialog.showModal === "function") ui.installDialog.showModal();
+  });
+  ui.installDialogClose.addEventListener("click", () => {
+    ui.installDialog.close();
   });
 }
 

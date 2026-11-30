@@ -166,6 +166,44 @@ a {
   padding-inline: 12px;
 }
 
+.install-dialog {
+  width: min(420px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgb(23 47 50 / 24%);
+}
+
+.install-dialog::backdrop {
+  background: rgb(23 47 50 / 42%);
+}
+
+.install-dialog-content {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.install-dialog h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.2;
+}
+
+.install-dialog p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.install-dialog .next-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
 .theme-button svg {
   width: 19px;
   height: 19px;
