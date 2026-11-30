@@ -34,3 +34,11 @@ Die gewünschte Root-Adresse ist `https://lernstein.github.io/`. Dafür müssen 
 ## Übungsarten
 
 Namen, Mohs-Härte und weitere Eigenschaften sind jeweils mit Eingabe, Karteikarten, Auswahl, Zuordnen und zeitlich gestaffelter Wiederholung verfügbar. Fortschritt und Quellenangaben funktionieren offline; Sprache und Hell-/Dunkelmodus werden lokal gemerkt.
+
+## Lernpfade und Steinbibliothek
+
+Auf der Startseite wird vor jeder Runde ein Lernpfad gewählt: 20 Basissteine, persönliche Favoriten, eine Steingruppe oder die gesamte Bibliothek. Der Umfang einer Runde richtet sich nach dem gewählten Pfad. Eigenschaften zum Üben werden ausschließlich über die Lernbereich-Tabs ausgewählt. Die Steinbibliothek zeigt unter anderem Gruppen, Härte, Farbe und Kristallsystem und kann Favoriten markieren.
+
+## Sammlung und Datensicherung
+
+Richtige Antworten bringen Glanz, fördern den Rang und zählen für Expeditionen und Siegel. Sicher gelernte Steine erscheinen in „Meine Sammlung“; diese Funktionen lassen sich in der Sammlung ein- und ausschalten. Der Lernstand bleibt lokal und wird in den Einstellungen als JSON-Datei exportiert oder wiederhergestellt. Dort lässt sich der lokale Lernstand auch zurücksetzen. Bewahre exportierte Sicherungen selbst auf; sie werden nicht an einen Server übertragen.

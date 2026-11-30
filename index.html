@@ -17,7 +17,8 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
     <meta name="apple-mobile-web-app-title" content="Lernstein">
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
     <title>Lernstein — Edelsteine lernen</title>
-    <link rel="icon" href="./assets/icon.png" type="image/png">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="stylesheet" href="./styles.css">
   </head>
@@ -65,7 +66,75 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
           </div>
         </section>
 
-        <div class="workbench">
+        <section id="home-config" class="home-config" aria-label="Rundenziel und Übungsart">
+          <div class="home-config-controls">
+            <section class="round-config" aria-labelledby="round-config-title">
+              <h2 id="round-config-title" data-copy="roundTitle">Finde deinen Lernweg</h2>
+              <p data-copy="roundDescription">Lerne in deinem Tempo. Wähle einen überschaubaren Lernpfad.</p>
+              <div class="goal-controls">
+                <label for="goal-scope" data-copy="goalScopeLabel">Dein Lernpfad</label>
+                <select id="goal-scope">
+                  <option value="starter20" data-copy="scopeStarter">20 Basissteine</option>
+                  <option value="favorites" data-copy="scopeFavorites">Meine Favoriten</option>
+                  <option value="family" data-copy="scopeFamily">Eine Steingruppe</option>
+                  <option value="all" data-copy="scopeAll">Alle Steine</option>
+                </select>
+                <label id="goal-group-label" for="goal-group" hidden data-copy="goalGroupLabel">Steingruppe</label>
+                <select id="goal-group" hidden></select>
+              </div>
+              <p id="goal-summary" class="goal-summary" aria-live="polite"></p>
+            </section>
+            <div class="home-mode-config">
+              <h2 data-copy="modeTitle">Übungsart</h2>
+              <div class="mode-picker" role="group" aria-label="Übungsart">
+                <button class="mode-button is-active" data-mode="type" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8M5 10h14"/></svg>
+                  <span data-copy="type">Eintippen</span>
+                </button>
+                <button class="mode-button" data-mode="flashcard" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="13" height="15" rx="1"/><path d="M4 16V4a1 1 0 0 1 1-1h12M10 10h7m-7 4h5"/></svg>
+                  <span data-copy="flashcard">Karteikarte</span>
+                </button>
+                <button class="mode-button" data-mode="choice" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-5"/></svg>
+                  <span data-copy="choice">Auswahl</span>
+                </button>
+                <button class="mode-button" data-mode="matching" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h3m8-14h3v14h-3M8 9h8m-8 6h8"/></svg>
+                  <span data-copy="matching">Zuordnen</span>
+                </button>
+                <button class="mode-button review-mode" data-mode="review" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                  <span data-copy="review">Wiederholen</span>
+                </button>
+              </div>
+              <div id="matching-variants" class="matching-variants" hidden>
+                <button class="matching-variant is-active" data-matching-variant="image" type="button" data-copy="matchingImage">Name + Bild</button>
+                <button class="matching-variant" data-matching-variant="language" type="button" data-copy="matchingLanguage">Deutsch + Englisch</button>
+              </div>
+            </div>
+            <div class="home-daily-brief">
+              <span class="reading-label" data-copy="dailyExpedition">Tages-Expedition</span>
+              <p id="home-daily-copy"></p>
+              <div class="expedition-track"><span id="home-daily-fill"></span></div>
+            </div>
+            <div id="round-start" class="round-start">
+              <button id="start-round-button" class="next-button" type="button">
+                <span data-copy="startRound">Tagesrunde starten</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+          <figure id="home-specimen" class="home-specimen">
+            <img id="home-specimen-image" src="./assets/gems/achat.jpg" alt="Achat" loading="lazy">
+            <figcaption>
+              <span data-copy="homeSpecimenLabel">Stein aus deinem Lernpfad</span>
+              <strong id="home-specimen-name"></strong>
+              <small id="home-specimen-family"></small>
+            </figcaption>
+          </figure>
+        </section>
+
+        <div class="workbench" hidden>
           <section class="specimen-side" aria-label="Edelstein-Präparat">
             <div class="specimen-label">
               <span class="specimen-index" id="specimen-index">— / —</span>
@@ -90,6 +159,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
               </svg>
               <div class="specimen-measure measure-bottom" aria-hidden="true"><span>GEMM. / <b id="gem-short-id">001</b></span><i></i><span>LEHRTAFEL</span></div>
             </figure>
+            <div id="crystal-system-visual" class="crystal-system-visual" hidden></div>
             <div class="specimen-caption">
               <span id="specimen-name" class="specimen-name"></span>
               <span id="specimen-family" class="specimen-family"></span>
@@ -104,14 +174,6 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
           </section>
 
           <section class="exercise-side" aria-labelledby="question-title">
-            <div id="round-start" class="round-start">
-              <span class="round-kicker" data-copy="roundReady">Neue Runde</span>
-              <h2 data-copy="roundTitle">Wähle deinen Modus</h2>
-              <p data-copy="roundDescription">10 Aufgaben. Der gewählte Modus bleibt bis zum Ende bestehen.</p>
-              <button id="start-round-button" class="next-button" type="button">
-                <span data-copy="startRound">Runde starten</span><span aria-hidden="true">→</span>
-              </button>
-            </div>
             <div id="round-result" class="round-result" hidden>
               <span class="round-kicker" data-copy="roundComplete">Runde beendet</span>
               <h2 id="round-result-title"></h2>
@@ -129,38 +191,6 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
             <div class="question-block">
               <h2 id="question-title" data-copy="questionName">Welcher Stein ist das?</h2>
               <p id="question-hint" class="question-hint"></p>
-            </div>
-
-            <div class="mode-picker" role="group" aria-label="Übungsart">
-              <button class="mode-button is-active" data-mode="type" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8M5 10h14"/></svg>
-                <span data-copy="type">Eintippen</span>
-              </button>
-              <button class="mode-button" data-mode="flashcard" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="13" height="15" rx="1"/><path d="M4 16V4a1 1 0 0 1 1-1h12M10 10h7m-7 4h5"/></svg>
-                <span data-copy="flashcard">Karteikarte</span>
-              </button>
-              <button class="mode-button" data-mode="choice" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-5"/></svg>
-                <span data-copy="choice">Auswahl</span>
-              </button>
-              <button class="mode-button" data-mode="matching" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h3m8-14h3v14h-3M8 9h8m-8 6h8"/></svg>
-                <span data-copy="matching">Zuordnen</span>
-              </button>
-              <button class="mode-button review-mode" data-mode="review" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
-                <span data-copy="review">Wiederholen</span>
-              </button>
-            </div>
-            <div id="matching-variants" class="matching-variants" hidden>
-              <button class="matching-variant is-active" data-matching-variant="image" type="button" data-copy="matchingImage">Name + Bild</button>
-              <button class="matching-variant" data-matching-variant="language" type="button" data-copy="matchingLanguage">Deutsch + Englisch</button>
-            </div>
-
-            <div id="property-picker-wrap" class="property-picker-wrap" hidden>
-              <label for="property-picker" data-copy="propertyLabel">Eigenschaft zum Üben</label>
-              <select id="property-picker"></select>
             </div>
 
             <div id="answer-area" class="answer-area" aria-live="polite" aria-atomic="true"></div>
@@ -193,9 +223,42 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
           </div>
         </section>
 
+        <section id="collection-progress" class="collector-section" aria-labelledby="collector-title">
+          <div class="collector-heading">
+            <div>
+              <h2 id="collector-title" data-copy="myCollection">Meine Sammlung</h2>
+              <p id="collector-summary" class="collector-summary"></p>
+              <button id="preserve-streak-button" class="preserve-streak-button" type="button" hidden data-copy="preserveStreak">Fundserie bewahren</button>
+              <p id="streak-feedback" class="streak-feedback" role="status" hidden></p>
+            </div>
+            <div class="rank-block">
+              <span id="rank-name" class="rank-name"></span>
+              <span id="glanz-count" class="glanz-count"></span>
+              <div id="facet-track" class="facet-track" role="meter" aria-label="Glanz bis zum nächsten Rang"></div>
+            </div>
+          </div>
+          <div id="owned-stone-list" class="owned-stone-list"></div>
+          <div class="expedition-grid">
+            <div class="expedition">
+              <h3 data-copy="dailyExpedition">Tages-Expedition</h3>
+              <p id="daily-expedition-copy"></p>
+              <div class="expedition-track"><span id="daily-expedition-fill"></span></div>
+            </div>
+            <div class="expedition">
+              <h3 data-copy="weeklyExpedition">Wochen-Expedition</h3>
+              <p id="weekly-expedition-copy"></p>
+              <div class="expedition-track"><span id="weekly-expedition-fill"></span></div>
+            </div>
+          </div>
+          <div class="seal-section">
+            <h3 data-copy="sealsTitle">Siegel &amp; Schätze</h3>
+            <div id="seal-list" class="seal-list"></div>
+          </div>
+        </section>
+
         <details class="collection-section">
           <summary>
-            <span data-copy="collectionTitle">Alle Präparate</span>
+            <span data-copy="collectionTitle">Steinbibliothek</span>
             <span id="collection-count" class="collection-count"></span>
           </summary>
           <div class="collection-tools">
@@ -205,6 +268,23 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
           </div>
           <div id="collection-list" class="collection-list"></div>
         </details>
+
+        <details class="data-tools">
+          <summary data-copy="dataTools">Einstellungen &amp; Datensicherung</summary>
+          <div class="data-tools-content">
+            <label class="toggle-row">
+              <input id="gamification-toggle" type="checkbox" checked>
+              <span data-copy="showCollectionProgress">Sammler-Fortschritt auf der Startseite anzeigen</span>
+            </label>
+            <div class="backup-actions">
+              <button id="export-button" class="soft-button" type="button" data-copy="exportData">Daten sichern</button>
+              <label class="soft-button import-button" for="import-file" data-copy="restoreData">Sicherung wiederherstellen</label>
+              <input id="import-file" type="file" accept="application/json,.json" hidden>
+              <button id="reset-button" class="soft-button reset-button" type="button" data-copy="resetData">App-Daten zurücksetzen</button>
+            </div>
+            <p id="data-feedback" role="status" class="data-feedback" hidden></p>
+          </div>
+        </details>
       </main>
 
       <footer class="app-footer">
@@ -212,6 +292,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
         <p data-copy="offlineNote">Lernfortschritt wird nur auf diesem Gerät gespeichert.</p>
       </footer>
     </div>
+    <script src="./state.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

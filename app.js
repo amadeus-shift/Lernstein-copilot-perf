@@ -8,6 +8,8 @@ const translations = {
     propertiesTab: "Eigenschaften",
     pageTitle: "Lerne Stein für Stein.",
     pageDescription: "Erkenne den Edelstein. Entdecke, was ihn ausmacht.",
+    modeTitle: "Übungsart",
+    homeSpecimenLabel: "Stein aus deinem Lernpfad",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
     specimen: "Präparat",
@@ -18,14 +20,13 @@ const translations = {
     choice: "Auswahl",
     matching: "Zuordnen",
     review: "Wiederholen",
-    propertyLabel: "Eigenschaft zum Üben",
     next: "Nächster Stein",
     source: "Quelle ansehen",
     progressTitle: "Dein Lernstand",
     progressEmpty: "Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
     progressDone: "Heute bearbeitet",
     difficultList: "Noch üben",
-    collectionTitle: "Alle Präparate",
+    collectionTitle: "Steinbibliothek",
     searchLabel: "Steine durchsuchen",
     searchPlaceholder: "Name, Farbe oder Fundort suchen",
     attribution: "Edelstein-Steckbriefe und Bilder:",
@@ -40,19 +41,28 @@ const translations = {
     knewIt: "Wusste ich",
     practiceAgain: "Noch üben",
     correct: "Richtig — gut erkannt.",
-    incorrect: "Noch nicht. Die richtige Antwort ist:",
+    incorrect: "Knapp – betrachte den Stein nochmal genauer. Die Antwort ist:",
     selectPair: "Wähle erst links, dann die passende Angabe rechts.",
     wrongPair: "Das passt noch nicht. Versuch es erneut.",
     matched: "Zuordnung stimmt.",
     allMatched: "Alle Zuordnungen stimmen. Stark kombiniert!",
     continue: "Weiterlernen",
     roundReady: "Neue Runde",
-    roundTitle: "Wähle deinen Modus",
-    roundDescription: "10 Aufgaben. Der gewählte Modus bleibt bis zum Ende bestehen.",
-    startRound: "Runde starten",
+    roundTitle: "Finde deinen Lernweg",
+    roundDescription: "Wähle einen überschaubaren Lernpfad. Du kannst dein Ziel jederzeit ändern.",
+    goalScopeLabel: "Dein Lernpfad",
+    goalGroupLabel: "Steingruppe",
+    scopeStarter: "20 Basissteine",
+    scopeFavorites: "Meine Favoriten",
+    scopeFamily: "Eine Steingruppe",
+    scopeAll: "Alle Steine",
+    goalSummary: "{count} Steine in deinem Lernpfad. Eine Runde umfasst bis zu 10 Aufgaben.",
+    goalNoFavorites: "Markiere zuerst Favoriten in der Steinbibliothek.",
+    goalEmptyGroup: "Für diese Steingruppe sind keine passenden Aufgaben verfügbar.",
+    startRound: "Tagesrunde starten",
     roundComplete: "Runde beendet",
     newRound: "Neue Runde starten",
-    roundResult: "{correct} von 10 richtig",
+    roundResult: "{correct} von {total} richtig",
     roundResultDetail: "Modus: {mode}",
     noQuestions: "Für diese Eigenschaft liegen in der Quelle noch keine Angaben vor.",
     missingSource: "Keine Angabe in der Quelle",
@@ -75,6 +85,47 @@ const translations = {
     sourceCount: "{count} Steckbriefe aus der Enzyklopädie",
     noSearchResults: "Keine passenden Steine gefunden.",
     searchResults: "{shown} von {total} Steinen",
+    myCollection: "Meine Sammlung",
+    collectionSummary: "{owned} sicher gelernte Steine · {seals} geöffnete Siegel",
+    rankNames: "Rohling|Geschliffen|Glänzend|Juwel|Meisterstein",
+    glanzUnit: "Glanz",
+    dailyExpedition: "Tages-Expedition",
+    dailyExpeditionTask: "Erkenne 10 Steine richtig",
+    dailyExpeditionProgress: "{done}/10 richtige Antworten · Belohnung: 10 Glanz",
+    streakPreserved: "Deine Fundserie ist für heute bewahrt.",
+    weeklyExpedition: "Wochen-Expedition",
+    weeklyExpeditionTask: "Entdecke 10 neue Steine",
+    weeklyExpeditionProgress: "{done}/10 neue Steine · Belohnung: Siegel „Sammler“",
+    sealsTitle: "Siegel & Schätze",
+    sealFirst: "Erster Fund",
+    sealStreak: "Fleißiger Sammler",
+    sealTwenty: "Hüter der 20",
+    sealGroups: "Gruppen-Meister",
+    sealFavorites: "Favoriten-Kenner",
+    sealPerfect: "Lupenrein",
+    sealCollector: "Sammler",
+    sealLocked: "Noch versiegelt",
+    inCollection: "Im Besitz",
+    favorite: "Favorit",
+    dailyStreak: "Fundserie",
+    streakDay: "Tag {count}",
+    preserveStreak: "Fundserie bewahren",
+    newRank: "Ein neuer Rang: {rank}!",
+    roundLoot: "Beute: {glanz} Glanz · {newStones} neue Steine · Tag {streak} Fundserie",
+    newSeals: "Neue Siegel: {seals}",
+    noNewSeals: "Noch kein neues Siegel",
+    dataTools: "Einstellungen & Datensicherung",
+    showCollectionProgress: "Sammler-Fortschritt auf der Startseite anzeigen",
+    exportData: "Daten sichern",
+    restoreData: "Sicherung wiederherstellen",
+    resetData: "App-Daten zurücksetzen",
+    resetConfirm: "Alle Lernstände und Einstellungen auf diesem Gerät zurücksetzen? Exportiere vorher eine Sicherung, wenn du sie behalten möchtest.",
+    resetDone: "Die App-Daten wurden zurückgesetzt.",
+    exportDone: "Sicherung wurde heruntergeladen.",
+    importDone: "Sicherung wurde wiederhergestellt.",
+    importError: "Sicherung konnte nicht gelesen werden. Deine vorhandenen Daten sind unverändert.",
+    noOwnedStones: "Deine sicher gelernten Steine erscheinen hier.",
+    crystalDiagram: "Schematische Darstellung des Kristallsystems",
     propertyName: "Name",
     propertyHardness: "Mohs-Härte",
     propertyFormula: "Chemische Formel",
@@ -117,6 +168,8 @@ const translations = {
     propertiesTab: "Properties",
     pageTitle: "Learn one stone at a time.",
     pageDescription: "Recognize the gemstone. Discover what makes it distinct.",
+    modeTitle: "Practice format",
+    homeSpecimenLabel: "A stone from your learning path",
     streak: "day streak",
     due: "ready to review",
     specimen: "Specimen",
@@ -127,14 +180,13 @@ const translations = {
     choice: "Choose",
     matching: "Match",
     review: "Review",
-    propertyLabel: "Property to practice",
     next: "Next stone",
     source: "View source",
     progressTitle: "Your learning",
     progressEmpty: "Your progress stays on this device.",
     progressDone: "Practiced today",
     difficultList: "Practice again",
-    collectionTitle: "All specimens",
+    collectionTitle: "Stone library",
     searchLabel: "Search gemstones",
     searchPlaceholder: "Search name, color, or location",
     attribution: "Gemstone profiles and images:",
@@ -149,19 +201,28 @@ const translations = {
     knewIt: "I knew it",
     practiceAgain: "Practice again",
     correct: "Correct — well recognized.",
-    incorrect: "Not quite. The source answer is:",
+    incorrect: "Close — take another look at the stone. The answer is:",
     selectPair: "Choose on the left, then match it on the right.",
     wrongPair: "That is not a match yet. Try again.",
     matched: "Match found.",
     allMatched: "All pairs matched. Nicely done!",
     continue: "Keep learning",
     roundReady: "New round",
-    roundTitle: "Choose your mode",
-    roundDescription: "10 tasks. Your selected mode stays fixed until the end.",
-    startRound: "Start round",
+    roundTitle: "Choose your learning path",
+    roundDescription: "Choose a manageable learning path. You can change your goal any time.",
+    goalScopeLabel: "Your learning path",
+    goalGroupLabel: "Stone group",
+    scopeStarter: "20 foundation stones",
+    scopeFavorites: "My favorites",
+    scopeFamily: "One stone group",
+    scopeAll: "All stones",
+    goalSummary: "{count} stones in your learning path. A round has up to 10 questions.",
+    goalNoFavorites: "Mark some favorites in the Stone library first.",
+    goalEmptyGroup: "There are no matching questions in this stone group.",
+    startRound: "Start today's round",
     roundComplete: "Round complete",
     newRound: "Start new round",
-    roundResult: "{correct} of 10 correct",
+    roundResult: "{correct} of {total} correct",
     roundResultDetail: "Mode: {mode}",
     noQuestions: "The source has no facts for this property yet.",
     missingSource: "Not specified in the source",
@@ -184,6 +245,47 @@ const translations = {
     sourceCount: "{count} encyclopedia profiles",
     noSearchResults: "No matching gemstones found.",
     searchResults: "{shown} of {total} stones",
+    myCollection: "My collection",
+    collectionSummary: "{owned} confidently learned stones · {seals} opened seals",
+    rankNames: "Rough|Cut|Gleaming|Jewel|Masterstone",
+    glanzUnit: "Glanz",
+    dailyExpedition: "Daily expedition",
+    dailyExpeditionTask: "Recognize 10 stones correctly",
+    dailyExpeditionProgress: "{done}/10 correct answers · Reward: 10 Glanz",
+    streakPreserved: "Your find series is preserved for today.",
+    weeklyExpedition: "Weekly expedition",
+    weeklyExpeditionTask: "Discover 10 new stones",
+    weeklyExpeditionProgress: "{done}/10 new stones · Reward: “Collector” seal",
+    sealsTitle: "Seals & treasures",
+    sealFirst: "First find",
+    sealStreak: "Diligent collector",
+    sealTwenty: "Keeper of 20",
+    sealGroups: "Group master",
+    sealFavorites: "Favorite expert",
+    sealPerfect: "Flawless lens",
+    sealCollector: "Collector",
+    sealLocked: "Still sealed",
+    inCollection: "Collected",
+    favorite: "Favorite",
+    dailyStreak: "Find series",
+    streakDay: "Day {count}",
+    preserveStreak: "Preserve find series",
+    newRank: "A new rank: {rank}!",
+    roundLoot: "Finds: {glanz} Glanz · {newStones} new stones · Day {streak} find series",
+    newSeals: "New seals: {seals}",
+    noNewSeals: "No new seal this time",
+    dataTools: "Settings & data backup",
+    showCollectionProgress: "Show collector progress on the home screen",
+    exportData: "Back up data",
+    restoreData: "Restore backup",
+    resetData: "Reset app data",
+    resetConfirm: "Reset all learning progress and settings on this device? Export a backup first if you want to keep them.",
+    resetDone: "App data has been reset.",
+    exportDone: "Backup downloaded.",
+    importDone: "Backup restored.",
+    importError: "Could not read the backup. Your existing data is unchanged.",
+    noOwnedStones: "Stones you have confidently learned will appear here.",
+    crystalDiagram: "Schematic crystal-system illustration",
     propertyName: "Name",
     propertyHardness: "Mohs hardness",
     propertyFormula: "Chemical formula",
@@ -241,6 +343,22 @@ const learningOptions = [
   ...propertyOptions,
 ];
 
+const FOUNDATION_STONE_IDS = [
+  "gem-006", "gem-007", "gem-012", "gem-016", "gem-070", "gem-077", "gem-085",
+  "gem-095", "gem-102", "gem-133", "gem-142", "gem-154", "gem-171", "gem-174",
+  "gem-183", "gem-211", "gem-213", "gem-254", "gem-255", "gem-280",
+];
+const RANK_THRESHOLDS = [0, 20, 60, 130, 250];
+const SEALS = [
+  ["first", "sealFirst"],
+  ["streak", "sealStreak"],
+  ["twenty", "sealTwenty"],
+  ["groups", "sealGroups"],
+  ["favorites", "sealFavorites"],
+  ["perfect", "sealPerfect"],
+  ["collector", "sealCollector"],
+];
+
 const colorNames = {
   de: {
     weiß: "#f7f5eb", weiss: "#f7f5eb", farblos: "#d8e5e2", blau: "#5288c4", braun: "#80604a",
@@ -255,6 +373,7 @@ const colorNames = {
 };
 
 const STORAGE_KEY = "lernstein-state-v1";
+const StateStore = window.LernsteinState;
 const translationsFor = (key) => translations[state.language][key] || key;
 const ui = {
   libraryCount: document.querySelector("#library-count"),
@@ -280,6 +399,21 @@ const ui = {
   propertyScale: document.querySelector("#property-scale"),
   colorText: document.querySelector("#color-reading-text"),
   sourceNote: document.querySelector("#source-note"),
+  crystalSystemVisual: document.querySelector("#crystal-system-visual"),
+  homeConfig: document.querySelector("#home-config"),
+  homeDailyBrief: document.querySelector(".home-daily-brief"),
+  homeDailyCopy: document.querySelector("#home-daily-copy"),
+  homeDailyFill: document.querySelector("#home-daily-fill"),
+  homeSpecimen: document.querySelector("#home-specimen"),
+  homeSpecimenImage: document.querySelector("#home-specimen-image"),
+  homeSpecimenName: document.querySelector("#home-specimen-name"),
+  homeSpecimenFamily: document.querySelector("#home-specimen-family"),
+  workbench: document.querySelector(".workbench"),
+  roundConfig: document.querySelector(".round-config"),
+  goalScope: document.querySelector("#goal-scope"),
+  goalGroup: document.querySelector("#goal-group"),
+  goalGroupLabel: document.querySelector("#goal-group-label"),
+  goalSummary: document.querySelector("#goal-summary"),
   roundStart: document.querySelector("#round-start"),
   roundResult: document.querySelector("#round-result"),
   roundResultTitle: document.querySelector("#round-result-title"),
@@ -289,8 +423,6 @@ const ui = {
   question: document.querySelector("#question-title"),
   hint: document.querySelector("#question-hint"),
   modes: [...document.querySelectorAll(".mode-button")],
-  propertyWrap: document.querySelector("#property-picker-wrap"),
-  propertyPicker: document.querySelector("#property-picker"),
   matchingVariants: document.querySelector("#matching-variants"),
   answerArea: document.querySelector("#answer-area"),
   feedback: document.querySelector("#feedback"),
@@ -307,40 +439,34 @@ const ui = {
   collectionSearch: document.querySelector("#collection-search"),
   collectionStatus: document.querySelector("#collection-status"),
   collectionList: document.querySelector("#collection-list"),
+  collectorSection: document.querySelector("#collection-progress"),
+  collectorSummary: document.querySelector("#collector-summary"),
+  preserveStreakButton: document.querySelector("#preserve-streak-button"),
+  streakFeedback: document.querySelector("#streak-feedback"),
+  ownedStoneList: document.querySelector("#owned-stone-list"),
+  rankName: document.querySelector("#rank-name"),
+  glanzCount: document.querySelector("#glanz-count"),
+  facetTrack: document.querySelector("#facet-track"),
+  dailyExpeditionCopy: document.querySelector("#daily-expedition-copy"),
+  dailyExpeditionFill: document.querySelector("#daily-expedition-fill"),
+  weeklyExpeditionCopy: document.querySelector("#weekly-expedition-copy"),
+  weeklyExpeditionFill: document.querySelector("#weekly-expedition-fill"),
+  sealList: document.querySelector("#seal-list"),
+  gamificationToggle: document.querySelector("#gamification-toggle"),
+  exportButton: document.querySelector("#export-button"),
+  importFile: document.querySelector("#import-file"),
+  resetButton: document.querySelector("#reset-button"),
+  dataFeedback: document.querySelector("#data-feedback"),
 };
 
-function freshState() {
-  return {
-    language: "de",
-    theme: "light",
-    category: "names",
-    mode: "type",
-    property: "hardness",
-    matchingVariant: "image",
-    progress: {},
-    markedStones: [],
-    daily: {},
-  };
-}
-
 let storageAvailable = true;
-let state = freshState();
+let state = StateStore.freshState();
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-  if (saved && typeof saved === "object") {
-    state = { ...freshState(), ...saved };
-    if (!["de", "en"].includes(state.language)) state.language = "de";
-    if (!["light", "dark"].includes(state.theme)) state.theme = "light";
-    if (!["names", "hardness", "properties"].includes(state.category)) state.category = "names";
-    if (!["type", "flashcard", "choice", "matching", "review"].includes(state.mode)) state.mode = "type";
-    if (!["image", "language"].includes(state.matchingVariant)) state.matchingVariant = "image";
-    if (!propertyOptions.some(([key]) => key === state.property)) state.property = "hardness";
-    if (!state.progress || typeof state.progress !== "object") state.progress = {};
-    if (!Array.isArray(state.markedStones)) state.markedStones = [];
-    if (!state.daily || typeof state.daily !== "object") state.daily = {};
-  }
+  if (saved) state = StateStore.normalizeState(saved);
 } catch {
   storageAvailable = false;
+  state = StateStore.freshState();
 }
 
 let gemstones = [];
@@ -352,8 +478,16 @@ let sessionNumber = 0;
 let roundActive = false;
 let roundAnswered = 0;
 let roundCorrect = 0;
-let roundMatchingCounted = false;
 const ROUND_LENGTH = 10;
+let roundLength = ROUND_LENGTH;
+let roundQueue = [];
+let roundGlanzStart = 0;
+let roundNewStoneStart = 0;
+let roundSealsStart = 0;
+let roundRankStart = 0;
+let roundFavoriteTarget = new Set();
+let roundFavoriteCorrect = new Set();
+let roundFavoriteErrors = new Set();
 let matchData = null;
 let matchSelectedId = null;
 let deferredInstallPrompt = null;
@@ -480,6 +614,62 @@ function candidatesFor(category = state.category, property = state.property) {
   return gemstones.filter((gem) => getExpectedValue(gem, category, property) !== null);
 }
 
+function goalBaseGems() {
+  if (state.goal.scope === "starter20") {
+    const ids = new Set(FOUNDATION_STONE_IDS);
+    return gemstones.filter((gem) => ids.has(gem.id));
+  }
+  if (state.goal.scope === "favorites") {
+    const ids = new Set(state.markedStones);
+    return gemstones.filter((gem) => ids.has(gem.id));
+  }
+  if (state.goal.scope === "family") {
+    return gemstones.filter((gem) => gem.family.de === state.goal.group);
+  }
+  return gemstones;
+}
+
+function goalCandidates(category = state.category, property = state.property) {
+  const baseIds = new Set(goalBaseGems().map((gem) => gem.id));
+  return candidatesFor(category, property).filter((gem) => baseIds.has(gem.id));
+}
+
+function updateGoalControls() {
+  ui.goalScope.value = state.goal.scope;
+  ui.goalGroup.replaceChildren();
+  const groups = [...new Map(gemstones.map((gem) => [gem.family.de, gem.family[state.language]])).entries()]
+    .sort((a, b) => a[1].localeCompare(b[1], state.language));
+  for (const [key, name] of groups) {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = name || key;
+    ui.goalGroup.append(option);
+  }
+  if (!groups.some(([key]) => key === state.goal.group)) state.goal.group = groups[0]?.[0] || "";
+  ui.goalGroup.value = state.goal.group;
+  ui.goalGroup.hidden = state.goal.scope !== "family";
+  ui.goalGroupLabel.hidden = state.goal.scope !== "family";
+  const pool = goalCandidates();
+  const noFavorites = state.goal.scope === "favorites" && !state.markedStones.length;
+  ui.goalSummary.textContent = noFavorites
+    ? translationsFor("goalNoFavorites")
+    : pool.length
+      ? translate("goalSummary", { count: pool.length })
+      : translationsFor("goalEmptyGroup");
+  ui.startRoundButton.disabled = !pool.length || (state.mode === "matching" && pool.length < 4);
+  renderHomeSpecimen();
+}
+
+function renderHomeSpecimen() {
+  const gem = goalBaseGems()[0];
+  ui.homeSpecimen.hidden = !gem;
+  if (!gem) return;
+  ui.homeSpecimenImage.src = `./${gem.image}`;
+  ui.homeSpecimenName.textContent = capitalizeName(gem.name[state.language]);
+  ui.homeSpecimenImage.alt = capitalizeName(gem.name[state.language]);
+  ui.homeSpecimenFamily.textContent = gem.family[state.language] || "";
+}
+
 function shuffled(values) {
   const result = [...values];
   for (let index = result.length - 1; index > 0; index -= 1) {
@@ -496,7 +686,14 @@ function dueForGem(gem, category = state.category, property = state.property) {
 }
 
 function chooseGem() {
-  const candidates = candidatesFor();
+  if (roundActive && roundQueue.length) {
+    const position = state.mode === "matching" && state.goal.scope === "favorites"
+      ? roundAnswered * 4
+      : roundAnswered;
+    currentGem = roundQueue[position % roundQueue.length];
+    return;
+  }
+  const candidates = goalCandidates();
   reviewFallback = false;
   if (!candidates.length) {
     currentGem = gemstones[Math.floor(Math.random() * gemstones.length)] || null;
@@ -607,15 +804,49 @@ function renderColorReadout(gem) {
   ui.colorReading.hidden = false;
 }
 
-function buildPropertyPicker() {
-  ui.propertyPicker.replaceChildren();
-  for (const [key, labelKey] of propertyOptions) {
-    const option = document.createElement("option");
-    option.value = key;
-    option.textContent = translationsFor(labelKey);
-    ui.propertyPicker.append(option);
+function renderCrystalSystem(gem) {
+  const rawSystems = gem.properties.crystal_system?.[state.language];
+  ui.crystalSystemVisual.replaceChildren();
+  ui.crystalSystemVisual.hidden = state.category !== "properties" || state.property !== "crystal_system" || !rawSystems;
+  if (ui.crystalSystemVisual.hidden) return;
+
+  const title = createElement("span", "crystal-diagram-label", translationsFor("crystalDiagram"));
+  const systems = String(rawSystems).split(/[,;،]/).map((system) => system.trim()).filter(Boolean);
+  const diagrams = createElement("div", "crystal-diagrams");
+  for (const system of systems) {
+    const normalized = normalizeAnswer(system);
+    const kind = normalized.includes("hexagonal") ? "hexagonal"
+      : normalized.includes("trigonal") ? "trigonal"
+        : normalized.includes("tetragonal") ? "tetragonal"
+          : normalized.includes("orthorhomb") ? "orthorhombic"
+            : normalized.includes("monoclin") ? "monoclinic"
+              : normalized.includes("triklin") || normalized.includes("triclin") ? "triclinic"
+                : normalized.includes("amorph") ? "amorphous"
+                  : "cubic";
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 120 90");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `${translationsFor("crystalDiagram")}: ${system}`);
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const paths = {
+      cubic: "M28 29 60 14 92 29 60 46ZM28 29v34l32 17V46m32-17v34L60 80",
+      tetragonal: "M35 32 60 18 85 32 60 47ZM35 32v36l25 13V47m25-15v36L60 81",
+      orthorhombic: "M26 34 56 18 91 33 60 50ZM26 34v31l34 18V50m31-17v32L60 83",
+      hexagonal: "M42 25 60 16 78 25 78 43 60 52 42 43ZM42 25v34l18 11 18-11V43m-18 9v18",
+      trigonal: "M31 33 59 17 89 31 62 47ZM31 33v34l31 15V47m27-16v33L62 82",
+      monoclinic: "M34 28 64 19 89 38 59 48ZM34 28v34l25 19V48m30-10v34L59 81",
+      triclinic: "M33 31 65 21 91 40 56 50ZM33 31v34l23 18V50m35-10v34L56 83",
+      amorphous: "M38 31 51 20 69 24 83 36 78 54 88 64 66 76 48 69 35 52Z",
+    };
+    path.setAttribute("d", paths[kind]);
+    path.setAttribute("class", "crystal-diagram-lines");
+    svg.append(path);
+    const label = createElement("span", "crystal-system-name", system);
+    const item = createElement("figure", "crystal-diagram");
+    item.append(svg, label);
+    diagrams.append(item);
   }
-  ui.propertyPicker.value = state.property;
+  ui.crystalSystemVisual.append(title, diagrams);
 }
 
 function buildLearningTabs() {
@@ -667,8 +898,6 @@ function renderHeadings() {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  ui.propertyWrap.hidden = state.category !== "properties";
-  ui.propertyPicker.value = state.property;
   if (state.category === "names") {
     ui.pageTitle.textContent = translationsFor("names");
     ui.pageDescription.textContent = translationsFor("pageDescription");
@@ -701,11 +930,12 @@ function renderSpecimen() {
   ui.specimenFamily.textContent = currentGem.family[state.language] || "";
   ui.specimenFamily.hidden = state.category === "names";
   renderColorReadout(currentGem);
+  renderCrystalSystem(currentGem);
   ui.source.href = currentGem.source[state.language];
   ui.source.hidden = false;
   ui.bookmark.setAttribute("aria-pressed", String(state.markedStones.includes(currentGem.id)));
   ui.bookmark.firstElementChild.textContent = state.markedStones.includes(currentGem.id) ? "★" : "☆";
-  ui.sequence.textContent = `${Math.max(1, sessionNumber)} / 10`;
+  ui.sequence.textContent = `${Math.max(1, sessionNumber)} / ${roundLength}`;
 }
 
 function showFeedback(message, kind = "note") {
@@ -749,21 +979,124 @@ function markDailyPractice() {
   state.daily[day].completed += 1;
 }
 
+function weekKey(date = new Date()) {
+  const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return todayKey(monday);
+}
+
+function dayGap(from, to) {
+  return Math.round((new Date(`${to}T12:00:00`) - new Date(`${from}T12:00:00`)) / 86400000);
+}
+
+function currentRankIndex(glanz = state.gamification.glanz) {
+  return RANK_THRESHOLDS.reduce((index, threshold, candidate) => (glanz >= threshold ? candidate : index), 0);
+}
+
+function addSeal(seal) {
+  if (!state.gamification.seals.includes(seal)) state.gamification.seals.push(seal);
+}
+
+function refreshExpeditionWindows() {
+  const gamification = state.gamification;
+  const day = todayKey();
+  const week = weekKey();
+  if (gamification.dailyExpedition.day !== day) {
+    gamification.dailyExpedition = { day, correct: 0, rounds: 0, claimed: false, correctStones: [] };
+  }
+  if (gamification.weeklyExpedition.week !== week) {
+    gamification.weeklyExpedition = { week, newStones: [], crystalSystems: [] };
+  }
+}
+
+function updateFundserie() {
+  const fundserie = state.gamification.fundserie;
+  const day = todayKey();
+  if (fundserie.lastDay === day) return;
+  const gap = fundserie.lastDay ? dayGap(fundserie.lastDay, day) : 0;
+  fundserie.days = gap === 1 ? fundserie.days + 1 : 1;
+  fundserie.lastDay = day;
+  if (fundserie.days >= 7) addSeal("streak");
+}
+
+function preserveFundserie() {
+  const fundserie = state.gamification.fundserie;
+  const day = todayKey();
+  const week = weekKey();
+  if (!fundserie.lastDay || dayGap(fundserie.lastDay, day) !== 2 || fundserie.lastGraceWeek === week) return;
+  fundserie.lastDay = todayKey(new Date(Date.now() - 86400000));
+  fundserie.lastGraceWeek = week;
+  persist();
+  ui.streakFeedback.textContent = translationsFor("streakPreserved");
+  ui.streakFeedback.hidden = false;
+}
+
+function updateCollectionSeals() {
+  const owned = new Set(state.gamification.ownedStones);
+  if (FOUNDATION_STONE_IDS.every((id) => owned.has(id))) addSeal("twenty");
+}
+
+function recordCorrectRecognition(gem, entry) {
+  const gamification = state.gamification;
+  refreshExpeditionWindows();
+  const rankBefore = currentRankIndex();
+  gamification.glanz += 1;
+  gamification.correctStreak += 1;
+  if (gamification.correctStreak % 5 === 0) gamification.glanz += 2;
+  updateFundserie();
+
+  const daily = gamification.dailyExpedition;
+  daily.correct += 1;
+  if (!daily.correctStones.includes(gem.id)) daily.correctStones.push(gem.id);
+  if (daily.correct >= 10 && !daily.claimed) {
+    daily.claimed = true;
+    gamification.glanz += 10;
+  }
+
+  const weekly = gamification.weeklyExpedition;
+  const firstDiscovery = !gamification.discoveredStones.includes(gem.id);
+  if (firstDiscovery) {
+    gamification.discoveredStones.push(gem.id);
+    if (!weekly.newStones.includes(gem.id)) weekly.newStones.push(gem.id);
+  }
+  if (state.category === "properties" && state.property === "crystal_system") {
+    const system = gem.properties.crystal_system?.de;
+    if (system && !weekly.crystalSystems.includes(system)) weekly.crystalSystems.push(system);
+  }
+  const masteredBefore = gamification.ownedStones.includes(gem.id);
+  const hasMastery = entry.repetitions >= 3 || Object.entries(state.progress).some(([key, progress]) =>
+    key.startsWith(`${gem.id}:`) && Number(progress.repetitions) >= 3);
+  if (hasMastery && !masteredBefore) gamification.ownedStones.push(gem.id);
+  if (weekly.newStones.length >= 10) addSeal("collector");
+  updateCollectionSeals();
+  if (currentRankIndex() > rankBefore) {
+    ui.rankName.classList.remove("is-new-rank");
+    requestAnimationFrame(() => ui.rankName.classList.add("is-new-rank"));
+  }
+  if (typeof navigator.vibrate === "function") navigator.vibrate(12);
+}
+
 function recordResult(gem, correct) {
   const field = state.category === "properties" ? state.property : state.category;
   const key = `${gem.id}:${field}`;
   const entry = state.progress[key] || { repetitions: 0, lapses: 0, due: 0 };
+  if (roundActive && roundFavoriteTarget.has(gem.id)) {
+    if (correct) roundFavoriteCorrect.add(gem.id);
+    else roundFavoriteErrors.add(gem.id);
+  }
   if (correct) {
     const intervals = [1, 3, 7, 14, 30];
     entry.repetitions += 1;
     const days = intervals[Math.min(entry.repetitions - 1, intervals.length - 1)];
     entry.due = Date.now() + days * 24 * 60 * 60 * 1000;
     entry.lastResult = "correct";
+    recordCorrectRecognition(gem, entry);
   } else {
     entry.lapses += 1;
     entry.repetitions = 0;
     entry.due = Date.now() + 10 * 60 * 1000;
     entry.lastResult = "incorrect";
+    state.gamification.correctStreak = 0;
   }
   entry.lastSeen = Date.now();
   state.progress[key] = entry;
@@ -776,7 +1109,7 @@ function countRoundResult(correct) {
   if (!roundActive) return;
   roundAnswered += 1;
   if (correct) roundCorrect += 1;
-  ui.sequence.textContent = `${Math.min(roundAnswered + 1, ROUND_LENGTH)} / ${ROUND_LENGTH}`;
+  ui.sequence.textContent = `${Math.min(roundAnswered + 1, roundLength)} / ${roundLength}`;
 }
 
 function completeAnswer(userAnswer) {
@@ -826,7 +1159,7 @@ function renderTypedAnswer() {
 
 function optionValues() {
   const expected = expectedForCurrent();
-  const eligible = candidatesFor().filter((gem) => gem.id !== currentGem.id);
+  const eligible = goalCandidates().filter((gem) => gem.id !== currentGem.id);
   const wrong = shuffled(eligible)
     .map((gem) => getExpectedValue(gem))
     .filter((value) => value !== null && normalizeAnswer(displayValue(value)) !== normalizeAnswer(displayValue(expected)))
@@ -911,7 +1244,7 @@ function renderMatching() {
   left.append(createElement("span", "matching-heading", translationsFor("propertyName")));
   right.append(createElement("span", "matching-heading",
     state.matchingVariant === "language" ? translationsFor("otherLanguage") : translationsFor("displayPair")));
-  const rightOrder = shuffled(matchData.pairs);
+  const rightOrder = matchData.rightOrder;
   for (const pair of matchData.pairs) {
     const button = createElement("button", "match-option", capitalizeName(pair.gem.name[state.language]));
     button.type = "button";
@@ -949,22 +1282,24 @@ function renderMatching() {
   }
   board.append(left, right);
   ui.answerArea.append(board);
-  if (matchData.matched.size === matchData.pairs.length) {
-    hasAnswered = true;
-    countRoundResult(true);
-    recordResult(currentGem, true);
-    showFeedback(translationsFor("allMatched"), "correct");
-    ui.next.hidden = false;
-  }
 }
 
 function createMatchData() {
-  const eligible = candidatesFor();
+  const eligible = goalCandidates();
   if (eligible.length < 4) {
     matchData = null;
     return;
   }
-  const pool = shuffled(eligible).slice(0, 4);
+  let pool;
+  if (roundActive && state.goal.scope === "favorites") {
+    pool = roundQueue.slice(roundAnswered * 4, roundAnswered * 4 + 4);
+    if (pool.length < 4) {
+      const alreadySelected = new Set(pool.map((gem) => gem.id));
+      pool.push(...shuffled(eligible.filter((gem) => !alreadySelected.has(gem.id))).slice(0, 4 - pool.length));
+    }
+  } else {
+    pool = shuffled(eligible).slice(0, 4);
+  }
   matchData = {
     pairs: pool.map((gem) => ({
       gem,
@@ -974,6 +1309,7 @@ function createMatchData() {
     })),
     matched: new Set(),
   };
+  matchData.rightOrder = shuffled(matchData.pairs);
   matchSelectedId = null;
 }
 
@@ -991,11 +1327,21 @@ function selectMatch(side, gemId) {
   }
   if (matchSelectedId === gemId) {
     matchData.matched.add(gemId);
+    const matchedGem = matchData.pairs.find((pair) => pair.gem.id === gemId)?.gem;
+    if (matchedGem) recordResult(matchedGem, true);
     matchSelectedId = null;
     hideFeedback();
+    if (matchData.matched.size === matchData.pairs.length) {
+      hasAnswered = true;
+      countRoundResult(true);
+      showFeedback(translationsFor("allMatched"), "correct");
+      ui.next.hidden = false;
+    }
     renderAnswerArea();
-    renderProgress();
     return;
+  }
+  for (const id of [matchSelectedId, gemId]) {
+    if (roundFavoriteTarget.has(id)) roundFavoriteErrors.add(id);
   }
   matchSelectedId = null;
   showFeedback(translationsFor("wrongPair"), "incorrect");
@@ -1045,12 +1391,12 @@ function renderQuestion() {
 
 function nextQuestion() {
   if (!roundActive) return;
-  if (roundAnswered >= ROUND_LENGTH) {
+  if (roundAnswered >= roundLength) {
     finishRound();
     return;
   }
-  sessionNumber += 1;
   chooseGem();
+  sessionNumber = roundAnswered + 1;
   renderQuestion();
 }
 
@@ -1073,6 +1419,7 @@ function setRoundControlsVisible(active) {
   document.querySelector(".collection-section").hidden = active;
   document.querySelector(".topbar").hidden = active;
   ui.roundStart.hidden = active;
+  ui.roundConfig.hidden = active;
   ui.roundResult.hidden = true;
   ui.modes.forEach((button) => {
     button.disabled = active;
@@ -1082,14 +1429,14 @@ function setRoundControlsVisible(active) {
   ui.bookmark.hidden = !active;
   document.querySelector(".exercise-topline").hidden = !active;
   document.querySelector(".question-block").hidden = !active;
-  ui.propertyWrap.hidden = !active || state.category !== "properties";
   ui.answerArea.hidden = !active;
   ui.feedback.hidden = true;
-  ui.sequence.textContent = active ? `${Math.min(roundAnswered + 1, ROUND_LENGTH)} / ${ROUND_LENGTH}` : "0 / 10";
+  ui.sequence.textContent = active ? `${Math.min(roundAnswered + 1, roundLength)} / ${roundLength}` : "0 / 0";
 }
 
 function showRoundSetup() {
   document.body.classList.remove("round-active");
+  document.body.classList.remove("round-result-active");
   ui.learningTabs.hidden = false;
   document.querySelector(".topbar").hidden = false;
   document.querySelector(".study-heading").hidden = false;
@@ -1098,27 +1445,57 @@ function showRoundSetup() {
   roundActive = false;
   roundAnswered = 0;
   roundCorrect = 0;
+  roundQueue = [];
+  roundLength = ROUND_LENGTH;
+  ui.roundConfig.hidden = false;
+  ui.homeConfig.hidden = false;
+  ui.workbench.hidden = true;
   ui.roundStart.hidden = false;
   ui.roundResult.hidden = true;
-  ui.sequence.textContent = "0 / 10";
+  ui.sequence.textContent = "0 / 0";
   ui.next.hidden = true;
   ui.source.hidden = true;
   ui.bookmark.hidden = true;
   document.querySelector(".exercise-topline").hidden = true;
   document.querySelector(".question-block").hidden = true;
-  ui.propertyWrap.hidden = true;
   ui.answerArea.hidden = true;
   ui.feedback.hidden = true;
   ui.modes.forEach((button) => {
     button.disabled = false;
   });
+  updateGoalControls();
 }
 
 function startRound() {
+  let candidates = goalCandidates();
+  reviewFallback = false;
+  if (state.mode === "review") {
+    const due = candidates.filter((gem) => dueForGem(gem));
+    if (due.length) candidates = due;
+    else reviewFallback = true;
+  }
+  if (!candidates.length || (state.mode === "matching" && candidates.length < 4)) {
+    updateGoalControls();
+    return;
+  }
+  roundLength = state.goal.scope === "favorites"
+    ? state.mode === "matching" ? Math.ceil(candidates.length / 4) : candidates.length
+    : Math.min(ROUND_LENGTH, candidates.length);
+  roundQueue = shuffled(candidates).slice(0, state.goal.scope === "favorites" ? candidates.length : roundLength);
+  roundFavoriteTarget = state.goal.scope === "favorites" ? new Set(candidates.map((gem) => gem.id)) : new Set();
+  roundFavoriteCorrect = new Set();
+  roundFavoriteErrors = new Set();
   roundActive = true;
   roundAnswered = 0;
   roundCorrect = 0;
+  roundGlanzStart = state.gamification.glanz;
+  roundSealsStart = state.gamification.seals.length;
+  roundRankStart = currentRankIndex();
+  refreshExpeditionWindows();
+  roundNewStoneStart = state.gamification.weeklyExpedition.newStones.length;
   sessionNumber = 1;
+  ui.homeConfig.hidden = true;
+  ui.workbench.hidden = false;
   setRoundControlsVisible(true);
   chooseGem();
   renderQuestion();
@@ -1133,12 +1510,48 @@ function finishRound() {
   document.querySelector(".progress-section").hidden = false;
   document.querySelector(".collection-section").hidden = false;
   roundActive = false;
+  refreshExpeditionWindows();
+  state.gamification.dailyExpedition.rounds += 1;
+  addSeal("first");
+  if (roundCorrect === roundLength) addSeal("perfect");
+  if (roundFavoriteTarget.size
+    && [...roundFavoriteTarget].every((id) => roundFavoriteCorrect.has(id))
+    && roundFavoriteErrors.size === 0) addSeal("favorites");
+  if (state.goal.scope === "family" && state.goal.group) {
+    if (!state.gamification.groupRounds.includes(state.goal.group)) {
+      state.gamification.groupRounds.push(state.goal.group);
+    }
+    const allFamilies = new Set(gemstones.map((gem) => gem.family.de).filter(Boolean));
+    if ([...allFamilies].every((family) => state.gamification.groupRounds.includes(family))) addSeal("groups");
+  }
   setRoundControlsVisible(false);
   ui.roundStart.hidden = true;
+  ui.roundConfig.hidden = true;
   ui.roundResult.hidden = false;
-  ui.roundResultTitle.textContent = translate("roundResult", { correct: roundCorrect });
-  ui.roundResultDetail.textContent = translate("roundResultDetail", { mode: getModeLabel() });
-  ui.sequence.textContent = `${ROUND_LENGTH} / ${ROUND_LENGTH}`;
+  const newStones = Math.max(0, state.gamification.weeklyExpedition.newStones.length - roundNewStoneStart);
+  const glanz = Math.max(0, state.gamification.glanz - roundGlanzStart);
+  const newSeals = state.gamification.seals
+    .slice(roundSealsStart)
+    .map((seal) => translationsFor(SEALS.find(([id]) => id === seal)?.[1] || seal));
+  const loot = translate("roundLoot", {
+    glanz,
+    newStones,
+    streak: state.gamification.fundserie.days,
+  });
+  const sealText = newSeals.length
+    ? translate("newSeals", { seals: newSeals.join(", ") })
+    : translationsFor("noNewSeals");
+  const rankText = currentRankIndex() > roundRankStart
+    ? translate("newRank", { rank: translationsFor("rankNames").split("|")[currentRankIndex()] })
+    : "";
+  ui.roundResultTitle.textContent = translate("roundResult", { correct: roundCorrect, total: roundLength });
+  ui.roundResultDetail.textContent = [
+    translate("roundResultDetail", { mode: getModeLabel() }),
+    loot,
+    sealText,
+    rankText,
+  ].filter(Boolean).join(" · ");
+  ui.sequence.textContent = `${roundLength} / ${roundLength}`;
   ui.next.hidden = true;
   ui.answerArea.hidden = true;
   ui.feedback.hidden = true;
@@ -1146,31 +1559,88 @@ function finishRound() {
   ui.bookmark.hidden = true;
   document.querySelector(".exercise-topline").hidden = true;
   document.querySelector(".question-block").hidden = true;
-  ui.propertyWrap.hidden = true;
   ui.modes.forEach((button) => {
     button.disabled = false;
   });
+  document.body.classList.add("round-result-active");
+  persist();
 }
 
 function renderDueAndStreak() {
   const now = Date.now();
   const dueCount = Object.values(state.progress).filter((entry) => Number(entry.due) <= now).length;
   ui.due.textContent = String(dueCount);
-  const days = Object.keys(state.daily).filter((day) => state.daily[day]?.completed > 0).sort().reverse();
-  const today = todayKey();
-  const yesterday = todayKey(new Date(Date.now() - 24 * 60 * 60 * 1000));
-  if (!days.length || (days[0] !== today && days[0] !== yesterday)) {
-    ui.streak.textContent = "0";
-    return;
+  const lastDay = state.gamification.fundserie.lastDay;
+  const gap = lastDay ? dayGap(lastDay, todayKey()) : Infinity;
+  ui.streak.textContent = String(gap <= 1 ? state.gamification.fundserie.days : 0);
+  const canPreserve = gap === 2 && state.gamification.fundserie.lastGraceWeek !== weekKey();
+  ui.preserveStreakButton.hidden = !canPreserve || !state.gamification.enabled;
+}
+
+function renderCollectorProgress() {
+  const gamification = state.gamification;
+  ui.collectorSection.hidden = !gamification.enabled;
+  ui.homeDailyBrief.hidden = !gamification.enabled;
+  ui.gamificationToggle.checked = gamification.enabled;
+  if (!gamification.enabled) return;
+  refreshExpeditionWindows();
+
+  const rank = currentRankIndex();
+  const rankNames = translationsFor("rankNames").split("|");
+  const currentThreshold = RANK_THRESHOLDS[rank];
+  const nextThreshold = RANK_THRESHOLDS[rank + 1] ?? currentThreshold;
+  const facetCount = 10;
+  const filled = rank === RANK_THRESHOLDS.length - 1
+    ? facetCount
+    : Math.floor(((gamification.glanz - currentThreshold) / (nextThreshold - currentThreshold)) * facetCount);
+  ui.rankName.textContent = rankNames[rank];
+  ui.glanzCount.textContent = `${gamification.glanz} ${translationsFor("glanzUnit")}`;
+  ui.facetTrack.replaceChildren();
+  ui.facetTrack.setAttribute("aria-valuemin", String(currentThreshold));
+  ui.facetTrack.setAttribute("aria-valuemax", String(nextThreshold));
+  ui.facetTrack.setAttribute("aria-valuenow", String(gamification.glanz));
+  for (let index = 0; index < facetCount; index += 1) {
+    const facet = createElement("span", "facet");
+    if (index < filled) facet.classList.add("is-filled");
+    ui.facetTrack.append(facet);
   }
-  let streak = 0;
-  let expectedDate = new Date(`${days[0]}T12:00:00`);
-  for (const day of days) {
-    if (day !== todayKey(expectedDate)) break;
-    streak += 1;
-    expectedDate.setDate(expectedDate.getDate() - 1);
+
+  const owned = new Set(gamification.ownedStones);
+  ui.collectorSummary.textContent = translate("collectionSummary", {
+    owned: owned.size,
+    seals: gamification.seals.length,
+  });
+  ui.ownedStoneList.replaceChildren();
+  const ownedGems = gemstones.filter((gem) => owned.has(gem.id));
+  if (!ownedGems.length) {
+    ui.ownedStoneList.append(createElement("span", "collection-status", translationsFor("noOwnedStones")));
+  } else {
+    for (const gem of ownedGems.slice(0, 10)) {
+      const item = createElement("span", "owned-stone");
+      item.append(createElement("span", "owned-mark", "✓"), createElement("span", "", capitalizeName(gem.name[state.language])));
+      ui.ownedStoneList.append(item);
+    }
   }
-  ui.streak.textContent = String(streak);
+
+  const daily = gamification.dailyExpedition;
+  const dailyDone = Math.min(daily.correct, 10);
+  const dailyCopy = `${translationsFor("dailyExpeditionTask")} · ${translate("dailyExpeditionProgress", { done: dailyDone })}`;
+  ui.dailyExpeditionCopy.textContent = dailyCopy;
+  ui.dailyExpeditionFill.style.transform = `scaleX(${dailyDone / 10})`;
+  ui.homeDailyCopy.textContent = dailyCopy;
+  ui.homeDailyFill.style.transform = `scaleX(${dailyDone / 10})`;
+  const weekly = gamification.weeklyExpedition;
+  const weeklyDone = Math.min(weekly.newStones.length, 10);
+  ui.weeklyExpeditionCopy.textContent = `${translationsFor("weeklyExpeditionTask")} · ${translate("weeklyExpeditionProgress", { done: weeklyDone })}`;
+  ui.weeklyExpeditionFill.style.transform = `scaleX(${weeklyDone / 10})`;
+
+  ui.sealList.replaceChildren();
+  for (const [id, labelKey] of SEALS) {
+    const seal = createElement("span", `seal${gamification.seals.includes(id) ? " is-open" : ""}`);
+    seal.textContent = `${gamification.seals.includes(id) ? "✦" : "◇"} ${translationsFor(labelKey)}`;
+    if (!gamification.seals.includes(id)) seal.title = translationsFor("sealLocked");
+    ui.sealList.append(seal);
+  }
 }
 
 function renderProgress() {
@@ -1183,6 +1653,7 @@ function renderProgress() {
     : translationsFor("progressEmpty");
   renderDueAndStreak();
   renderDifficultList();
+  renderCollectorProgress();
 }
 
 function renderDifficultList() {
@@ -1229,13 +1700,21 @@ function renderCollection(query = "") {
       ...(gem.locations.en || []),
       gem.properties.color.de,
       gem.properties.color.en,
+      gem.properties.crystal_system?.de,
+      gem.properties.chemical_formula?.de,
+      gem.properties.hardness?.de,
     ].filter(Boolean).map(normalizeAnswer).join(" ");
     return haystack.includes(search);
   });
   ui.collectionList.replaceChildren();
   const fragment = document.createDocumentFragment();
+  const owned = new Set(state.gamification.ownedStones);
   for (const gem of results) {
     const row = createElement("div", "collection-row");
+    const image = createElement("img", "collection-thumb");
+    image.src = `./${gem.image}`;
+    image.alt = "";
+    image.loading = "lazy";
     const name = createElement("button", "", capitalizeName(gem.name[state.language]));
     name.type = "button";
     name.addEventListener("click", () => {
@@ -1251,12 +1730,35 @@ function renderCollection(query = "") {
       hardness.setAttribute("aria-label", `${displayValue(hardnessValue)}. ${translationsFor("incompleteHardness")}`);
     }
     const family = createElement("span", "collection-family", gem.family[state.language] || "—");
+    const details = createElement("span", "collection-details");
+    const detailsText = [
+      gem.properties.color?.[state.language],
+      gem.properties.crystal_system?.[state.language],
+    ].filter(Boolean).join(" · ");
+    details.textContent = detailsText || translationsFor("missingSource");
+    const info = createElement("span", "collection-info");
+    info.append(hardness, family, details);
+    const ownership = createElement("span", `collection-ownership${owned.has(gem.id) ? " is-owned" : ""}`,
+      owned.has(gem.id) ? `✓ ${translationsFor("inCollection")}` : "");
+    const favorite = createElement("button", "collection-favorite", state.markedStones.includes(gem.id) ? "★" : "☆");
+    favorite.type = "button";
+    favorite.setAttribute("aria-label", `${translationsFor("favorite")}: ${capitalizeName(gem.name[state.language])}`);
+    favorite.setAttribute("aria-pressed", String(state.markedStones.includes(gem.id)));
+    favorite.addEventListener("click", () => {
+      const marked = new Set(state.markedStones);
+      if (marked.has(gem.id)) marked.delete(gem.id);
+      else marked.add(gem.id);
+      state.markedStones = [...marked];
+      persist();
+      updateGoalControls();
+      renderCollection(ui.collectionSearch.value);
+    });
     const source = createElement("a", "source-link", "↗");
     source.href = gem.source[state.language];
     source.target = "_blank";
     source.rel = "noreferrer";
     source.setAttribute("aria-label", `${translationsFor("source")}: ${capitalizeName(gem.name[state.language])}`);
-    row.append(name, hardness, family, source);
+    row.append(image, name, info, ownership, favorite, source);
     fragment.append(row);
   }
   ui.collectionList.append(fragment);
@@ -1275,6 +1777,7 @@ function switchCategory(category) {
     state.property = category;
   }
   chooseGem();
+  updateGoalControls();
   persist();
   renderQuestion();
 }
@@ -1283,6 +1786,7 @@ function switchMode(mode) {
   if (roundActive) return;
   state.mode = mode;
   chooseGem();
+  updateGoalControls();
   persist();
   renderQuestion();
 }
@@ -1339,6 +1843,85 @@ async function registerOfflineWorker() {
   }
 }
 
+function showDataFeedback(message, isError = false) {
+  ui.dataFeedback.hidden = false;
+  ui.dataFeedback.textContent = message;
+  ui.dataFeedback.classList.toggle("is-error", isError);
+}
+
+function renderCurrentState() {
+  roundActive = false;
+  currentGem = null;
+  showRoundSetup();
+  setTheme();
+  buildLearningTabs();
+  updateGoalControls();
+  chooseGem();
+  renderQuestion();
+  renderCollection();
+  renderProgress();
+}
+
+function exportData() {
+  const backup = StateStore.createBackup(state);
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = createElement("a");
+  link.href = url;
+  link.download = `lernstein-sicherung-${todayKey()}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+  showDataFeedback(translationsFor("exportDone"));
+}
+
+async function importData(file) {
+  try {
+    const restored = StateStore.parseBackup(await file.text());
+    const knownIds = new Set(gemstones.map((gem) => gem.id));
+    restored.markedStones = restored.markedStones.filter((id) => knownIds.has(id));
+    restored.gamification.ownedStones = restored.gamification.ownedStones.filter((id) => knownIds.has(id));
+    restored.gamification.dailyExpedition.correctStones =
+      restored.gamification.dailyExpedition.correctStones.filter((id) => knownIds.has(id));
+    restored.gamification.weeklyExpedition.newStones =
+      restored.gamification.weeklyExpedition.newStones.filter((id) => knownIds.has(id));
+    restored.progress = Object.fromEntries(Object.entries(restored.progress).filter(([key]) => {
+      const id = key.slice(0, key.lastIndexOf(":"));
+      return knownIds.has(id);
+    }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+    state = restored;
+    storageAvailable = true;
+    renderCurrentState();
+    showDataFeedback(translationsFor("importDone"));
+  } catch (error) {
+    console.error("Could not restore Lernstein data:", error);
+    showDataFeedback(translationsFor("importError"), true);
+  }
+}
+
+function resetData() {
+  if (!window.confirm(translationsFor("resetConfirm"))) return;
+  const fresh = StateStore.freshState();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+    state = fresh;
+    storageAvailable = true;
+    renderCurrentState();
+    showDataFeedback(translationsFor("resetDone"));
+  } catch (error) {
+    console.error("Could not reset Lernstein data:", error);
+    showDataFeedback(translationsFor("storageError"), true);
+  }
+}
+
+function updateViewportInsets() {
+  const visual = window.visualViewport;
+  const keyboardInset = visual
+    ? Math.max(0, window.innerHeight - visual.height - visual.offsetTop)
+    : 0;
+  document.documentElement.style.setProperty("--keyboard-inset", `${keyboardInset}px`);
+}
+
 function wireControls() {
   ui.modes.forEach((button) => button.addEventListener("click", () => switchMode(button.dataset.mode)));
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
@@ -1356,12 +1939,17 @@ function wireControls() {
     ui.roundResult.hidden = true;
     showRoundSetup();
   });
-  ui.propertyPicker.addEventListener("change", () => {
-    state.property = ui.propertyPicker.value;
-    chooseGem();
+  ui.goalScope.addEventListener("change", () => {
+    state.goal.scope = ui.goalScope.value;
+    updateGoalControls();
     persist();
-    renderQuestion();
   });
+  ui.goalGroup.addEventListener("change", () => {
+    state.goal.group = ui.goalGroup.value;
+    updateGoalControls();
+    persist();
+  });
+  ui.preserveStreakButton.addEventListener("click", preserveFundserie);
   ui.next.addEventListener("click", nextQuestion);
   ui.bookmark.addEventListener("click", () => {
     const marked = new Set(state.markedStones);
@@ -1374,6 +1962,8 @@ function wireControls() {
     }
     state.markedStones = [...marked];
     persist();
+    updateGoalControls();
+    renderCollection(ui.collectionSearch.value);
     renderSpecimen();
     ui.next.hidden = false;
   });
@@ -1381,9 +1971,8 @@ function wireControls() {
     state.language = state.language === "de" ? "en" : "de";
     persist();
     applyLanguage();
-    buildPropertyPicker();
     buildLearningTabs();
-    buildLearningTabs();
+    updateGoalControls();
     chooseGem();
     renderQuestion();
     renderCollection(ui.collectionSearch.value);
@@ -1395,12 +1984,27 @@ function wireControls() {
     persist();
   });
   ui.collectionSearch.addEventListener("input", () => renderCollection(ui.collectionSearch.value));
+  ui.gamificationToggle.addEventListener("change", () => {
+    state.gamification.enabled = ui.gamificationToggle.checked;
+    persist();
+  });
+  ui.exportButton.addEventListener("click", exportData);
+  ui.importFile.addEventListener("change", () => {
+    const file = ui.importFile.files?.[0];
+    if (file) importData(file);
+    ui.importFile.value = "";
+  });
+  ui.resetButton.addEventListener("click", resetData);
   ui.offlineButton.addEventListener("click", () => {
     offlineWorker?.postMessage({ type: "PRECACHE_IMAGES" });
     setOfflineStatus("checking");
   });
   window.addEventListener("offline", () => setOfflineStatus("offline"));
   window.addEventListener("online", () => setOfflineStatus("online"));
+  updateViewportInsets();
+  window.addEventListener("resize", updateViewportInsets);
+  window.visualViewport?.addEventListener("resize", updateViewportInsets);
+  window.visualViewport?.addEventListener("scroll", updateViewportInsets);
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
@@ -1418,7 +2022,6 @@ async function start() {
   wireControls();
   applyLanguage();
   setTheme();
-  buildPropertyPicker();
   buildLearningTabs();
   setOfflineStatus("checking");
   try {
@@ -1430,6 +2033,7 @@ async function start() {
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
     ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
     ui.collectionCount.textContent = String(gemstones.length);
+    updateGoalControls();
     showRoundSetup();
     renderCollection();
     renderProgress();
