@@ -1,0 +1,210 @@
+<!doctype html>
+<!--
+THESIS: A mineral study station replaces a stack of generic quiz cards with one specimen, one clear prompt, and the evidence behind each answer.
+OWN-WORLD: Cool mineral-paper field, deep ink, ruled measurement lines, and crisp colors sampled from real stones; simple faceted diagrams use a compact sans-serif system.
+STORY: Learners identify a stone, inspect sourced properties, and revisit difficult facts on a local schedule.
+FIRST VIEWPORT: Three learning tabs lead into a split specimen-and-question workspace; the gem image and geometric annotations own the left, while prompt and answer controls sit at right. Mobile stacks the same steps.
+FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ffce72d.
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf3f2">
+    <meta name="description" content="Lerne Edelsteine und ihre Eigenschaften mit Lernstein — zweisprachig, kostenlos und offline.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Lernstein">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <title>Lernstein — Edelsteine lernen</title>
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Lernstein – Startseite">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M12 6h24l8 13-20 23L4 19 12 6Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="m12 6 5 13h14l5-13M4 19h40M17 19l7 23 7-23" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span class="brand-name">Lernstein</span>
+        </a>
+        <div class="topbar-tools">
+          <span id="library-count" class="library-count"></span>
+          <button id="offline-status" class="offline-status" type="button" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="offline-label">Offline-Daten werden geprüft …</span>
+          </button>
+          <button id="install-button" class="tool-button install-button" type="button" hidden>
+            <span aria-hidden="true">↓</span><span data-copy="install">Installieren</span>
+          </button>
+          <button id="language-button" class="tool-button language-button" type="button" aria-label="Switch language">EN</button>
+          <button id="theme-button" class="tool-button theme-button" type="button" aria-label="Dunkelmodus aktivieren">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8 8 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="learning-tabs" aria-label="Lernbereiche">
+        <button class="learning-tab is-active" data-category="names" type="button">
+          <span class="tab-glyph" aria-hidden="true">Aa</span><span data-copy="names">Namen</span>
+        </button>
+        <button class="learning-tab" data-category="hardness" type="button">
+          <span class="tab-glyph tab-number" aria-hidden="true">7</span><span data-copy="hardnessTab">Mohs-Härte</span>
+        </button>
+        <button class="learning-tab" data-category="properties" type="button">
+          <span class="tab-glyph" aria-hidden="true">⌁</span><span data-copy="propertiesTab">Eigenschaften</span>
+        </button>
+      </nav>
+
+      <main>
+        <section class="study-heading" aria-labelledby="page-title">
+          <div>
+            <h1 id="page-title" data-copy="pageTitle">Lerne Stein für Stein.</h1>
+            <p id="page-description" data-copy="pageDescription">Erkenne den Edelstein. Entdecke, was ihn ausmacht.</p>
+          </div>
+          <div class="study-stats" aria-label="Dein Lernfortschritt">
+            <div class="stat-item">
+              <span class="stat-symbol" aria-hidden="true">↗</span>
+              <span><strong id="streak-value">0</strong><small data-copy="streak">Tage in Folge</small></span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-symbol" aria-hidden="true">◷</span>
+              <span><strong id="due-value">0</strong><small data-copy="due">zur Wiederholung</small></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="workbench">
+          <section class="specimen-side" aria-label="Edelstein-Präparat">
+            <div class="specimen-label">
+              <span class="specimen-index" id="specimen-index">— / —</span>
+              <span class="specimen-kind" data-copy="specimen">Präparat</span>
+            </div>
+            <figure class="specimen-figure" id="specimen-figure">
+              <div class="figure-grid" aria-hidden="true"></div>
+              <svg class="figure-lines" viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M45 75h74l34 34M555 380h-74l-34-34M465 63v56h-43M136 413v-57h44"/>
+                <circle cx="153" cy="109" r="3"/><circle cx="447" cy="346" r="3"/>
+                <path d="M76 240h39M485 240h39"/>
+              </svg>
+              <div class="specimen-measure measure-top" aria-hidden="true"><span>01</span><i></i><span>08</span></div>
+              <svg id="gem-fallback" class="gem-fallback" viewBox="0 0 300 300" role="img" aria-label="Facettierte Edelsteinzeichnung">
+                <path class="gem-shadow" d="m150 20 90 43 40 77-36 110-94 32-94-32-36-110 40-77 90-43Z"/>
+                <path class="gem-face gem-face-dark" d="m150 20 90 43-34 60h-112L60 63l90-43Z"/>
+                <path class="gem-face gem-face-mid" d="m60 63 34 60 17 102-57-75-30-10 36-77Z"/>
+                <path class="gem-face gem-face-light" d="m240 63-34 60-17 102 57-75 30-10-36-77Z"/>
+                <path class="gem-face gem-face-base" d="m94 123 112 0-17 102-39 57-39-57-17-102Z"/>
+                <path class="gem-outline" d="m150 20 90 43 40 77-36 110-94 32-94-32-36-110 40-77 90-43Z"/>
+                <path class="gem-outline" d="m60 63 34 60h112l34-60M94 123l17 102 39 57 39-57 17-102M30 140l64-17m176 0 64 17m-270 76 57-91m112 0 57 91"/>
+              </svg>
+              <div class="specimen-measure measure-bottom" aria-hidden="true"><span>GEMM. / <b id="gem-short-id">001</b></span><i></i><span>LEHRTAFEL</span></div>
+            </figure>
+            <div class="specimen-caption">
+              <span id="specimen-name" class="specimen-name"></span>
+              <span id="specimen-family" class="specimen-family"></span>
+            </div>
+            <div class="color-reading">
+              <span id="graphic-label" class="reading-label" data-copy="colorReading">Farbprobe</span>
+              <div id="color-swatches" class="color-swatches" aria-label="Bekannte Farben"></div>
+              <div id="property-scale" class="property-scale" hidden></div>
+              <span id="color-reading-text" class="color-reading-text"></span>
+              <small id="source-note" class="source-note" hidden></small>
+            </div>
+          </section>
+
+          <section class="exercise-side" aria-labelledby="question-title">
+            <div class="exercise-topline">
+              <span id="exercise-sequence" class="exercise-sequence">1 / 10</span>
+              <button id="bookmark-button" class="bookmark-button" type="button" aria-pressed="false">
+                <span aria-hidden="true">☆</span><span data-copy="difficult">Schwieriger Stein</span>
+              </button>
+            </div>
+            <div class="question-block">
+              <h2 id="question-title" data-copy="questionName">Welcher Stein ist das?</h2>
+              <p id="question-hint" class="question-hint"></p>
+            </div>
+
+            <div class="mode-picker" role="group" aria-label="Übungsart">
+              <button class="mode-button is-active" data-mode="type" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14m-4 0h8M5 10h14"/></svg>
+                <span data-copy="type">Eintippen</span>
+              </button>
+              <button class="mode-button" data-mode="flashcard" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="13" height="15" rx="1"/><path d="M4 16V4a1 1 0 0 1 1-1h12M10 10h7m-7 4h5"/></svg>
+                <span data-copy="flashcard">Karteikarte</span>
+              </button>
+              <button class="mode-button" data-mode="choice" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-5"/></svg>
+                <span data-copy="choice">Auswahl</span>
+              </button>
+              <button class="mode-button" data-mode="matching" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h3m8-14h3v14h-3M8 9h8m-8 6h8"/></svg>
+                <span data-copy="matching">Zuordnen</span>
+              </button>
+              <button class="mode-button review-mode" data-mode="review" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                <span data-copy="review">Wiederholen</span>
+              </button>
+            </div>
+
+            <div id="property-picker-wrap" class="property-picker-wrap" hidden>
+              <label for="property-picker" data-copy="propertyLabel">Eigenschaft zum Üben</label>
+              <select id="property-picker"></select>
+            </div>
+
+            <div id="answer-area" class="answer-area" aria-live="polite" aria-atomic="true"></div>
+            <div id="feedback" class="feedback" role="status" hidden></div>
+            <div class="next-row">
+              <button id="next-button" class="next-button" type="button" hidden>
+                <span data-copy="next">Nächster Stein</span><span aria-hidden="true">→</span>
+              </button>
+              <a id="source-link" class="source-link" href="#" target="_blank" rel="noreferrer">
+                <span data-copy="source">Quelle ansehen</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <section class="progress-section" aria-labelledby="progress-title">
+          <div class="progress-copy">
+            <h2 id="progress-title" data-copy="progressTitle">Dein Lernstand</h2>
+            <p id="progress-summary" data-copy="progressEmpty">Dein Fortschritt bleibt auf diesem Gerät gespeichert.</p>
+          </div>
+          <div class="progress-track-wrap">
+            <div class="progress-track" role="progressbar" aria-label="Lernfortschritt heute" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <span id="progress-track-fill"></span>
+            </div>
+            <span id="progress-count" class="progress-count">0 / 10</span>
+          </div>
+          <div class="difficult-list-wrap">
+            <span class="reading-label" data-copy="difficultList">Noch üben</span>
+            <div id="difficult-list" class="difficult-list"></div>
+          </div>
+        </section>
+
+        <details class="collection-section">
+          <summary>
+            <span data-copy="collectionTitle">Alle Präparate</span>
+            <span id="collection-count" class="collection-count"></span>
+          </summary>
+          <div class="collection-tools">
+            <label class="sr-only" for="collection-search" data-copy="searchLabel">Steine durchsuchen</label>
+            <input id="collection-search" type="search" data-placeholder="searchPlaceholder" placeholder="Name, Farbe oder Fundort suchen">
+            <span id="collection-status" class="collection-status"></span>
+          </div>
+          <div id="collection-list" class="collection-list"></div>
+        </details>
+      </main>
+
+      <footer class="app-footer">
+        <p><span data-copy="attribution">Edelstein-Steckbriefe und Bilder:</span> <a href="https://www.patrickvoillot.com/de/enzyklopaedie/" target="_blank" rel="noreferrer">Patrick Voillot – Enzyklopädie</a></p>
+        <p data-copy="offlineNote">Lernfortschritt wird nur auf diesem Gerät gespeichert.</p>
+      </footer>
+    </div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
