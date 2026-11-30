@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="title desc">
+  <title id="title">Kristall-Wächter</title>
+  <desc id="desc">Ein freundlicher, facettierter Kristall mit Kompass und Rucksack</desc>
+  <ellipse cx="110" cy="196" rx="66" ry="12" fill="#d8e5e1"/>
+  <path d="M43 156c-17 8-24 22-20 34 5 10 20 10 31 3" fill="none" stroke="#174b37" stroke-width="9" stroke-linecap="round"/>
+  <path d="M177 156c17 8 24 22 20 34-5 10-20 10-31 3" fill="none" stroke="#174b37" stroke-width="9" stroke-linecap="round"/>
+  <path d="m110 24 62 55-18 86H66l-18-86Z" fill="#75bea7" stroke="#174b37" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m110 24 62 55-40 26Z" fill="#d1f6df"/>
+  <path d="m110 24-62 55 84 26Z" fill="#9dd9c4"/>
+  <path  d="m48 79 84 26-66 60Z" fill="#55a990"/>
+  <path d="m172 79-40 26-66 60Z" fill="#7bc7ad"/>
+  <path d="m132 105 22 60H66Z" fill="#3e9079"/>
+  <circle cx="84" cy="112" r="7" fill="#173f34"/>
+  <circle cx="136" cy="112" r="7" fill="#173f34"/>
+  <path d="M94 137c9 8 23 8 32 0" fill="none" stroke="#173f34" stroke-width="7" stroke-linecap="round"/>
+  <path d="M47 70c-10-8-18-7-24-1m150 1c10-8 18-7 24-1" fill="none" stroke="#174b37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="168" r="26" fill="#f3c96b" stroke="#174b37" stroke-width="7"/>
+  <path d="m110 150 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#fff8d8"/>
+  <path d="M66 184c-10 9-9 23 2 29m86-29c10 9 9 23-2 29" fill="#f3c96b" stroke="#174b37" stroke-width="7" stroke-linecap="round"/>
+</svg>

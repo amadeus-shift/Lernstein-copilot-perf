@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Fund-Siegel</title>
+  <desc id="desc">Ein versiegelter Kristallschatz mit facettiertem Edelstein</desc>
+  <circle cx="90" cy="90" r="70" fill="#edf3f2" stroke="#174b37" stroke-width="8"/>
+  <circle cx="90" cy="90" r="54" fill="none" stroke="#a8b8b5" stroke-width="4" stroke-dasharray="7 8"/>
+  <path d="m90 42 36 24-11 50H65l-11-50Z" fill="#55a990" stroke="#174b37" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m90 42 36 24-26 16Z" fill="#d1f6df"/>
+  <path d="m54 66 46 16-35 34Z" fill="#75bea7"/>
+  <path d="m126 66-26 16-35 34Z" fill="#3e9079"/>
+  <circle cx="90" cy="127" r="8" fill="#f3c96b" stroke="#174b37" stroke-width="4"/>
+</svg>

@@ -120,9 +120,12 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
               </div>
             </details>
             <div class="home-daily-brief">
-              <span class="reading-label"><span aria-hidden="true">✦</span><span data-copy="dailyExpedition">Tagesziel</span></span>
-              <p id="home-daily-copy"></p>
-              <div class="expedition-track"><span id="home-daily-fill"></span></div>
+              <img class="daily-trail-art" src="./assets/expedition-trail.svg" alt="">
+              <div class="home-daily-copy-wrap">
+                <span class="reading-label"><span aria-hidden="true">✦</span><span data-copy="dailyExpedition">Tagesziel</span></span>
+                <p id="home-daily-copy"></p>
+                <div class="expedition-track"><span id="home-daily-fill"></span></div>
+              </div>
             </div>
             <div id="round-start" class="round-start">
               <button id="start-round-button" class="next-button" type="button">
@@ -132,6 +135,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
           </div>
           <figure id="home-specimen" class="home-specimen">
             <img id="home-specimen-image" src="./assets/gems/achat.jpg" alt="Achat" loading="lazy">
+            <img class="specimen-mascot" src="./assets/crystal-guide.svg" alt="" aria-hidden="true">
             <figcaption>
               <span data-copy="homeSpecimenLabel">Ein Stein aus deinem Lernpfad</span>
               <strong id="home-specimen-name"></strong>
@@ -173,9 +177,14 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
 
           <section class="exercise-side" aria-labelledby="question-title">
             <div id="round-result" class="round-result" hidden>
-              <span class="round-kicker" data-copy="roundComplete">Runde beendet</span>
-              <h2 id="round-result-title"></h2>
-              <p id="round-result-detail"></p>
+              <div class="round-result-art">
+                <img src="./assets/found-seal.svg" alt="" aria-hidden="true">
+              </div>
+              <div>
+                <span class="round-kicker" data-copy="roundComplete">Runde beendet</span>
+                <h2 id="round-result-title"></h2>
+                <p id="round-result-detail"></p>
+              </div>
               <button id="new-round-button" class="next-button" type="button">
                 <span data-copy="backToGoal">Zurück zum Lernziel</span><span aria-hidden="true">←</span>
               </button>
@@ -251,6 +260,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
               <span id="owned-count" class="owned-count"></span>
               <div id="facet-track" class="facet-track" role="meter" aria-label="Sicher gelernte Steine bis zum nächsten Rang"></div>
             </div>
+            <img class="collector-seal-art" src="./assets/found-seal.svg" alt="" aria-hidden="true">
           </div>
           <div id="owned-stone-list" class="owned-stone-list"></div>
           <div class="expedition-grid">
@@ -296,10 +306,10 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
               <label class="soft-button import-button" for="import-file" data-copy="restoreData">Sicherung wiederherstellen</label>
               <input id="import-file" type="file" accept="application/json,.json" hidden>
               <button id="reset-button" class="soft-button reset-button" type="button" data-copy="resetData">App-Daten zurücksetzen</button>
+              <button id="check-updates-button" class="soft-button" type="button" data-copy="checkUpdates">Auf Aktualisierungen prüfen</button>
             </div>
             <p id="data-feedback" role="status" class="data-feedback" hidden></p>
             <div class="update-actions">
-              <button id="check-updates-button" class="soft-button" type="button" data-copy="checkUpdates">Auf Aktualisierungen prüfen</button>
               <p id="update-feedback" role="status" class="data-feedback" hidden></p>
             </div>
           </div>

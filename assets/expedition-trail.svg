@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" role="img" aria-labelledby="title desc">
+  <title id="title">Expeditionspfad</title>
+  <desc id="desc">Ein kurviger Lernpfad mit drei Fundorten</desc>
+  <path d="M34 112c64-66 112-28 174-6 66 24 112-69 186-51 56 14 86 40 172-15" fill="none" stroke="#a8b8b5" stroke-width="14" stroke-linecap="round"/>
+  <path d="M34 112c64-66 112-28 174-6 66 24 112-69 186-51 56 14 86 40 172-15" fill="none" stroke="#edf3f2" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 18"/>
+  <g transform="translate(34 112)">
+    <circle r="24" fill="#176f67" stroke="#174b37" stroke-width="5"/>
+    <path d="m0-11 10 8-3 12H-7l-3-12Z" fill="#d1f6df"/>
+  </g>
+  <g transform="translate(208 106)">
+    <circle r="24" fill="#f3c96b" stroke="#174b37" stroke-width="5"/>
+    <path d="m-11 8 11-24 11 24Z" fill="#fff8d8"/>
+  </g>
+  <g transform="translate(394 55)">
+    <circle r="24" fill="#55a990" stroke="#174b37" stroke-width="5"/>
+    <path d="M-10 10V-7h20V10M-6-7V-17h12V-7" fill="#d1f6df"/>
+  </g>
+  <g transform="translate(566 40)">
+    <circle r="24" fill="#edf3f2" stroke="#174b37" stroke-width="5"/>
+    <path d="m0-14 5 9 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#f3c96b" stroke="#174b37" stroke-width="2"/>
+  </g>
+</svg>

@@ -23,6 +23,9 @@ const CORE_FILES = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/apple-touch-icon.png",
+  "./assets/crystal-guide.svg",
+  "./assets/expedition-trail.svg",
+  "./assets/found-seal.svg",
   "./data/gemstones.json",
 ];
 
