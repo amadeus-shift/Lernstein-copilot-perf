@@ -105,6 +105,10 @@ const translations = {
     otherLanguage: "Name in der anderen Sprache",
     metaDescription: "Lerne Edelstein-Namen und ihre Eigenschaften mit Lernstein — zweisprachig, kostenlos und offline.",
     knownColors: "Bekannte Farben",
+    matchingImage: "Name + Bild",
+    matchingLanguage: "Deutsch + Englisch",
+    propertyFracture: "Bruch",
+    propertyOtherColors: "Weitere Farben",
   },
   en: {
     install: "Install",
@@ -210,6 +214,8 @@ const translations = {
     otherLanguage: "Name in the other language",
     metaDescription: "Learn gemstone names and properties with Lernstein — bilingual and offline.",
     knownColors: "Known colors",
+    matchingImage: "Name + image",
+    matchingLanguage: "German + English",
   },
 };
 
@@ -227,6 +233,12 @@ const propertyOptions = [
   ["crystal_system", "propertyCrystalSystem"],
   ["locations", "propertyLocations"],
   ["formation", "propertyFormation"],
+];
+
+const learningOptions = [
+  ["names", "names"],
+  ["hardness", "propertyHardness"],
+  ...propertyOptions,
 ];
 
 const colorNames = {
@@ -251,7 +263,8 @@ const ui = {
   installButton: document.querySelector("#install-button"),
   languageButton: document.querySelector("#language-button"),
   themeButton: document.querySelector("#theme-button"),
-  tabs: [...document.querySelectorAll(".learning-tab")],
+  learningTabs: document.querySelector("#learning-tabs"),
+  tabs: [],
   pageTitle: document.querySelector("#page-title"),
   pageDescription: document.querySelector("#page-description"),
   streak: document.querySelector("#streak-value"),
@@ -278,6 +291,7 @@ const ui = {
   modes: [...document.querySelectorAll(".mode-button")],
   propertyWrap: document.querySelector("#property-picker-wrap"),
   propertyPicker: document.querySelector("#property-picker"),
+  matchingVariants: document.querySelector("#matching-variants"),
   answerArea: document.querySelector("#answer-area"),
   feedback: document.querySelector("#feedback"),
   next: document.querySelector("#next-button"),
@@ -302,6 +316,7 @@ function freshState() {
     category: "names",
     mode: "type",
     property: "hardness",
+    matchingVariant: "image",
     progress: {},
     markedStones: [],
     daily: {},
@@ -318,6 +333,7 @@ try {
     if (!["light", "dark"].includes(state.theme)) state.theme = "light";
     if (!["names", "hardness", "properties"].includes(state.category)) state.category = "names";
     if (!["type", "flashcard", "choice", "matching", "review"].includes(state.mode)) state.mode = "type";
+    if (!["image", "language"].includes(state.matchingVariant)) state.matchingVariant = "image";
     if (!propertyOptions.some(([key]) => key === state.property)) state.property = "hardness";
     if (!state.progress || typeof state.progress !== "object") state.progress = {};
     if (!Array.isArray(state.markedStones)) state.markedStones = [];
@@ -417,6 +433,11 @@ function normalizeAnswer(value) {
     .replace(/\s+/g, " ");
 }
 
+function capitalizeName(value) {
+  const text = String(value || "").trim();
+  return text ? text.charAt(0).toLocaleUpperCase(state.language) + text.slice(1) : text;
+}
+
 function getPropertyLabel(property = state.property) {
   const option = propertyOptions.find(([key]) => key === property);
   if (property === "hardness") return translationsFor("propertyHardness");
@@ -431,7 +452,7 @@ function usableHardness(value) {
 
 function getExpectedValue(gem, category = state.category, property = state.property) {
   if (!gem) return null;
-  if (category === "names") return gem.name[state.language] || null;
+  if (category === "names") return capitalizeName(gem.name[state.language]) || null;
   if (category === "hardness") return usableHardness(gem.properties.hardness?.[state.language]) || null;
   if (property === "locations") {
     const locations = gem.locations?.[state.language];
@@ -597,6 +618,33 @@ function buildPropertyPicker() {
   ui.propertyPicker.value = state.property;
 }
 
+function buildLearningTabs() {
+  ui.learningTabs.replaceChildren();
+  ui.tabs = [];
+  for (const [category, labelKey] of learningOptions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "learning-tab";
+    button.dataset.category = category;
+    const glyph = document.createElement("span");
+    glyph.className = "tab-glyph";
+    glyph.setAttribute("aria-hidden", "true");
+    glyph.textContent = category === "names" ? "Aa"
+      : category === "hardness" ? "7"
+      : category === "chemical_formula" ? "⚗"
+      : category === "locations" ? "⌖"
+      : category === "formation" ? "◒"
+      : "•";
+    const label = document.createElement("span");
+    label.textContent = translationsFor(labelKey);
+    button.append(glyph, label);
+    button.addEventListener("click", () => switchCategory(category));
+    ui.learningTabs.append(button);
+    ui.tabs.push(button);
+  }
+  renderHeadings();
+}
+
 function renderHeadings() {
   ui.tabs.forEach((tab) => {
     const active = tab.dataset.category === state.category;
@@ -607,6 +655,12 @@ function renderHeadings() {
     const active = mode.dataset.mode === state.mode;
     mode.classList.toggle("is-active", active);
     mode.setAttribute("aria-pressed", String(active));
+  });
+  ui.matchingVariants.hidden = state.mode !== "matching" || roundActive;
+  ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
+    const active = button.dataset.matchingVariant === state.matchingVariant;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
   ui.propertyWrap.hidden = state.category !== "properties";
   ui.propertyPicker.value = state.property;
@@ -637,7 +691,7 @@ function renderSpecimen() {
   ui.index.textContent = `${String(sourceIndex).padStart(3, "0")} / ${String(gemstones.length).padStart(3, "0")}`;
   ui.shortId.textContent = String(sourceIndex).padStart(3, "0");
   setGemImage(currentGem);
-  ui.specimenName.textContent = currentGem.name[state.language] || "";
+  ui.specimenName.textContent = capitalizeName(currentGem.name[state.language]) || "";
   ui.specimenName.hidden = state.category === "names";
   ui.specimenFamily.textContent = currentGem.family[state.language] || "";
   ui.specimenFamily.hidden = state.category === "names";
@@ -850,10 +904,11 @@ function renderMatching() {
   const left = createElement("div", "matching-column");
   const right = createElement("div", "matching-column");
   left.append(createElement("span", "matching-heading", translationsFor("propertyName")));
-  right.append(createElement("span", "matching-heading", state.category === "names" ? translationsFor("otherLanguage") : translationsFor("comparePair")));
+  right.append(createElement("span", "matching-heading",
+    state.matchingVariant === "language" ? translationsFor("otherLanguage") : translationsFor("displayPair")));
   const rightOrder = shuffled(matchData.pairs);
   for (const pair of matchData.pairs) {
-    const button = createElement("button", "match-option", pair.gem.name[state.language]);
+    const button = createElement("button", "match-option", capitalizeName(pair.gem.name[state.language]));
     button.type = "button";
     button.dataset.side = "left";
     button.dataset.gemId = pair.gem.id;
@@ -875,7 +930,15 @@ function renderMatching() {
       button.classList.add("is-matched");
       button.disabled = true;
     }
-    button.textContent = displayValue(pair.value);
+    if (state.matchingVariant === "language") {
+      button.textContent = capitalizeName(displayValue(pair.value));
+    } else {
+      const image = createElement("img", "match-image");
+      image.src = pair.gem.image;
+      image.alt = "";
+      image.loading = "lazy";
+      button.append(image);
+    }
     button.addEventListener("click", () => selectMatch("right", pair.gem.id));
     right.append(button);
   }
@@ -900,7 +963,7 @@ function createMatchData() {
   matchData = {
     pairs: pool.map((gem) => ({
       gem,
-      value: state.category === "names"
+      value: state.matchingVariant === "language"
         ? gem.name[state.language === "de" ? "en" : "de"]
         : getExpectedValue(gem),
     })),
@@ -998,6 +1061,12 @@ function getModeLabel() {
 }
 
 function setRoundControlsVisible(active) {
+  document.body.classList.toggle("round-active", active);
+  ui.learningTabs.hidden = active;
+  document.querySelector(".study-heading").hidden = active;
+  document.querySelector(".progress-section").hidden = active;
+  document.querySelector(".collection-section").hidden = active;
+  document.querySelector(".topbar").hidden = active;
   ui.roundStart.hidden = active;
   ui.roundResult.hidden = true;
   ui.modes.forEach((button) => {
@@ -1015,6 +1084,12 @@ function setRoundControlsVisible(active) {
 }
 
 function showRoundSetup() {
+  document.body.classList.remove("round-active");
+  ui.learningTabs.hidden = false;
+  document.querySelector(".topbar").hidden = false;
+  document.querySelector(".study-heading").hidden = false;
+  document.querySelector(".progress-section").hidden = false;
+  document.querySelector(".collection-section").hidden = false;
   roundActive = false;
   roundAnswered = 0;
   roundCorrect = 0;
@@ -1046,6 +1121,12 @@ function startRound() {
 }
 
 function finishRound() {
+  document.body.classList.remove("round-active");
+  ui.learningTabs.hidden = false;
+  document.querySelector(".topbar").hidden = false;
+  document.querySelector(".study-heading").hidden = false;
+  document.querySelector(".progress-section").hidden = false;
+  document.querySelector(".collection-section").hidden = false;
   roundActive = false;
   setRoundControlsVisible(false);
   ui.roundStart.hidden = true;
@@ -1120,7 +1201,7 @@ function renderDifficultList() {
     return;
   }
   choices.forEach((gem) => {
-    const button = createElement("button", "difficult-chip", gem.name[state.language]);
+    const button = createElement("button", "difficult-chip", capitalizeName(gem.name[state.language]));
     button.type = "button";
     button.addEventListener("click", () => {
       currentGem = gem;
@@ -1150,7 +1231,7 @@ function renderCollection(query = "") {
   const fragment = document.createDocumentFragment();
   for (const gem of results) {
     const row = createElement("div", "collection-row");
-    const name = createElement("button", "", gem.name[state.language]);
+    const name = createElement("button", "", capitalizeName(gem.name[state.language]));
     name.type = "button";
     name.addEventListener("click", () => {
       currentGem = gem;
@@ -1182,9 +1263,12 @@ function renderCollection(query = "") {
 
 function switchCategory(category) {
   if (roundActive) return;
-  state.category = category;
-  if (category === "hardness") state.property = "hardness";
-  if (category === "properties" && !propertyOptions.some(([key]) => key === state.property)) state.property = "color";
+  if (category === "names" || category === "hardness") {
+    state.category = category;
+  } else {
+    state.category = "properties";
+    state.property = category;
+  }
   chooseGem();
   persist();
   renderQuestion();
@@ -1251,8 +1335,17 @@ async function registerOfflineWorker() {
 }
 
 function wireControls() {
-  ui.tabs.forEach((tab) => tab.addEventListener("click", () => switchCategory(tab.dataset.category)));
   ui.modes.forEach((button) => button.addEventListener("click", () => switchMode(button.dataset.mode)));
+  ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (roundActive) return;
+      state.matchingVariant = button.dataset.matchingVariant;
+      persist();
+      matchData = null;
+      renderHeadings();
+      if (state.mode === "matching") renderAnswerArea();
+    });
+  });
   ui.startRoundButton.addEventListener("click", startRound);
   ui.newRoundButton.addEventListener("click", () => {
     ui.roundResult.hidden = true;
@@ -1284,6 +1377,8 @@ function wireControls() {
     persist();
     applyLanguage();
     buildPropertyPicker();
+    buildLearningTabs();
+    buildLearningTabs();
     chooseGem();
     renderQuestion();
     renderCollection(ui.collectionSearch.value);
