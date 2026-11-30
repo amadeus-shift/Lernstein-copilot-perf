@@ -1419,6 +1419,7 @@ async function start() {
   applyLanguage();
   setTheme();
   buildPropertyPicker();
+  buildLearningTabs();
   setOfflineStatus("checking");
   try {
     const response = await fetch("./data/gemstones.json");
@@ -1429,7 +1430,6 @@ async function start() {
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
     ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
     ui.collectionCount.textContent = String(gemstones.length);
-    buildLearningTabs();
     showRoundSetup();
     renderCollection();
     renderProgress();
