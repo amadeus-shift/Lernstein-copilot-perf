@@ -1120,6 +1120,27 @@ h1 {
   object-fit: contain;
 }
 
+.round-result.is-entering .round-result-art {
+  animation: treasure-arrival 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.round-result.is-entering h2,
+.round-result.is-entering p,
+.round-result.is-entering .round-kicker {
+  animation: reward-copy-enter 280ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes treasure-arrival {
+  0% { transform: translateY(16px) scale(0.82) rotate(-4deg); opacity: 0; }
+  55% { transform: translateY(-4px) scale(1.06) rotate(2deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes reward-copy-enter {
+  from { transform: translateY(6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 .round-result .next-button {
   grid-column: 1 / -1;
 }
