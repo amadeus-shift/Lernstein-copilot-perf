@@ -647,7 +647,12 @@ function buildLearningTabs() {
 
 function renderHeadings() {
   ui.tabs.forEach((tab) => {
-    const active = tab.dataset.category === state.category;
+    const tabCategory = tab.dataset.category;
+    const active = tabCategory === "names"
+      ? state.category === "names"
+      : tabCategory === "hardness"
+        ? state.category === "hardness"
+        : state.category === "properties" && tabCategory === state.property;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-current", active ? "page" : "false");
   });
@@ -1250,7 +1255,7 @@ function renderCollection(query = "") {
     source.href = gem.source[state.language];
     source.target = "_blank";
     source.rel = "noreferrer";
-    source.setAttribute("aria-label", `${translationsFor("source")}: ${gem.name[state.language]}`);
+    source.setAttribute("aria-label", `${translationsFor("source")}: ${capitalizeName(gem.name[state.language])}`);
     row.append(name, hardness, family, source);
     fragment.append(row);
   }
@@ -1424,6 +1429,7 @@ async function start() {
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
     ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
     ui.collectionCount.textContent = String(gemstones.length);
+    buildLearningTabs();
     showRoundSetup();
     renderCollection();
     renderProgress();
