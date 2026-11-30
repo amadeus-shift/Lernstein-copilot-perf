@@ -23,7 +23,7 @@ Anschließend `http://localhost:8000` öffnen. Die erste Online-Sitzung lädt di
 - Zur Aktualisierung der Quelle: `python3 scripts/import_encyclopedia.py`. Das benötigt eine Internetverbindung; die fertige App nicht.
 - Lernstand, Wiederholungsplan, Serie und schwierige Steine liegen ausschließlich im lokalen Browser-Speicher. Es gibt keine Konten oder Synchronisierung.
 
-Quelle: [Patrick Voillot – Enzyklopädie](https://www.patrickvoillot.com/de/enzyklopaedie/). Bild- und Faktennutzung wurde vom Projektverantwortlichen bestätigt; Attribution und Links bleiben erhalten.
+Quelle: [Patrick Voillot – Enzyklopädie](https://www.patrickvoillot.com/de/enzyklopaedie/).
 
 ## GitHub Pages
 
