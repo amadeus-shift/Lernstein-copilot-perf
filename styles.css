@@ -1292,6 +1292,14 @@ h1 {
     var(--surface);
   color: var(--ink);
   text-align: center;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.flashcard:active {
+  transform: scale(0.988);
 }
 
 .flashcard-value {
