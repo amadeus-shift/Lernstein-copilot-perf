@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v2";
+const CACHE_NAME = "lernstein-v3";
 const BASE_URL = self.registration.scope;
 const CORE_FILES = [
   "./",
@@ -8,7 +8,7 @@ const CORE_FILES = [
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./assets/icon.svg",
+  "./assets/icon.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/apple-touch-icon.png",

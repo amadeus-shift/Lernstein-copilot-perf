@@ -46,6 +46,14 @@ const translations = {
     matched: "Zuordnung stimmt.",
     allMatched: "Alle Zuordnungen stimmen. Stark kombiniert!",
     continue: "Weiterlernen",
+    roundReady: "Neue Runde",
+    roundTitle: "Wähle deinen Modus",
+    roundDescription: "10 Aufgaben. Der gewählte Modus bleibt bis zum Ende bestehen.",
+    startRound: "Runde starten",
+    roundComplete: "Runde beendet",
+    newRound: "Neue Runde starten",
+    roundResult: "{correct} von 10 richtig",
+    roundResultDetail: "Modus: {mode}",
     noQuestions: "Für diese Eigenschaft liegen in der Quelle noch keine Angaben vor.",
     missingSource: "Keine Angabe in der Quelle",
     unavailableFormation: "Die Enzyklopädie nennt keine geologische Entstehung für diesen Eintrag.",
@@ -143,6 +151,14 @@ const translations = {
     matched: "Match found.",
     allMatched: "All pairs matched. Nicely done!",
     continue: "Keep learning",
+    roundReady: "New round",
+    roundTitle: "Choose your mode",
+    roundDescription: "10 tasks. Your selected mode stays fixed until the end.",
+    startRound: "Start round",
+    roundComplete: "Round complete",
+    newRound: "Start new round",
+    roundResult: "{correct} of 10 correct",
+    roundResultDetail: "Mode: {mode}",
     noQuestions: "The source has no facts for this property yet.",
     missingSource: "Not specified in the source",
     unavailableFormation: "The encyclopedia does not specify a geological formation for this entry.",
@@ -251,6 +267,12 @@ const ui = {
   propertyScale: document.querySelector("#property-scale"),
   colorText: document.querySelector("#color-reading-text"),
   sourceNote: document.querySelector("#source-note"),
+  roundStart: document.querySelector("#round-start"),
+  roundResult: document.querySelector("#round-result"),
+  roundResultTitle: document.querySelector("#round-result-title"),
+  roundResultDetail: document.querySelector("#round-result-detail"),
+  startRoundButton: document.querySelector("#start-round-button"),
+  newRoundButton: document.querySelector("#new-round-button"),
   question: document.querySelector("#question-title"),
   hint: document.querySelector("#question-hint"),
   modes: [...document.querySelectorAll(".mode-button")],
@@ -311,6 +333,11 @@ let hasAnswered = false;
 let answerRevealed = false;
 let reviewFallback = false;
 let sessionNumber = 0;
+let roundActive = false;
+let roundAnswered = 0;
+let roundCorrect = 0;
+let roundMatchingCounted = false;
+const ROUND_LENGTH = 10;
 let matchData = null;
 let matchSelectedId = null;
 let deferredInstallPrompt = null;
@@ -686,11 +713,19 @@ function recordResult(gem, correct) {
   persist();
 }
 
+function countRoundResult(correct) {
+  if (!roundActive) return;
+  roundAnswered += 1;
+  if (correct) roundCorrect += 1;
+  ui.sequence.textContent = `${Math.min(roundAnswered + 1, ROUND_LENGTH)} / ${ROUND_LENGTH}`;
+}
+
 function completeAnswer(userAnswer) {
   if (hasAnswered || !currentGem) return;
   const expected = expectedForCurrent();
   const correct = answersMatch(userAnswer, expected);
   hasAnswered = true;
+  countRoundResult(correct);
   recordResult(currentGem, correct);
   showFeedback(
     correct ? translationsFor("correct") : `${translationsFor("incorrect")} ${displayValue(expected)}`,
@@ -794,6 +829,7 @@ function renderFlashcard() {
 function rateFlashcard(correct) {
   if (hasAnswered) return;
   hasAnswered = true;
+  countRoundResult(correct);
   recordResult(currentGem, correct);
   const message = correct
     ? translationsFor("correct")
@@ -847,6 +883,8 @@ function renderMatching() {
   ui.answerArea.append(board);
   if (matchData.matched.size === matchData.pairs.length) {
     hasAnswered = true;
+    countRoundResult(true);
+    matchData.pairs.forEach((pair) => recordResult(pair.gem, true));
     showFeedback(translationsFor("allMatched"), "correct");
     ui.next.hidden = false;
   }
@@ -885,8 +923,6 @@ function selectMatch(side, gemId) {
   }
   if (matchSelectedId === gemId) {
     matchData.matched.add(gemId);
-    const pair = matchData.pairs.find(({ gem }) => gem.id === gemId);
-    recordResult(pair.gem, true);
     matchSelectedId = null;
     hideFeedback();
     renderAnswerArea();
@@ -940,9 +976,94 @@ function renderQuestion() {
 }
 
 function nextQuestion() {
+  if (!roundActive) return;
+  if (roundAnswered >= ROUND_LENGTH) {
+    finishRound();
+    return;
+  }
   sessionNumber += 1;
   chooseGem();
   renderQuestion();
+}
+
+function getModeLabel() {
+  const labelKeys = {
+    type: "type",
+    flashcard: "flashcard",
+    choice: "choice",
+    matching: "matching",
+    review: "review",
+  };
+  return translationsFor(labelKeys[state.mode] || "type");
+}
+
+function setRoundControlsVisible(active) {
+  ui.roundStart.hidden = active;
+  ui.roundResult.hidden = true;
+  ui.modes.forEach((button) => {
+    button.disabled = active;
+  });
+  ui.next.hidden = true;
+  ui.source.hidden = !active;
+  ui.bookmark.hidden = !active;
+  document.querySelector(".exercise-topline").hidden = !active;
+  document.querySelector(".question-block").hidden = !active;
+  ui.propertyWrap.hidden = !active || state.category !== "properties";
+  ui.answerArea.hidden = !active;
+  ui.feedback.hidden = true;
+  ui.sequence.textContent = active ? `${Math.min(roundAnswered + 1, ROUND_LENGTH)} / ${ROUND_LENGTH}` : "0 / 10";
+}
+
+function showRoundSetup() {
+  roundActive = false;
+  roundAnswered = 0;
+  roundCorrect = 0;
+  ui.roundStart.hidden = false;
+  ui.roundResult.hidden = true;
+  ui.sequence.textContent = "0 / 10";
+  ui.next.hidden = true;
+  ui.source.hidden = true;
+  ui.bookmark.hidden = true;
+  document.querySelector(".exercise-topline").hidden = true;
+  document.querySelector(".question-block").hidden = true;
+  ui.propertyWrap.hidden = true;
+  ui.answerArea.hidden = true;
+  ui.feedback.hidden = true;
+  ui.modes.forEach((button) => {
+    button.disabled = false;
+  });
+}
+
+function startRound() {
+  roundActive = true;
+  roundAnswered = 0;
+  roundCorrect = 0;
+  sessionNumber = 1;
+  setRoundControlsVisible(true);
+  chooseGem();
+  renderQuestion();
+  document.querySelector(".workbench").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function finishRound() {
+  roundActive = false;
+  setRoundControlsVisible(false);
+  ui.roundStart.hidden = true;
+  ui.roundResult.hidden = false;
+  ui.roundResultTitle.textContent = translate("roundResult", { correct: roundCorrect });
+  ui.roundResultDetail.textContent = translate("roundResultDetail", { mode: getModeLabel() });
+  ui.sequence.textContent = `${ROUND_LENGTH} / ${ROUND_LENGTH}`;
+  ui.next.hidden = true;
+  ui.answerArea.hidden = true;
+  ui.feedback.hidden = true;
+  ui.source.hidden = true;
+  ui.bookmark.hidden = true;
+  document.querySelector(".exercise-topline").hidden = true;
+  document.querySelector(".question-block").hidden = true;
+  ui.propertyWrap.hidden = true;
+  ui.modes.forEach((button) => {
+    button.disabled = false;
+  });
 }
 
 function renderDueAndStreak() {
@@ -1060,6 +1181,7 @@ function renderCollection(query = "") {
 }
 
 function switchCategory(category) {
+  if (roundActive) return;
   state.category = category;
   if (category === "hardness") state.property = "hardness";
   if (category === "properties" && !propertyOptions.some(([key]) => key === state.property)) state.property = "color";
@@ -1069,6 +1191,7 @@ function switchCategory(category) {
 }
 
 function switchMode(mode) {
+  if (roundActive) return;
   state.mode = mode;
   chooseGem();
   persist();
@@ -1130,6 +1253,11 @@ async function registerOfflineWorker() {
 function wireControls() {
   ui.tabs.forEach((tab) => tab.addEventListener("click", () => switchCategory(tab.dataset.category)));
   ui.modes.forEach((button) => button.addEventListener("click", () => switchMode(button.dataset.mode)));
+  ui.startRoundButton.addEventListener("click", startRound);
+  ui.newRoundButton.addEventListener("click", () => {
+    ui.roundResult.hidden = true;
+    showRoundSetup();
+  });
   ui.propertyPicker.addEventListener("change", () => {
     state.property = ui.propertyPicker.value;
     chooseGem();
@@ -1201,8 +1329,7 @@ async function start() {
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
     ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
     ui.collectionCount.textContent = String(gemstones.length);
-    chooseGem();
-    renderQuestion();
+    showRoundSetup();
     renderCollection();
     renderProgress();
     registerOfflineWorker();
