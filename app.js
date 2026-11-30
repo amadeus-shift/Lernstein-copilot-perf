@@ -1080,7 +1080,10 @@ function renderHeadings() {
   } else {
     ui.pageTitle.textContent = translationsFor("propertiesTab");
     ui.pageDescription.textContent = getPropertyLabel();
-    ui.question.textContent = translate("questionProperty", { property: getPropertyLabel().toLowerCase() });
+    const propertyLabel = getPropertyLabel();
+    ui.question.textContent = translate("questionProperty", {
+      property: state.language === "de" ? propertyLabel : propertyLabel.toLowerCase(),
+    });
   }
   ui.hint.textContent = state.category === "names"
     ? (state.language === "de" ? "Betrachte Form und Farbe des Präparats." : "Study the specimen's shape and color.")
