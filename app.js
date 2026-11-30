@@ -798,7 +798,10 @@ function setGemImage(gem) {
   image.alt = translationsFor("gemAlt");
   image.decoding = "async";
   image.src = new URL(`./${gem.image}`, document.baseURI).href;
-  image.addEventListener("load", () => ui.figure.classList.add("has-image"), { once: true });
+  image.addEventListener("load", () => {
+    ui.figure.classList.add("has-image");
+    replayMotion(image, "is-entering", 380);
+  }, { once: true });
   image.addEventListener("error", () => {
     image.remove();
     ui.figure.classList.remove("has-image");
@@ -1012,10 +1015,21 @@ function renderSpecimen() {
   ui.sequence.textContent = `${Math.max(1, sessionNumber)} / ${roundLength}`;
 }
 
+function replayMotion(element, className, duration = 400) {
+  if (!element || !className) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  element.classList.remove(className);
+  void element.offsetWidth;
+  element.classList.add(className);
+  window.setTimeout(() => element.classList.remove(className), duration);
+}
+
 function showFeedback(message, kind = "note") {
   ui.feedback.hidden = false;
   ui.feedback.className = `feedback is-${kind === "correct" ? "correct" : kind === "incorrect" ? "incorrect" : "note"}`;
   ui.feedback.textContent = message;
+  replayMotion(ui.feedback, "is-entering", 240);
+  replayMotion(ui.figure, kind === "correct" ? "is-correct" : kind === "incorrect" ? "is-incorrect" : "", 540);
 }
 
 function hideFeedback() {
@@ -1457,6 +1471,8 @@ function nextQuestion() {
   chooseGem();
   sessionNumber = roundAnswered + 1;
   renderQuestion();
+  replayMotion(document.querySelector(".specimen-side"), "is-entering", 380);
+  replayMotion(document.querySelector(".exercise-side"), "is-entering", 440);
 }
 
 function getModeLabel() {
@@ -1566,6 +1582,9 @@ function startRound() {
   setRoundControlsVisible(true);
   chooseGem();
   renderQuestion();
+  replayMotion(ui.workbench, "is-entering", 360);
+  replayMotion(document.querySelector(".specimen-side"), "is-entering", 380);
+  replayMotion(document.querySelector(".exercise-side"), "is-entering", 440);
   document.querySelector(".workbench").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -1627,6 +1646,7 @@ function finishRound() {
     button.disabled = false;
   });
   document.body.classList.add("round-result-active");
+  replayMotion(ui.roundResult, "is-entering", 620);
   persist();
 }
 

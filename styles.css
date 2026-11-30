@@ -224,6 +224,38 @@ a {
   display: flex;
   align-items: stretch;
   gap: 8px;
+}
+
+.learning-tab,
+.tool-button,
+.mode-button,
+.match-option,
+.soft-button,
+.next-button,
+.primary-button,
+.round-back-button,
+.bookmark-button,
+.collection-favorite,
+.preserve-streak-button {
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    opacity 120ms ease;
+}
+
+.learning-tab:active,
+.tool-button:active,
+.mode-button:active,
+.match-option:active,
+.soft-button:active,
+.next-button:active,
+.primary-button:active,
+.round-back-button:active,
+.collection-favorite:active,
+.preserve-streak-button:active {
+  transform: translateY(1px) scale(0.985);
   overflow-x: auto;
   scrollbar-width: thin;
   border-bottom: 1px solid var(--rule);
@@ -248,15 +280,42 @@ a {
 }
 
 .round-active .app-shell {
-  width: min(100% - 32px, 760px);
+  width: min(100% - 32px, 900px);
 }
 
 .round-active .workbench {
   min-height: min(820px, calc(100vh - 80px));
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: 1fr;
   padding: 20px 0 16px;
   border: 0;
+}
+
+.round-active .workbench.is-entering {
+  animation: round-enter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.round-active .specimen-side.is-entering {
+  animation: specimen-side-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.round-active .exercise-side.is-entering {
+  animation: exercise-side-enter 360ms 60ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes round-enter {
+  from { opacity: 0.7; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes specimen-side-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes exercise-side-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .round-active .specimen-side {
@@ -264,15 +323,18 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-right: 1px solid var(--rule);
+  border-right: 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .round-active .specimen-figure {
-  min-height: min(54vh, 500px);
+  height: clamp(300px, 46vh, 460px);
+  min-height: 300px;
+  margin: 10px 0 12px;
 }
 
 .round-active .exercise-side {
-  min-height: min(780px, calc(100vh - 112px));
+  min-height: 280px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -360,12 +422,12 @@ main {
 }
 
 .round-result-active .app-shell {
-  width: min(100% - 32px, 1000px);
+  width: min(100% - 32px, 900px);
 }
 
 .round-result-active .workbench {
   min-height: min(820px, calc(100vh - 40px));
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: 1fr;
   border: 0;
 }
 
@@ -554,6 +616,53 @@ h1 {
   object-fit: contain;
   mix-blend-mode: multiply;
   filter: drop-shadow(0 10px 20px rgb(23 47 50 / 16%));
+}
+
+.gem-image.is-entering {
+  animation: specimen-arrival 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.specimen-figure.is-correct::after,
+.specimen-figure.is-incorrect::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  z-index: 3;
+  top: 18%;
+  right: 24%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.specimen-figure.is-correct::after {
+  background: #d8a62a;
+  box-shadow:
+    -34px 18px 0 -2px #75bea7,
+    26px 44px 0 -2px #f3c96b,
+    -18px 76px 0 -3px #75bea7;
+  animation: correct-spark 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.specimen-figure.is-incorrect {
+  animation: specimen-incorrect 260ms ease-out;
+}
+
+@keyframes specimen-arrival {
+  from { transform: translateY(8px) scale(0.985); opacity: 0.45; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes correct-spark {
+  0% { transform: scale(0.2) rotate(-10deg); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: scale(1.35) rotate(12deg); opacity: 0; }
+}
+
+@keyframes specimen-incorrect {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 .round-active .gem-image {
@@ -1270,6 +1379,15 @@ h1 {
   margin: 0 0 10px;
   border: 1px solid var(--rule);
   font-size: 12px;
+}
+
+.feedback.is-entering {
+  animation: feedback-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes feedback-enter {
+  from { transform: translateY(5px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .feedback.is-correct {
@@ -2172,7 +2290,7 @@ html[data-theme="dark"] .soft-button.is-retry {
   }
 
   .round-active .specimen-figure {
-    min-height: min(32vh, 250px);
+    min-height: min(42vh, 320px);
     margin-top: 5px;
   }
 
@@ -2230,7 +2348,7 @@ html[data-theme="dark"] .soft-button.is-retry {
   }
 
   .round-result-active .specimen-figure {
-    min-height: min(32vh, 250px);
+    min-height: min(42vh, 320px);
     margin-top: 5px;
   }
 
