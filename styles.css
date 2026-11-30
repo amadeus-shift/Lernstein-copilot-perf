@@ -195,7 +195,11 @@ a {
 .round-active .learning-tabs,
 .round-active .study-heading,
 .round-active .progress-section,
+.round-active .collector-section,
 .round-active .collection-section,
+.round-active .data-tools,
+.round-active .app-footer,
+.round-active .more-details,
 .round-active .mode-picker,
 .round-active .matching-variants,
 .round-active .round-config,
@@ -312,7 +316,8 @@ main {
 .round-result-active .collector-section,
 .round-result-active .collection-section,
 .round-result-active .data-tools,
-.round-result-active .app-footer {
+.round-result-active .app-footer,
+.round-result-active .more-details {
   display: none !important;
 }
 
@@ -457,72 +462,15 @@ h1 {
   place-items: center;
   overflow: hidden;
   margin: 15px 0 12px;
-  border: 1px solid var(--rule);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, rgb(41 80 78 / 7%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(41 80 78 / 7%) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.figure-grid {
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgb(77 101 101 / 30%);
-  pointer-events: none;
-}
-
-.figure-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--accent);
-  stroke: var(--accent);
-  stroke-width: 1;
-  opacity: 0.72;
-  pointer-events: none;
-}
-
-.figure-lines path {
-  fill: none;
-  stroke-dasharray: 2 4;
-}
-
-.specimen-measure {
-  position: absolute;
-  z-index: 2;
-  right: 20px;
-  left: 20px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 730;
-  letter-spacing: 0.11em;
-}
-
-.measure-top {
-  top: 21px;
-}
-
-.measure-bottom {
-  bottom: 20px;
-  justify-content: space-between;
-}
-
-.specimen-measure i {
-  height: 1px;
-  flex: 1;
-  background: var(--rule);
+  border: 1px solid var(--rule-soft);
+  background: var(--paper);
 }
 
 .gem-fallback {
   position: relative;
   z-index: 1;
-  width: min(59%, 300px);
-  max-height: 76%;
+  width: min(68%, 340px);
+  max-height: 82%;
   overflow: visible;
   filter: drop-shadow(8px 14px 10px rgb(29 57 56 / 18%));
 }
@@ -563,10 +511,11 @@ h1 {
 .gem-image {
   position: relative;
   z-index: 1;
-  width: min(68%, 390px);
-  max-height: 72%;
+  width: min(84%, 480px);
+  max-height: 84%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  filter: drop-shadow(0 10px 20px rgb(23 47 50 / 16%));
 }
 
 .specimen-figure.has-image .gem-fallback {
@@ -806,29 +755,71 @@ h1 {
 
 .home-config {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.75fr);
-  gap: clamp(22px, 3vw, 42px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.8fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
   margin-bottom: 28px;
-  padding: clamp(22px, 3.2vw, 42px);
-  border: 1px solid var(--rule);
-  background:
-    radial-gradient(ellipse at 92% 8%, rgb(23 111 103 / 9%), transparent 48%),
-    var(--surface-strong);
+  padding: 8px 0 0;
 }
 
 .home-config-controls {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 20px;
+  justify-content: flex-start;
+  gap: 16px;
 }
 
-.home-mode-config h2 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  line-height: 1.3;
+.home-mode-config {
+  border-block: 1px solid var(--rule-soft);
+}
+
+.home-mode-summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-mode-summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-mode-summary > span:first-child,
+.home-daily-brief .reading-label > span:first-child {
+  color: var(--accent-strong);
+  font-size: 16px;
+}
+
+.home-mode-summary [data-copy="modeTitle"] {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.home-mode-summary strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-mode-chevron {
+  margin-left: auto;
+}
+
+.home-mode-chevron::before {
+  content: "+";
+  color: var(--accent-strong);
+  font-size: 20px;
+}
+
+.home-mode-config[open] .home-mode-chevron::before {
+  content: "−";
+}
+
+.mode-config-content {
+  padding: 0 0 12px;
 }
 
 .home-mode-config .mode-picker {
@@ -836,15 +827,21 @@ h1 {
 }
 
 .home-daily-brief {
-  padding: 12px 14px;
-  border: 1px solid var(--rule-soft);
-  background: var(--surface);
+  padding: 7px 0 10px;
+  border-bottom: 1px solid var(--rule-soft);
+  background: transparent;
+}
+
+.home-daily-brief .reading-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .home-daily-brief p {
-  margin: 3px 0 9px;
-  font-size: 13px;
-  font-weight: 610;
+  margin: 5px 0 8px;
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .home-daily-brief .expedition-track {
@@ -1207,6 +1204,25 @@ h1 {
   padding: 7px 12px;
 }
 
+.round-back-button {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.round-back-button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
 .source-link {
   display: inline-flex;
   align-items: center;
@@ -1319,10 +1335,55 @@ h1 {
   100% { transform: translateY(0); text-shadow: 0 0 0 transparent; }
 }
 
-.glanz-count {
+.owned-count {
   color: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.more-details {
+  margin-top: 20px;
+  border-block: 1px solid var(--rule);
+}
+
+.more-details > summary {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 690;
+  list-style: none;
+}
+
+.more-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-details > summary > span:first-child {
+  color: var(--accent-strong);
+  font-size: 17px;
+}
+
+.more-details > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--accent-strong);
+  font-size: 20px;
+  font-weight: 450;
+}
+
+.more-details[open] > summary::after {
+  content: "−";
+}
+
+.more-details-content {
+  padding-bottom: 12px;
+}
+
+.more-details-content > .study-stats {
+  margin: 0 0 10px;
 }
 
 .facet-track {
@@ -1658,6 +1719,10 @@ h1 {
   margin-top: 12px;
 }
 
+.update-actions {
+  margin-top: 12px;
+}
+
 .import-button {
   display: inline-flex;
   align-items: center;
@@ -1679,9 +1744,8 @@ h1 {
 }
 
 .crystal-system-visual {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  gap: 8px;
   margin-top: 10px;
   padding: 8px 10px;
   border-block: 1px solid var(--rule-soft);
@@ -1691,7 +1755,7 @@ h1 {
 .crystal-diagram-label {
   max-width: 14ch;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .crystal-diagrams {
@@ -1701,28 +1765,47 @@ h1 {
 }
 
 .crystal-diagram {
+  min-width: 0;
+  flex: 1 1 180px;
+  max-width: 230px;
   margin: 0;
   display: grid;
-  justify-items: center;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 8px;
+}
+
+.crystal-system-image {
+  width: 58px;
+  height: 68px;
+  grid-row: 1 / span 3;
+  object-fit: contain;
+  border: 1px solid var(--rule-soft);
+  background: #fff;
+}
+
+.crystal-diagram-caption {
+  min-width: 0;
+  display: grid;
   gap: 2px;
-}
-
-.crystal-diagram svg {
-  width: 68px;
-  height: 49px;
-}
-
-.crystal-diagram-lines {
-  fill: var(--accent-soft);
-  stroke: var(--accent-strong);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .crystal-system-name {
   color: var(--ink);
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 680;
+}
+
+.crystal-example,
+.crystal-image-source,
+.crystal-system-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.crystal-image-source {
+  width: fit-content;
+  text-underline-offset: 2px;
 }
 
 .app-footer a {
@@ -1771,14 +1854,22 @@ html[data-theme="dark"] {
   --shadow: 0 16px 34px rgb(0 0 0 / 28%);
 }
 
-html[data-theme="dark"] .specimen-figure {
-  background-image:
-    linear-gradient(to right, rgb(218 237 231 / 8%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(218 237 231 / 8%) 1px, transparent 1px);
+html[data-theme="dark"] .home-specimen {
+  border: 1px solid var(--rule);
+  background: var(--surface-strong);
+}
+
+html[data-theme="dark"] .home-specimen img {
+  padding: clamp(10px, 2vw, 22px);
+}
+
+html[data-theme="dark"] .home-specimen figcaption {
+  background: linear-gradient(0deg, rgb(21 36 38 / 98%), rgb(21 36 38 / 94%));
 }
 
 html[data-theme="dark"] .gem-image {
   mix-blend-mode: normal;
+  filter: drop-shadow(0 10px 20px rgb(0 0 0 / 28%));
 }
 
 html[data-theme="dark"] .gem-fallback {
@@ -1847,9 +1938,9 @@ html[data-theme="dark"] .soft-button.is-retry {
 
   .home-config {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 14px;
     margin-bottom: 20px;
-    padding: 18px;
+    padding: 4px 0 0;
   }
 
   .home-config-controls {
@@ -1976,14 +2067,26 @@ html[data-theme="dark"] .soft-button.is-retry {
     min-height: 64px;
     position: sticky;
     bottom: calc(var(--keyboard-inset) + env(safe-area-inset-bottom));
-    justify-content: stretch;
+    flex-wrap: wrap;
+    justify-content: space-between;
     margin-inline: -11px;
     padding: 10px 11px max(10px, env(safe-area-inset-bottom));
   }
 
-  .round-active .next-row .next-button {
-    width: 100%;
+  .round-active .next-row .round-back-button {
     min-height: 52px;
+    flex: 0 0 auto;
+  }
+
+  .round-active .next-row .next-button {
+    width: auto;
+    min-height: 52px;
+    flex: 1 1 0;
+  }
+
+  .round-active .next-row .source-link {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .round-result-active .workbench {
@@ -2031,12 +2134,12 @@ html[data-theme="dark"] .soft-button.is-retry {
   }
 
   .gem-fallback {
-    width: min(56%, 230px);
+    width: min(68%, 270px);
   }
 
   .gem-image {
-    width: min(67%, 290px);
-    max-height: 70%;
+    width: min(84%, 330px);
+    max-height: 80%;
   }
 
   .exercise-side {
@@ -2110,8 +2213,7 @@ html[data-theme="dark"] .soft-button.is-retry {
   }
 
   .crystal-system-visual {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: start;
   }
 
   .difficult-list-wrap {

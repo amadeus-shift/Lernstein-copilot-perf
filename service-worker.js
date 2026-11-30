@@ -1,7 +1,16 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v4";
+const CACHE_NAME = "lernstein-v7";
 const BASE_URL = self.registration.scope;
+const CRYSTAL_SYSTEM_IMAGES = [
+  "assets/crystal-systems/actinolite.gif",
+  "assets/crystal-systems/adamite.gif",
+  "assets/crystal-systems/aenigmatite.gif",
+  "assets/crystal-systems/afghanite.gif",
+  "assets/crystal-systems/garnet.gif",
+  "assets/crystal-systems/quartz-prismatic.gif",
+  "assets/crystal-systems/anatase.gif",
+];
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -33,7 +42,7 @@ async function readGemstones() {
 async function precacheImages() {
   const cache = await caches.open(CACHE_NAME);
   const gems = await readGemstones();
-  const images = [...new Set(gems.map((gem) => gem.image).filter(Boolean))];
+  const images = [...new Set([...gems.map((gem) => gem.image).filter(Boolean), ...CRYSTAL_SYSTEM_IMAGES])];
   const missing = [];
   let cachedImages = 0;
   const batchSize = 8;
@@ -71,7 +80,7 @@ async function precacheImages() {
 async function checkCache() {
   const cache = await caches.open(CACHE_NAME);
   const gems = await readGemstones();
-  const images = [...new Set(gems.map((gem) => gem.image).filter(Boolean))];
+  const images = [...new Set([...gems.map((gem) => gem.image).filter(Boolean), ...CRYSTAL_SYSTEM_IMAGES])];
   let cachedImages = 0;
   for (const image of images) {
     if (await cache.match(new URL(`./${image}`, BASE_URL))) cachedImages += 1;
@@ -119,8 +128,9 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const networkFirst = ["/index.html", "/app.js", "/styles.css", "/manifest.webmanifest", "/service-worker.js"]
-      .some((path) => url.pathname.endsWith(path));
+    const networkFirst = request.mode === "navigate"
+      || ["/index.html", "/app.js", "/state.js", "/styles.css", "/manifest.webmanifest", "/service-worker.js"]
+        .some((path) => url.pathname.endsWith(path));
 
     if (networkFirst) {
       try {

@@ -21,7 +21,7 @@ test("migrates the existing local state without losing learning progress", () =>
 
   const migrated = normalizeState(previous);
 
-  assert.equal(migrated.schemaVersion, 2);
+  assert.equal(migrated.schemaVersion, 3);
   assert.equal(migrated.language, "en");
   assert.deepEqual(migrated.progress, previous.progress);
   assert.deepEqual(migrated.markedStones, ["gem-001"]);
@@ -29,17 +29,48 @@ test("migrates the existing local state without losing learning progress", () =>
   assert.equal(migrated.gamification.enabled, true);
 });
 
+test("migrates Glanz rewards to mastery-based collection progress", () => {
+  const previous = freshState();
+  previous.schemaVersion = 2;
+  previous.gamification.glanz = 134;
+  previous.gamification.correctStreak = 4;
+  previous.gamification.discoveredStones = ["gem-002"];
+  previous.gamification.ownedStones = ["gem-001"];
+  previous.gamification.dailyExpedition = {
+    day: "2026-11-30",
+    correct: 10,
+    rounds: 1,
+    claimed: true,
+    correctStones: ["gem-002"],
+  };
+  previous.gamification.weeklyExpedition = {
+    week: "2026-11-30",
+    newStones: ["gem-002"],
+    crystalSystems: ["cubic"],
+  };
+
+  const migrated = normalizeState(previous);
+
+  assert.equal(Object.hasOwn(migrated.gamification, "glanz"), false);
+  assert.equal(Object.hasOwn(migrated.gamification, "correctStreak"), false);
+  assert.equal(Object.hasOwn(migrated.gamification, "discoveredStones"), false);
+  assert.deepEqual(migrated.gamification.ownedStones, ["gem-001"]);
+  assert.deepEqual(migrated.gamification.dailyExpedition, { day: "2026-11-30", correct: 10 });
+  assert.deepEqual(migrated.gamification.weeklyExpedition, { week: "2026-11-30", masteredStones: [] });
+});
+
 test("round-trips the full learning state through a backup", () => {
   const state = freshState();
   state.goal = { scope: "family", group: "Quartz", size: 35 };
-  state.gamification.glanz = 28;
   state.gamification.ownedStones = ["gem-001"];
+  state.gamification.weeklyExpedition.masteredStones = ["gem-001"];
 
   const restored = parseBackup(JSON.stringify(createBackup(state, "2026-11-30T00:00:00.000Z")));
 
   assert.deepEqual(restored.goal, state.goal);
-  assert.equal(restored.gamification.glanz, 28);
+  assert.equal(Object.hasOwn(restored.gamification, "glanz"), false);
   assert.deepEqual(restored.gamification.ownedStones, ["gem-001"]);
+  assert.deepEqual(restored.gamification.weeklyExpedition.masteredStones, ["gem-001"]);
 });
 
 test("rejects unsupported backup files without normalizing them", () => {

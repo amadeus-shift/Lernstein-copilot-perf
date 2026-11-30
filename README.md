@@ -2,6 +2,10 @@
 
 Eine zweisprachige, offlinefähige Web-App zum Lernen von Edelstein-Namen und ihren Eigenschaften. Die App ist eine statische PWA ohne Laufzeit-Abhängigkeiten und kann auf Mobilgeräten, Tablets und Desktop-Browsern verwendet werden.
 
+<p align="center">
+  <a href="https://wasserfall-matrix.github.io/Lernstein/"><img src="assets/open-web-app.svg" alt="Lernstein-Web-App öffnen"></a>
+</p>
+
 ## Lokal starten
 
 Die Dateien müssen über HTTP ausgeliefert werden, damit Service Worker und Offline-Speicherung funktionieren:
@@ -17,6 +21,7 @@ Anschließend `http://localhost:8000` öffnen. Die erste Online-Sitzung lädt di
 - `data/gemstones.sqlite` ist die SQLite-Quelldatenbank.
 - `data/gemstones.json` ist der statische, von der Web-App offline lesbare Export derselben Einträge.
 - `assets/gems/` enthält lokale Bilder. Dateinamen basieren auf dem deutschen Eintragsnamen.
+- `assets/crystal-systems/` enthält sieben lokal gespeicherte Kristallform-Abbildungen aus den passenden Patrick-Voillot-Steckbriefen. In der Kristallsystem-Übung erscheinen sie mit Beispielstein und verlinkter Quelle; amorphe Stoffe erhalten bewusst keine erfundene Kristallform.
 - Die deutsche und englische Enzyklopädie sowie der direkte Steckbrief sind je Eintrag als Quelle verlinkt; auch die Bildquelle ist in der Datenbank vermerkt.
 - Der Importer speichert ausschließlich Angaben, die in den Steckbriefen belegt sind. Fehlende Werte bleiben leer. Die Quelle weist keine separate geologische Entstehung aus; dieses Feld bleibt daher ausdrücklich unbelegt statt ergänzt.
 - Bei manchen Mohs-Angaben nennt die Quelle `0.0` als obere Grenze. Da das kein gültiger Wert der Mohs-Skala ist, zeigt die App nur den vorhandenen Wert und markiert die Angabe als unvollständig.
@@ -41,4 +46,4 @@ Auf der Startseite wird vor jeder Runde ein Lernpfad gewählt: 20 Basissteine, p
 
 ## Sammlung und Datensicherung
 
-Richtige Antworten bringen Glanz, fördern den Rang und zählen für Expeditionen und Siegel. Sicher gelernte Steine erscheinen in „Meine Sammlung“; diese Funktionen lassen sich in der Sammlung ein- und ausschalten. Der Lernstand bleibt lokal und wird in den Einstellungen als JSON-Datei exportiert oder wiederhergestellt. Dort lässt sich der lokale Lernstand auch zurücksetzen. Bewahre exportierte Sicherungen selbst auf; sie werden nicht an einen Server übertragen.
+Ein Stein kommt nach drei richtigen Wiederholungen in die eigene Sammlung. Ränge richten sich ausschließlich nach der Zahl dieser sicher gelernten Steine; „Glanz“ bleibt eine Mineraleigenschaft und ist keine Spielwährung. Das Tagesziel zählt richtige Antworten, das Wochenziel führt zu einem konkreten Siegel. Sammlung, Fundserie und Siegel sind optional und bleiben lokal. Sicherungen lassen sich in den eingeklappten Einstellungen als JSON-Datei exportieren oder wiederherstellen; dort lässt sich der lokale Lernstand auch zurücksetzen. Bewahre exportierte Sicherungen selbst auf; sie werden nicht an einen Server übertragen.

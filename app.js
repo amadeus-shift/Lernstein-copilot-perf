@@ -9,7 +9,7 @@ const translations = {
     pageTitle: "Lerne Stein für Stein.",
     pageDescription: "Erkenne den Edelstein. Entdecke, was ihn ausmacht.",
     modeTitle: "Übungsart",
-    homeSpecimenLabel: "Stein aus deinem Lernpfad",
+    homeSpecimenLabel: "Ein Stein aus deinem Lernpfad",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
     specimen: "Präparat",
@@ -48,20 +48,21 @@ const translations = {
     allMatched: "Alle Zuordnungen stimmen. Stark kombiniert!",
     continue: "Weiterlernen",
     roundReady: "Neue Runde",
-    roundTitle: "Finde deinen Lernweg",
-    roundDescription: "Wähle einen überschaubaren Lernpfad. Du kannst dein Ziel jederzeit ändern.",
-    goalScopeLabel: "Dein Lernpfad",
+    roundTitle: "Dein Lernziel",
+    roundDescription: "Was möchtest du heute lernen?",
+    goalScopeLabel: "Welche Steine?",
     goalGroupLabel: "Steingruppe",
     scopeStarter: "20 Basissteine",
     scopeFavorites: "Meine Favoriten",
     scopeFamily: "Eine Steingruppe",
     scopeAll: "Alle Steine",
-    goalSummary: "{count} Steine in deinem Lernpfad. Eine Runde umfasst bis zu 10 Aufgaben.",
+    goalSummary: "{count} Steine verfügbar · bis zu 10 pro Runde",
     goalNoFavorites: "Markiere zuerst Favoriten in der Steinbibliothek.",
     goalEmptyGroup: "Für diese Steingruppe sind keine passenden Aufgaben verfügbar.",
-    startRound: "Tagesrunde starten",
+    startRound: "Runde starten",
     roundComplete: "Runde beendet",
-    newRound: "Neue Runde starten",
+    backToGoal: "Zurück zum Lernziel",
+    leaveRound: "Runde verlassen",
     roundResult: "{correct} von {total} richtig",
     roundResultDetail: "Modus: {mode}",
     noQuestions: "Für diese Eigenschaft liegen in der Quelle noch keine Angaben vor.",
@@ -87,15 +88,17 @@ const translations = {
     searchResults: "{shown} von {total} Steinen",
     myCollection: "Meine Sammlung",
     collectionSummary: "{owned} sicher gelernte Steine · {seals} geöffnete Siegel",
-    rankNames: "Rohling|Geschliffen|Glänzend|Juwel|Meisterstein",
-    glanzUnit: "Glanz",
-    dailyExpedition: "Tages-Expedition",
+    rankNames: "Rohling|Geschliffen|Poliert|Juwel|Meisterstein",
+    ownedCount: "{count} sicher gelernte Steine",
+    rankMeter: "Sicher gelernte Steine bis zum nächsten Rang",
+    dailyExpedition: "Tagesziel",
     dailyExpeditionTask: "Erkenne 10 Steine richtig",
-    dailyExpeditionProgress: "{done}/10 richtige Antworten · Belohnung: 10 Glanz",
+    dailyExpeditionProgress: "{done}/10",
+    dailyExpeditionComplete: "Tagesziel geschafft · {done}/10",
     streakPreserved: "Deine Fundserie ist für heute bewahrt.",
-    weeklyExpedition: "Wochen-Expedition",
-    weeklyExpeditionTask: "Entdecke 10 neue Steine",
-    weeklyExpeditionProgress: "{done}/10 neue Steine · Belohnung: Siegel „Sammler“",
+    weeklyExpedition: "Wochenziel",
+    weeklyExpeditionTask: "Meistere 10 neue Steine",
+    weeklyExpeditionProgress: "{done}/10 sichere Fundstücke · Siegel „Sammler“ bei Ziel",
     sealsTitle: "Siegel & Schätze",
     sealFirst: "Erster Fund",
     sealStreak: "Fleißiger Sammler",
@@ -111,21 +114,33 @@ const translations = {
     streakDay: "Tag {count}",
     preserveStreak: "Fundserie bewahren",
     newRank: "Ein neuer Rang: {rank}!",
-    roundLoot: "Beute: {glanz} Glanz · {newStones} neue Steine · Tag {streak} Fundserie",
+    roundLoot: "Neue Fundstücke: {newStones} · Fundserie Tag {streak}",
     newSeals: "Neue Siegel: {seals}",
     noNewSeals: "Noch kein neues Siegel",
     dataTools: "Einstellungen & Datensicherung",
-    showCollectionProgress: "Sammler-Fortschritt auf der Startseite anzeigen",
+    showCollectionProgress: "Sammler-Fortschritt anzeigen",
     exportData: "Daten sichern",
     restoreData: "Sicherung wiederherstellen",
     resetData: "App-Daten zurücksetzen",
+    checkUpdates: "Auf Aktualisierungen prüfen",
+    checkingUpdates: "Suche nach Aktualisierungen …",
+    updateFound: "Ein Update wurde gefunden und wird geladen.",
+    updateReady: "Aktualisierung bereit. Lade die App neu.",
+    currentVersion: "Du verwendest die aktuelle Version.",
+    updateError: "Aktualisierung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.",
+    reloadApp: "App neu laden",
     resetConfirm: "Alle Lernstände und Einstellungen auf diesem Gerät zurücksetzen? Exportiere vorher eine Sicherung, wenn du sie behalten möchtest.",
     resetDone: "Die App-Daten wurden zurückgesetzt.",
     exportDone: "Sicherung wurde heruntergeladen.",
     importDone: "Sicherung wurde wiederhergestellt.",
     importError: "Sicherung konnte nicht gelesen werden. Deine vorhandenen Daten sind unverändert.",
     noOwnedStones: "Deine sicher gelernten Steine erscheinen hier.",
-    crystalDiagram: "Schematische Darstellung des Kristallsystems",
+    moreDetails: "Sammlung & mehr",
+    crystalDiagram: "Kristallform aus dem Quellen-Steckbrief",
+    crystalImageAlt: "Kristallform von {stone} ({system})",
+    crystalExample: "Beispielstein: {stone}",
+    crystalImageSource: "Bildquelle: {stone}",
+    noCrystalLattice: "kein Kristallgitter",
     propertyName: "Name",
     propertyHardness: "Mohs-Härte",
     propertyFormula: "Chemische Formel",
@@ -208,20 +223,21 @@ const translations = {
     allMatched: "All pairs matched. Nicely done!",
     continue: "Keep learning",
     roundReady: "New round",
-    roundTitle: "Choose your learning path",
-    roundDescription: "Choose a manageable learning path. You can change your goal any time.",
-    goalScopeLabel: "Your learning path",
+    roundTitle: "Your learning goal",
+    roundDescription: "What would you like to learn today?",
+    goalScopeLabel: "Which stones?",
     goalGroupLabel: "Stone group",
     scopeStarter: "20 foundation stones",
     scopeFavorites: "My favorites",
     scopeFamily: "One stone group",
     scopeAll: "All stones",
-    goalSummary: "{count} stones in your learning path. A round has up to 10 questions.",
+    goalSummary: "{count} stones available · up to 10 per round",
     goalNoFavorites: "Mark some favorites in the Stone library first.",
     goalEmptyGroup: "There are no matching questions in this stone group.",
-    startRound: "Start today's round",
+    startRound: "Start round",
     roundComplete: "Round complete",
-    newRound: "Start new round",
+    backToGoal: "Back to your goal",
+    leaveRound: "Leave round",
     roundResult: "{correct} of {total} correct",
     roundResultDetail: "Mode: {mode}",
     noQuestions: "The source has no facts for this property yet.",
@@ -247,15 +263,17 @@ const translations = {
     searchResults: "{shown} of {total} stones",
     myCollection: "My collection",
     collectionSummary: "{owned} confidently learned stones · {seals} opened seals",
-    rankNames: "Rough|Cut|Gleaming|Jewel|Masterstone",
-    glanzUnit: "Glanz",
-    dailyExpedition: "Daily expedition",
+    rankNames: "Rough|Cut|Polished|Jewel|Masterstone",
+    ownedCount: "{count} confidently learned stones",
+    rankMeter: "Confidently learned stones until the next rank",
+    dailyExpedition: "Today's goal",
     dailyExpeditionTask: "Recognize 10 stones correctly",
-    dailyExpeditionProgress: "{done}/10 correct answers · Reward: 10 Glanz",
+    dailyExpeditionProgress: "{done}/10",
+    dailyExpeditionComplete: "Today's goal complete · {done}/10",
     streakPreserved: "Your find series is preserved for today.",
-    weeklyExpedition: "Weekly expedition",
-    weeklyExpeditionTask: "Discover 10 new stones",
-    weeklyExpeditionProgress: "{done}/10 new stones · Reward: “Collector” seal",
+    weeklyExpedition: "Weekly goal",
+    weeklyExpeditionTask: "Master 10 new stones",
+    weeklyExpeditionProgress: "{done}/10 confidently learned · “Collector” seal at goal",
     sealsTitle: "Seals & treasures",
     sealFirst: "First find",
     sealStreak: "Diligent collector",
@@ -271,21 +289,33 @@ const translations = {
     streakDay: "Day {count}",
     preserveStreak: "Preserve find series",
     newRank: "A new rank: {rank}!",
-    roundLoot: "Finds: {glanz} Glanz · {newStones} new stones · Day {streak} find series",
+    roundLoot: "New specimens: {newStones} · Day {streak} find series",
     newSeals: "New seals: {seals}",
     noNewSeals: "No new seal this time",
     dataTools: "Settings & data backup",
-    showCollectionProgress: "Show collector progress on the home screen",
+    showCollectionProgress: "Show collector progress",
     exportData: "Back up data",
     restoreData: "Restore backup",
     resetData: "Reset app data",
+    checkUpdates: "Check for updates",
+    checkingUpdates: "Checking for updates …",
+    updateFound: "An update was found and is loading.",
+    updateReady: "Update ready. Reload the app.",
+    currentVersion: "You’re using the latest version.",
+    updateError: "Update check failed. Check your internet connection and try again.",
+    reloadApp: "Reload app",
     resetConfirm: "Reset all learning progress and settings on this device? Export a backup first if you want to keep them.",
     resetDone: "App data has been reset.",
     exportDone: "Backup downloaded.",
     importDone: "Backup restored.",
     importError: "Could not read the backup. Your existing data is unchanged.",
     noOwnedStones: "Stones you have confidently learned will appear here.",
-    crystalDiagram: "Schematic crystal-system illustration",
+    moreDetails: "Collection & more",
+    crystalDiagram: "Crystal form from the source profile",
+    crystalImageAlt: "Crystal form of {stone} ({system})",
+    crystalExample: "Example stone: {stone}",
+    crystalImageSource: "Image source: {stone}",
+    noCrystalLattice: "no crystal lattice",
     propertyName: "Name",
     propertyHardness: "Mohs hardness",
     propertyFormula: "Chemical formula",
@@ -348,7 +378,16 @@ const FOUNDATION_STONE_IDS = [
   "gem-095", "gem-102", "gem-133", "gem-142", "gem-154", "gem-171", "gem-174",
   "gem-183", "gem-211", "gem-213", "gem-254", "gem-255", "gem-280",
 ];
-const RANK_THRESHOLDS = [0, 20, 60, 130, 250];
+const RANK_THRESHOLDS = [0, 1, 10, 40, 100];
+const CRYSTAL_SYSTEM_IMAGES = {
+  cubic: { src: "./assets/crystal-systems/garnet.gif", stoneId: "gem-012" },
+  tetragonal: { src: "./assets/crystal-systems/anatase.gif", stoneId: "gem-019" },
+  orthorhombic: { src: "./assets/crystal-systems/adamite.gif", stoneId: "gem-002" },
+  hexagonal: { src: "./assets/crystal-systems/afghanite.gif", stoneId: "gem-005" },
+  trigonal: { src: "./assets/crystal-systems/quartz-prismatic.gif", stoneId: "gem-016" },
+  monoclinic: { src: "./assets/crystal-systems/actinolite.gif", stoneId: "gem-001" },
+  triclinic: { src: "./assets/crystal-systems/aenigmatite.gif", stoneId: "gem-004" },
+};
 const SEALS = [
   ["first", "sealFirst"],
   ["streak", "sealStreak"],
@@ -389,7 +428,6 @@ const ui = {
   streak: document.querySelector("#streak-value"),
   due: document.querySelector("#due-value"),
   index: document.querySelector("#specimen-index"),
-  shortId: document.querySelector("#gem-short-id"),
   figure: document.querySelector("#specimen-figure"),
   specimenName: document.querySelector("#specimen-name"),
   specimenFamily: document.querySelector("#specimen-family"),
@@ -401,6 +439,8 @@ const ui = {
   sourceNote: document.querySelector("#source-note"),
   crystalSystemVisual: document.querySelector("#crystal-system-visual"),
   homeConfig: document.querySelector("#home-config"),
+  homeModeConfig: document.querySelector(".home-mode-config"),
+  homeModeLabel: document.querySelector("#home-mode-label"),
   homeDailyBrief: document.querySelector(".home-daily-brief"),
   homeDailyCopy: document.querySelector("#home-daily-copy"),
   homeDailyFill: document.querySelector("#home-daily-fill"),
@@ -418,6 +458,7 @@ const ui = {
   roundResult: document.querySelector("#round-result"),
   roundResultTitle: document.querySelector("#round-result-title"),
   roundResultDetail: document.querySelector("#round-result-detail"),
+  leaveRoundButton: document.querySelector("#leave-round-button"),
   startRoundButton: document.querySelector("#start-round-button"),
   newRoundButton: document.querySelector("#new-round-button"),
   question: document.querySelector("#question-title"),
@@ -445,7 +486,7 @@ const ui = {
   streakFeedback: document.querySelector("#streak-feedback"),
   ownedStoneList: document.querySelector("#owned-stone-list"),
   rankName: document.querySelector("#rank-name"),
-  glanzCount: document.querySelector("#glanz-count"),
+  ownedCount: document.querySelector("#owned-count"),
   facetTrack: document.querySelector("#facet-track"),
   dailyExpeditionCopy: document.querySelector("#daily-expedition-copy"),
   dailyExpeditionFill: document.querySelector("#daily-expedition-fill"),
@@ -457,13 +498,27 @@ const ui = {
   importFile: document.querySelector("#import-file"),
   resetButton: document.querySelector("#reset-button"),
   dataFeedback: document.querySelector("#data-feedback"),
+  checkUpdatesButton: document.querySelector("#check-updates-button"),
+  updateFeedback: document.querySelector("#update-feedback"),
 };
 
 let storageAvailable = true;
 let state = StateStore.freshState();
+let updateReady = false;
+let updateFeedbackKey = "";
+let hasActiveServiceWorker = false;
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-  if (saved) state = StateStore.normalizeState(saved);
+  if (saved) {
+    state = StateStore.normalizeState(saved);
+    if (saved.schemaVersion !== StateStore.VERSION) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        storageAvailable = false;
+      }
+    }
+  }
 } catch {
   storageAvailable = false;
   state = StateStore.freshState();
@@ -481,8 +536,7 @@ let roundCorrect = 0;
 const ROUND_LENGTH = 10;
 let roundLength = ROUND_LENGTH;
 let roundQueue = [];
-let roundGlanzStart = 0;
-let roundNewStoneStart = 0;
+let roundMasteredStart = 0;
 let roundSealsStart = 0;
 let roundRankStart = 0;
 let roundFavoriteTarget = new Set();
@@ -531,6 +585,8 @@ function applyLanguage() {
   document.querySelectorAll("[data-placeholder]").forEach((element) => {
     element.placeholder = translationsFor(element.dataset.placeholder);
   });
+  if (updateReady) ui.checkUpdatesButton.textContent = translationsFor("reloadApp");
+  if (updateFeedbackKey) ui.updateFeedback.textContent = translationsFor(updateFeedbackKey);
   ui.languageButton.textContent = state.language === "de" ? "EN" : "DE";
   ui.languageButton.setAttribute("aria-label", state.language === "de" ? "Switch to English" : "Zu Deutsch wechseln");
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
@@ -821,29 +877,33 @@ function renderCrystalSystem(gem) {
           : normalized.includes("orthorhomb") ? "orthorhombic"
             : normalized.includes("monoclin") ? "monoclinic"
               : normalized.includes("triklin") || normalized.includes("triclin") ? "triclinic"
-                : normalized.includes("amorph") ? "amorphous"
-                  : "cubic";
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 120 90");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", `${translationsFor("crystalDiagram")}: ${system}`);
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    const paths = {
-      cubic: "M28 29 60 14 92 29 60 46ZM28 29v34l32 17V46m32-17v34L60 80",
-      tetragonal: "M35 32 60 18 85 32 60 47ZM35 32v36l25 13V47m25-15v36L60 81",
-      orthorhombic: "M26 34 56 18 91 33 60 50ZM26 34v31l34 18V50m31-17v32L60 83",
-      hexagonal: "M42 25 60 16 78 25 78 43 60 52 42 43ZM42 25v34l18 11 18-11V43m-18 9v18",
-      trigonal: "M31 33 59 17 89 31 62 47ZM31 33v34l31 15V47m27-16v33L62 82",
-      monoclinic: "M34 28 64 19 89 38 59 48ZM34 28v34l25 19V48m30-10v34L59 81",
-      triclinic: "M33 31 65 21 91 40 56 50ZM33 31v34l23 18V50m35-10v34L56 83",
-      amorphous: "M38 31 51 20 69 24 83 36 78 54 88 64 66 76 48 69 35 52Z",
-    };
-    path.setAttribute("d", paths[kind]);
-    path.setAttribute("class", "crystal-diagram-lines");
-    svg.append(path);
-    const label = createElement("span", "crystal-system-name", system);
+                : normalized.includes("kubisch") || normalized.includes("cubic") ? "cubic"
+                  : normalized.includes("amorph") ? "amorphous"
+                    : null;
+    if (kind === "amorphous") {
+      diagrams.append(createElement("span", "crystal-system-note", `${system} · ${translationsFor("noCrystalLattice")}`));
+      continue;
+    }
+    const diagram = CRYSTAL_SYSTEM_IMAGES[kind];
+    if (!diagram) continue;
+    const sourceGem = gemstones.find((candidate) => candidate.id === diagram.stoneId);
+    if (!sourceGem) continue;
+    const sourceName = capitalizeName(sourceGem.name[state.language]);
+    const image = createElement("img", "crystal-system-image");
+    image.src = diagram.src;
+    image.alt = translate("crystalImageAlt", { stone: sourceName, system });
+    image.loading = "lazy";
+    const caption = createElement("figcaption", "crystal-diagram-caption");
+    caption.append(
+      createElement("span", "crystal-system-name", system),
+      createElement("span", "crystal-example", translate("crystalExample", { stone: sourceName })),
+    );
+    const source = createElement("a", "crystal-image-source", translate("crystalImageSource", { stone: sourceName }));
+    source.href = sourceGem.source[state.language];
+    source.target = "_blank";
+    source.rel = "noreferrer";
     const item = createElement("figure", "crystal-diagram");
-    item.append(svg, label);
+    item.append(image, caption, source);
     diagrams.append(item);
   }
   ui.crystalSystemVisual.append(title, diagrams);
@@ -892,6 +952,7 @@ function renderHeadings() {
     mode.classList.toggle("is-active", active);
     mode.setAttribute("aria-pressed", String(active));
   });
+  ui.homeModeLabel.textContent = getModeLabel();
   ui.matchingVariants.hidden = state.mode !== "matching" || roundActive;
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
     const active = button.dataset.matchingVariant === state.matchingVariant;
@@ -923,7 +984,6 @@ function renderSpecimen() {
   if (!currentGem) return;
   const sourceIndex = Number.parseInt(currentGem.id.slice(-3), 10);
   ui.index.textContent = `${String(sourceIndex).padStart(3, "0")} / ${String(gemstones.length).padStart(3, "0")}`;
-  ui.shortId.textContent = String(sourceIndex).padStart(3, "0");
   setGemImage(currentGem);
   ui.specimenName.textContent = capitalizeName(currentGem.name[state.language]) || "";
   ui.specimenName.hidden = state.category === "names";
@@ -989,8 +1049,8 @@ function dayGap(from, to) {
   return Math.round((new Date(`${to}T12:00:00`) - new Date(`${from}T12:00:00`)) / 86400000);
 }
 
-function currentRankIndex(glanz = state.gamification.glanz) {
-  return RANK_THRESHOLDS.reduce((index, threshold, candidate) => (glanz >= threshold ? candidate : index), 0);
+function currentRankIndex(ownedCount = state.gamification.ownedStones.length) {
+  return RANK_THRESHOLDS.reduce((index, threshold, candidate) => (ownedCount >= threshold ? candidate : index), 0);
 }
 
 function addSeal(seal) {
@@ -1002,10 +1062,10 @@ function refreshExpeditionWindows() {
   const day = todayKey();
   const week = weekKey();
   if (gamification.dailyExpedition.day !== day) {
-    gamification.dailyExpedition = { day, correct: 0, rounds: 0, claimed: false, correctStones: [] };
+    gamification.dailyExpedition = { day, correct: 0 };
   }
   if (gamification.weeklyExpedition.week !== week) {
-    gamification.weeklyExpedition = { week, newStones: [], crystalSystems: [] };
+    gamification.weeklyExpedition = { week, masteredStones: [] };
   }
 }
 
@@ -1040,34 +1100,20 @@ function recordCorrectRecognition(gem, entry) {
   const gamification = state.gamification;
   refreshExpeditionWindows();
   const rankBefore = currentRankIndex();
-  gamification.glanz += 1;
-  gamification.correctStreak += 1;
-  if (gamification.correctStreak % 5 === 0) gamification.glanz += 2;
   updateFundserie();
 
   const daily = gamification.dailyExpedition;
   daily.correct += 1;
-  if (!daily.correctStones.includes(gem.id)) daily.correctStones.push(gem.id);
-  if (daily.correct >= 10 && !daily.claimed) {
-    daily.claimed = true;
-    gamification.glanz += 10;
-  }
 
   const weekly = gamification.weeklyExpedition;
-  const firstDiscovery = !gamification.discoveredStones.includes(gem.id);
-  if (firstDiscovery) {
-    gamification.discoveredStones.push(gem.id);
-    if (!weekly.newStones.includes(gem.id)) weekly.newStones.push(gem.id);
-  }
-  if (state.category === "properties" && state.property === "crystal_system") {
-    const system = gem.properties.crystal_system?.de;
-    if (system && !weekly.crystalSystems.includes(system)) weekly.crystalSystems.push(system);
-  }
   const masteredBefore = gamification.ownedStones.includes(gem.id);
   const hasMastery = entry.repetitions >= 3 || Object.entries(state.progress).some(([key, progress]) =>
     key.startsWith(`${gem.id}:`) && Number(progress.repetitions) >= 3);
-  if (hasMastery && !masteredBefore) gamification.ownedStones.push(gem.id);
-  if (weekly.newStones.length >= 10) addSeal("collector");
+  if (hasMastery && !masteredBefore) {
+    gamification.ownedStones.push(gem.id);
+    if (!weekly.masteredStones.includes(gem.id)) weekly.masteredStones.push(gem.id);
+  }
+  if (weekly.masteredStones.length >= 10) addSeal("collector");
   updateCollectionSeals();
   if (currentRankIndex() > rankBefore) {
     ui.rankName.classList.remove("is-new-rank");
@@ -1096,7 +1142,6 @@ function recordResult(gem, correct) {
     entry.repetitions = 0;
     entry.due = Date.now() + 10 * 60 * 1000;
     entry.lastResult = "incorrect";
-    state.gamification.correctStreak = 0;
   }
   entry.lastSeen = Date.now();
   state.progress[key] = entry;
@@ -1421,6 +1466,7 @@ function setRoundControlsVisible(active) {
   ui.roundStart.hidden = active;
   ui.roundConfig.hidden = active;
   ui.roundResult.hidden = true;
+  ui.leaveRoundButton.hidden = !active;
   ui.modes.forEach((button) => {
     button.disabled = active;
   });
@@ -1452,6 +1498,7 @@ function showRoundSetup() {
   ui.workbench.hidden = true;
   ui.roundStart.hidden = false;
   ui.roundResult.hidden = true;
+  ui.leaveRoundButton.hidden = true;
   ui.sequence.textContent = "0 / 0";
   ui.next.hidden = true;
   ui.source.hidden = true;
@@ -1464,6 +1511,13 @@ function showRoundSetup() {
     button.disabled = false;
   });
   updateGoalControls();
+}
+
+function leaveRound() {
+  if (!roundActive) return;
+  showRoundSetup();
+  renderProgress();
+  persist();
 }
 
 function startRound() {
@@ -1488,11 +1542,10 @@ function startRound() {
   roundActive = true;
   roundAnswered = 0;
   roundCorrect = 0;
-  roundGlanzStart = state.gamification.glanz;
   roundSealsStart = state.gamification.seals.length;
   roundRankStart = currentRankIndex();
   refreshExpeditionWindows();
-  roundNewStoneStart = state.gamification.weeklyExpedition.newStones.length;
+  roundMasteredStart = state.gamification.weeklyExpedition.masteredStones.length;
   sessionNumber = 1;
   ui.homeConfig.hidden = true;
   ui.workbench.hidden = false;
@@ -1511,7 +1564,6 @@ function finishRound() {
   document.querySelector(".collection-section").hidden = false;
   roundActive = false;
   refreshExpeditionWindows();
-  state.gamification.dailyExpedition.rounds += 1;
   addSeal("first");
   if (roundCorrect === roundLength) addSeal("perfect");
   if (roundFavoriteTarget.size
@@ -1528,13 +1580,11 @@ function finishRound() {
   ui.roundStart.hidden = true;
   ui.roundConfig.hidden = true;
   ui.roundResult.hidden = false;
-  const newStones = Math.max(0, state.gamification.weeklyExpedition.newStones.length - roundNewStoneStart);
-  const glanz = Math.max(0, state.gamification.glanz - roundGlanzStart);
+  const newStones = Math.max(0, state.gamification.weeklyExpedition.masteredStones.length - roundMasteredStart);
   const newSeals = state.gamification.seals
     .slice(roundSealsStart)
     .map((seal) => translationsFor(SEALS.find(([id]) => id === seal)?.[1] || seal));
   const loot = translate("roundLoot", {
-    glanz,
     newStones,
     streak: state.gamification.fundserie.days,
   });
@@ -1590,15 +1640,17 @@ function renderCollectorProgress() {
   const currentThreshold = RANK_THRESHOLDS[rank];
   const nextThreshold = RANK_THRESHOLDS[rank + 1] ?? currentThreshold;
   const facetCount = 10;
+  const ownedCount = gamification.ownedStones.length;
   const filled = rank === RANK_THRESHOLDS.length - 1
     ? facetCount
-    : Math.floor(((gamification.glanz - currentThreshold) / (nextThreshold - currentThreshold)) * facetCount);
+    : Math.max(0, Math.min(facetCount, Math.floor(((ownedCount - currentThreshold) / (nextThreshold - currentThreshold)) * facetCount)));
   ui.rankName.textContent = rankNames[rank];
-  ui.glanzCount.textContent = `${gamification.glanz} ${translationsFor("glanzUnit")}`;
+  ui.ownedCount.textContent = translate("ownedCount", { count: ownedCount });
   ui.facetTrack.replaceChildren();
+  ui.facetTrack.setAttribute("aria-label", translationsFor("rankMeter"));
   ui.facetTrack.setAttribute("aria-valuemin", String(currentThreshold));
   ui.facetTrack.setAttribute("aria-valuemax", String(nextThreshold));
-  ui.facetTrack.setAttribute("aria-valuenow", String(gamification.glanz));
+  ui.facetTrack.setAttribute("aria-valuenow", String(Math.min(ownedCount, nextThreshold)));
   for (let index = 0; index < facetCount; index += 1) {
     const facet = createElement("span", "facet");
     if (index < filled) facet.classList.add("is-filled");
@@ -1624,13 +1676,15 @@ function renderCollectorProgress() {
 
   const daily = gamification.dailyExpedition;
   const dailyDone = Math.min(daily.correct, 10);
-  const dailyCopy = `${translationsFor("dailyExpeditionTask")} · ${translate("dailyExpeditionProgress", { done: dailyDone })}`;
+  const dailyCopy = dailyDone >= 10
+    ? translate("dailyExpeditionComplete", { done: dailyDone })
+    : `${translationsFor("dailyExpeditionTask")} · ${translate("dailyExpeditionProgress", { done: dailyDone })}`;
   ui.dailyExpeditionCopy.textContent = dailyCopy;
   ui.dailyExpeditionFill.style.transform = `scaleX(${dailyDone / 10})`;
   ui.homeDailyCopy.textContent = dailyCopy;
   ui.homeDailyFill.style.transform = `scaleX(${dailyDone / 10})`;
   const weekly = gamification.weeklyExpedition;
-  const weeklyDone = Math.min(weekly.newStones.length, 10);
+  const weeklyDone = Math.min(weekly.masteredStones.length, 10);
   ui.weeklyExpeditionCopy.textContent = `${translationsFor("weeklyExpeditionTask")} · ${translate("weeklyExpeditionProgress", { done: weeklyDone })}`;
   ui.weeklyExpeditionFill.style.transform = `scaleX(${weeklyDone / 10})`;
 
@@ -1825,6 +1879,13 @@ async function registerOfflineWorker() {
     setOfflineStatus("error");
     return;
   }
+  hasActiveServiceWorker = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    const controller = navigator.serviceWorker.controller;
+    if (hasActiveServiceWorker && controller) markUpdateReady();
+    hasActiveServiceWorker = Boolean(controller);
+    offlineWorker = controller || offlineWorker;
+  });
   navigator.serviceWorker.addEventListener("message", (event) => {
     if (event.data?.type === "OFFLINE_CACHE_STATUS") {
       setOfflineStatus(event.data.missing ? "partial" : "ready", event.data.missing);
@@ -1835,9 +1896,6 @@ async function registerOfflineWorker() {
     const registration = await navigator.serviceWorker.ready;
     offlineWorker = navigator.serviceWorker.controller || registration.active;
     offlineWorker?.postMessage({ type: "CHECK_CACHE" });
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      offlineWorker = navigator.serviceWorker.controller || offlineWorker;
-    });
   } catch {
     setOfflineStatus("error");
   }
@@ -1880,10 +1938,8 @@ async function importData(file) {
     const knownIds = new Set(gemstones.map((gem) => gem.id));
     restored.markedStones = restored.markedStones.filter((id) => knownIds.has(id));
     restored.gamification.ownedStones = restored.gamification.ownedStones.filter((id) => knownIds.has(id));
-    restored.gamification.dailyExpedition.correctStones =
-      restored.gamification.dailyExpedition.correctStones.filter((id) => knownIds.has(id));
-    restored.gamification.weeklyExpedition.newStones =
-      restored.gamification.weeklyExpedition.newStones.filter((id) => knownIds.has(id));
+    restored.gamification.weeklyExpedition.masteredStones =
+      restored.gamification.weeklyExpedition.masteredStones.filter((id) => knownIds.has(id));
     restored.progress = Object.fromEntries(Object.entries(restored.progress).filter(([key]) => {
       const id = key.slice(0, key.lastIndexOf(":"));
       return knownIds.has(id);
@@ -1922,8 +1978,64 @@ function updateViewportInsets() {
   document.documentElement.style.setProperty("--keyboard-inset", `${keyboardInset}px`);
 }
 
+function showUpdateFeedback(key) {
+  updateFeedbackKey = key;
+  ui.updateFeedback.textContent = translate(key);
+  ui.updateFeedback.hidden = false;
+}
+
+function markUpdateReady() {
+  updateReady = true;
+  ui.checkUpdatesButton.textContent = translate("reloadApp");
+  ui.checkUpdatesButton.disabled = false;
+  showUpdateFeedback("updateReady");
+}
+
+function watchInstallingWorker(registration) {
+  const worker = registration.installing;
+  if (!worker) return;
+  worker.addEventListener("statechange", () => {
+    if (worker.state === "installed" && navigator.serviceWorker.controller) markUpdateReady();
+  });
+}
+
+async function checkForUpdates() {
+  ui.checkUpdatesButton.disabled = true;
+  showUpdateFeedback("checkingUpdates");
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) throw new Error("No service worker registration is available");
+    let updateFound = Boolean(registration.installing || registration.waiting);
+    const onUpdateFound = () => {
+      updateFound = true;
+      watchInstallingWorker(registration);
+      showUpdateFeedback("updateFound");
+    };
+    registration.addEventListener("updatefound", onUpdateFound, { once: true });
+    if (registration.installing) watchInstallingWorker(registration);
+    await registration.update();
+
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      markUpdateReady();
+    } else if (registration.installing) {
+      updateFound = true;
+      showUpdateFeedback("updateFound");
+    } else if (!updateFound) {
+      showUpdateFeedback("currentVersion");
+    }
+  } catch (error) {
+    console.error("Could not check for app updates:", error);
+    showUpdateFeedback("updateError");
+  } finally {
+    ui.checkUpdatesButton.disabled = false;
+  }
+}
+
 function wireControls() {
-  ui.modes.forEach((button) => button.addEventListener("click", () => switchMode(button.dataset.mode)));
+  ui.modes.forEach((button) => button.addEventListener("click", () => {
+    switchMode(button.dataset.mode);
+    ui.homeModeConfig.open = false;
+  }));
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
     button.addEventListener("click", () => {
       if (roundActive) return;
@@ -1951,6 +2063,7 @@ function wireControls() {
   });
   ui.preserveStreakButton.addEventListener("click", preserveFundserie);
   ui.next.addEventListener("click", nextQuestion);
+  ui.leaveRoundButton.addEventListener("click", leaveRound);
   ui.bookmark.addEventListener("click", () => {
     const marked = new Set(state.markedStones);
     if (marked.has(currentGem.id)) {
@@ -1995,6 +2108,13 @@ function wireControls() {
     ui.importFile.value = "";
   });
   ui.resetButton.addEventListener("click", resetData);
+  ui.checkUpdatesButton.addEventListener("click", () => {
+    if (updateReady) {
+      window.location.reload();
+      return;
+    }
+    checkForUpdates();
+  });
   ui.offlineButton.addEventListener("click", () => {
     offlineWorker?.postMessage({ type: "PRECACHE_IMAGES" });
     setOfflineStatus("checking");

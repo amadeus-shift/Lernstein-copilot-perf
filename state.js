@@ -1,7 +1,7 @@
 "use strict";
 
 (function exposeLernsteinState(root) {
-  const VERSION = 2;
+  const VERSION = 3;
   const categories = ["names", "hardness", "properties"];
   const modes = ["type", "flashcard", "choice", "matching", "review"];
   const properties = [
@@ -25,13 +25,10 @@
       goal: { scope: "starter20", group: "", size: 20 },
       gamification: {
         enabled: true,
-        glanz: 0,
-        correctStreak: 0,
         fundserie: { days: 0, lastDay: null, lastGraceWeek: null },
-        dailyExpedition: { day: "", correct: 0, rounds: 0, claimed: false, correctStones: [] },
-        weeklyExpedition: { week: "", newStones: [], crystalSystems: [] },
+        dailyExpedition: { day: "", correct: 0 },
+        weeklyExpedition: { week: "", masteredStones: [] },
         seals: [],
-        discoveredStones: [],
         ownedStones: [],
         groupRounds: [],
       },
@@ -71,13 +68,17 @@
 
     const gamification = { ...defaults.gamification, ...objectOrEmpty(saved.gamification) };
     gamification.enabled = gamification.enabled !== false;
-    gamification.glanz = Number.isFinite(Number(gamification.glanz)) ? Math.max(0, Math.floor(Number(gamification.glanz))) : 0;
-    gamification.correctStreak = Number.isFinite(Number(gamification.correctStreak))
-      ? Math.max(0, Math.floor(Number(gamification.correctStreak)))
-      : 0;
     gamification.fundserie = { ...defaults.gamification.fundserie, ...objectOrEmpty(gamification.fundserie) };
     gamification.dailyExpedition = { ...defaults.gamification.dailyExpedition, ...objectOrEmpty(gamification.dailyExpedition) };
     gamification.weeklyExpedition = { ...defaults.gamification.weeklyExpedition, ...objectOrEmpty(gamification.weeklyExpedition) };
+    delete gamification.glanz;
+    delete gamification.correctStreak;
+    delete gamification.discoveredStones;
+    delete gamification.dailyExpedition.rounds;
+    delete gamification.dailyExpedition.claimed;
+    delete gamification.dailyExpedition.correctStones;
+    delete gamification.weeklyExpedition.newStones;
+    delete gamification.weeklyExpedition.crystalSystems;
     gamification.fundserie.days = Number.isFinite(Number(gamification.fundserie.days))
       ? Math.max(0, Math.floor(Number(gamification.fundserie.days)))
       : 0;
@@ -89,14 +90,11 @@
     gamification.dailyExpedition.correct = Number.isFinite(Number(gamification.dailyExpedition.correct))
       ? Math.max(0, Math.floor(Number(gamification.dailyExpedition.correct)))
       : 0;
-    gamification.dailyExpedition.claimed = gamification.dailyExpedition.claimed === true;
     gamification.weeklyExpedition.week = typeof gamification.weeklyExpedition.week === "string" ? gamification.weeklyExpedition.week : "";
-    for (const key of ["seals", "discoveredStones", "ownedStones", "groupRounds"]) {
+    for (const key of ["seals", "ownedStones", "groupRounds"]) {
       gamification[key] = uniqueStrings(gamification[key]);
     }
-    gamification.dailyExpedition.correctStones = uniqueStrings(gamification.dailyExpedition.correctStones);
-    gamification.weeklyExpedition.newStones = uniqueStrings(gamification.weeklyExpedition.newStones);
-    gamification.weeklyExpedition.crystalSystems = uniqueStrings(gamification.weeklyExpedition.crystalSystems);
+    gamification.weeklyExpedition.masteredStones = uniqueStrings(gamification.weeklyExpedition.masteredStones);
     if (!saved.gamification?.fundserie) {
       const practiced = Object.keys(state.daily)
         .filter((day) => state.daily[day]?.completed > 0 && /^\d{4}-\d{2}-\d{2}$/.test(day))

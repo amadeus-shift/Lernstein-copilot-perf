@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="48" viewBox="0 0 228 48" role="img" aria-labelledby="title">
+  <title id="title">Web-App öffnen</title>
+  <rect x="1" y="1" width="226" height="46" fill="#0c544f" stroke="#176f67" stroke-width="2"/>
+  <text x="20" y="30" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">Web-App öffnen</text>
+  <path d="M183 24h24m-8-8 8 8-8 8" fill="none" stroke="#fff" stroke-linecap="square" stroke-width="2"/>
+</svg>
