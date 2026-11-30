@@ -124,7 +124,7 @@ The palette pairs cool paper and dark ink with a single teal action color; gemst
 
 ## Layout
 
-The app uses a centered fluid shell (up to 1440px) and a two-column specimen-and-question workbench on wide screens. The measured specimen field occupies the left side; answer controls and source link occupy the right. At 760px and below, the specimen and answer steps stack, with the three learning areas remaining visible. At 430px, answer choices and controls become single-column where needed. Collection rows retain a readable name and source fact while lower-priority metadata drops away.
+The app uses a centered fluid shell (up to 1440px) and a two-column specimen-and-question workbench on wide screens. The measured specimen field occupies the left side; answer controls and source link occupy the right. At 760px and below, the specimen and answer steps stack, and the learning-area tab strip remains reachable by horizontal scrolling with the active tab kept in view. At 430px, answer choices and controls become single-column where needed. Collection rows retain a readable name and source fact while lower-priority metadata drops away.
 
 Use the 1050px, 760px, and 430px breakpoints already defined in `styles.css`. The specimen's coordinate grid is reserved for its study surface, where it reads as measurement notation rather than page decoration.
 
@@ -154,7 +154,7 @@ Controls and data fields use square corners (0px) so the study surface reads as 
 - **Color samples:** Small circles with accessible names and tooltips, each mapped to an encyclopedia color.
 
 ### Navigation
-- **Learning areas:** Three text-labeled tabs with a small outlined glyph and a thin teal active rule. On mobile, each tab gets equal width.
+- **Learning areas:** Text-labeled tabs with a small outlined glyph and a thin teal active rule. The tab strip scrolls horizontally when needed, shows a directional cue, and keeps the selected tab visible.
 - **Practice modes:** Keyboard, flashcard, choice, matching, and review remain labeled beside their icons.
 
 ### Signature Component

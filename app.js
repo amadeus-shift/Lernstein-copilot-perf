@@ -20,10 +20,18 @@ const translations = {
     colorReading: "Farbprobe",
     difficult: "Schwieriger Stein",
     type: "Eintippen",
+    typeDescription: "Antworte selbst – ohne vorgegebene Auswahl.",
     flashcard: "Karteikarte",
+    flashcardDescription: "Rufe die Antwort aus dem Gedächtnis ab, decke sie auf und bewerte dich.",
     choice: "Auswahl",
+    choiceDescription: "Wähle die passende Antwort aus mehreren Möglichkeiten.",
     matching: "Zuordnen",
+    matchingDescription: "Ordne Steine den passenden Namen, Bildern oder Angaben zu.",
     review: "Wiederholen",
+    reviewDescription: "Übe zuerst Inhalte, die laut Lernplan wieder fällig sind.",
+    openLibrary: "Steinbibliothek öffnen",
+    homeImageLoading: "Steinbild wird geladen …",
+    homeImageUnavailable: "Steinbild gerade nicht verfügbar.",
     next: "Nächster Stein",
     source: "Quelle ansehen",
     progressTitle: "Dein Lernstand",
@@ -202,10 +210,18 @@ const translations = {
     colorReading: "Color sample",
     difficult: "Difficult stone",
     type: "Type answer",
+    typeDescription: "Recall the answer yourself without multiple-choice prompts.",
     flashcard: "Flashcard",
+    flashcardDescription: "Recall the answer, reveal it, then rate how well you knew it.",
     choice: "Choose",
+    choiceDescription: "Choose the best answer from several options.",
     matching: "Match",
+    matchingDescription: "Match stones with their names, pictures, or properties.",
     review: "Review",
+    reviewDescription: "Practice items that are due according to your learning plan first.",
+    openLibrary: "Open the stone library",
+    homeImageLoading: "Loading the specimen image …",
+    homeImageUnavailable: "The specimen image is unavailable right now.",
     next: "Next stone",
     source: "View source",
     progressTitle: "Your learning",
@@ -438,7 +454,9 @@ const ui = {
   installDialogClose: document.querySelector("#install-dialog-close"),
   languageButton: document.querySelector("#language-button"),
   themeButton: document.querySelector("#theme-button"),
+  learningTabsShell: document.querySelector(".learning-tabs-shell"),
   learningTabs: document.querySelector("#learning-tabs"),
+  learningScrollCue: document.querySelector(".learning-scroll-cue"),
   tabs: [],
   pageTitle: document.querySelector("#page-title"),
   pageDescription: document.querySelector("#page-description"),
@@ -463,6 +481,7 @@ const ui = {
   homeDailyFill: document.querySelector("#home-daily-fill"),
   homeSpecimen: document.querySelector("#home-specimen"),
   homeSpecimenImage: document.querySelector("#home-specimen-image"),
+  homeSpecimenImageStatus: document.querySelector("#home-specimen-image-status"),
   homeSpecimenName: document.querySelector("#home-specimen-name"),
   homeSpecimenFamily: document.querySelector("#home-specimen-family"),
   workbench: document.querySelector(".workbench"),
@@ -472,6 +491,7 @@ const ui = {
   goalGroupLabel: document.querySelector("#goal-group-label"),
   goalSummary: document.querySelector("#goal-summary"),
   roundStart: document.querySelector("#round-start"),
+  openLibraryButton: document.querySelector("#open-library-button"),
   roundResult: document.querySelector("#round-result"),
   roundResultTitle: document.querySelector("#round-result-title"),
   roundResultDetail: document.querySelector("#round-result-detail"),
@@ -481,6 +501,7 @@ const ui = {
   question: document.querySelector("#question-title"),
   hint: document.querySelector("#question-hint"),
   modes: [...document.querySelectorAll(".mode-button")],
+  modeDescription: document.querySelector("#mode-description"),
   matchingVariants: document.querySelector("#matching-variants"),
   answerArea: document.querySelector("#answer-area"),
   feedback: document.querySelector("#feedback"),
@@ -494,6 +515,8 @@ const ui = {
   progressCount: document.querySelector("#progress-count"),
   difficult: document.querySelector("#difficult-list"),
   collectionCount: document.querySelector("#collection-count"),
+  moreDetails: document.querySelector(".more-details"),
+  collectionSection: document.querySelector("#collection-section"),
   collectionSearch: document.querySelector("#collection-search"),
   collectionStatus: document.querySelector("#collection-status"),
   collectionList: document.querySelector("#collection-list"),
@@ -625,6 +648,8 @@ function applyLanguage() {
   ui.collectionSearch.setAttribute("aria-label", translationsFor("searchLabel"));
   document.querySelector(".learning-tabs").setAttribute("aria-label", translationsFor("ariaLearningAreas"));
   document.querySelector(".mode-picker").setAttribute("aria-label", translationsFor("ariaPracticeModes"));
+  document.querySelector(".mode-picker").setAttribute("aria-describedby", "mode-description");
+  updateModeDescription();
   ui.progressTrack.setAttribute("aria-label", translationsFor("ariaDailyProgress"));
   document.querySelector("#gem-fallback").setAttribute("aria-label", translationsFor("gemAlt"));
   ui.colorSwatches.setAttribute("aria-label", translationsFor("knownColors"));
@@ -746,10 +771,63 @@ function renderHomeSpecimen() {
   const gem = goalBaseGems()[0];
   ui.homeSpecimen.hidden = !gem;
   if (!gem) return;
-  ui.homeSpecimenImage.src = `./${gem.image}`;
+  const imageSrc = new URL(`./${gem.image}`, document.baseURI).href;
+  ui.homeSpecimenImage.hidden = false;
+  if (ui.homeSpecimenImage.src !== imageSrc) ui.homeSpecimenImage.src = imageSrc;
   ui.homeSpecimenName.textContent = capitalizeName(gem.name[state.language]);
   ui.homeSpecimenImage.alt = capitalizeName(gem.name[state.language]);
   ui.homeSpecimenFamily.textContent = gem.family[state.language] || "";
+  updateHomeSpecimenImageState();
+}
+
+function updateHomeSpecimenImageState() {
+  const imageLoaded = ui.homeSpecimenImage.complete && ui.homeSpecimenImage.naturalWidth > 0;
+  if (imageLoaded) {
+    ui.homeSpecimenImage.hidden = false;
+    ui.homeSpecimenImageStatus.hidden = true;
+    ui.homeSpecimen.classList.remove("is-image-loading", "has-image-error");
+    return;
+  }
+
+  if (ui.homeSpecimenImage.complete) {
+    ui.homeSpecimenImage.hidden = true;
+    ui.homeSpecimenImageStatus.textContent = translationsFor("homeImageUnavailable");
+    ui.homeSpecimenImageStatus.hidden = false;
+    ui.homeSpecimen.classList.remove("is-image-loading");
+    ui.homeSpecimen.classList.add("has-image-error");
+    return;
+  }
+
+  ui.homeSpecimenImage.hidden = false;
+  ui.homeSpecimenImageStatus.textContent = translationsFor("homeImageLoading");
+  ui.homeSpecimenImageStatus.hidden = false;
+  ui.homeSpecimen.classList.add("is-image-loading");
+  ui.homeSpecimen.classList.remove("has-image-error");
+}
+
+function updateLearningTabScrollCue() {
+  const hasMoreRight = ui.learningTabs.scrollLeft + ui.learningTabs.clientWidth < ui.learningTabs.scrollWidth - 1;
+  const hasMoreLeft = ui.learningTabs.scrollLeft > 1;
+  ui.learningTabsShell.classList.toggle("has-more-right", hasMoreRight);
+  ui.learningTabsShell.classList.toggle("has-more-left", hasMoreLeft);
+  ui.learningScrollCue.hidden = !hasMoreRight;
+}
+
+function keepActiveLearningTabVisible() {
+  const activeTab = ui.tabs.find((tab) => tab.classList.contains("is-active"));
+  if (!activeTab || ui.learningTabs.clientWidth === 0) return;
+  const tabsBounds = ui.learningTabs.getBoundingClientRect();
+  const activeBounds = activeTab.getBoundingClientRect();
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (activeBounds.left < tabsBounds.left) {
+    ui.learningTabs.scrollBy({ left: activeBounds.left - tabsBounds.left - 8, behavior: reducedMotion ? "auto" : "smooth" });
+  } else if (activeBounds.right > tabsBounds.right) {
+    ui.learningTabs.scrollBy({ left: activeBounds.right - tabsBounds.right + 8, behavior: reducedMotion ? "auto" : "smooth" });
+  }
+}
+
+function updateModeDescription(mode = state.mode) {
+  ui.modeDescription.textContent = translationsFor(`${mode}Description`);
 }
 
 function shuffled(values) {
@@ -981,6 +1059,9 @@ function renderHeadings() {
     mode.classList.toggle("is-active", active);
     mode.setAttribute("aria-pressed", String(active));
   });
+  updateModeDescription();
+  keepActiveLearningTabVisible();
+  updateLearningTabScrollCue();
   ui.homeModeLabel.textContent = getModeLabel();
   ui.matchingVariants.hidden = state.mode !== "matching" || roundActive;
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
@@ -2112,10 +2193,27 @@ async function checkForUpdates() {
 }
 
 function wireControls() {
-  ui.modes.forEach((button) => button.addEventListener("click", () => {
-    switchMode(button.dataset.mode);
-    ui.homeModeConfig.open = false;
-  }));
+  ui.learningTabs.addEventListener("scroll", updateLearningTabScrollCue, { passive: true });
+  window.addEventListener("resize", updateLearningTabScrollCue);
+  ui.homeSpecimenImage.addEventListener("load", updateHomeSpecimenImageState);
+  ui.homeSpecimenImage.addEventListener("error", updateHomeSpecimenImageState);
+  ui.modes.forEach((button) => {
+    button.addEventListener("focus", () => updateModeDescription(button.dataset.mode));
+    button.addEventListener("pointerenter", () => updateModeDescription(button.dataset.mode));
+    button.addEventListener("click", () => {
+      switchMode(button.dataset.mode);
+      ui.homeModeConfig.open = false;
+    });
+  });
+  ui.openLibraryButton.addEventListener("click", () => {
+    ui.moreDetails.open = true;
+    ui.collectionSection.open = true;
+    requestAnimationFrame(() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      ui.collectionSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      ui.collectionSearch.focus({ preventScroll: true });
+    });
+  });
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
     button.addEventListener("click", () => {
       if (roundActive) return;

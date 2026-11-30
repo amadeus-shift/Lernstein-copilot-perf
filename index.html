@@ -64,7 +64,10 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
         </div>
       </header>
 
-      <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
+      <div class="learning-tabs-shell">
+        <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
+        <span class="learning-scroll-cue" aria-hidden="true">›</span>
+      </div>
 
       <main>
         <section class="study-heading" aria-labelledby="page-title">
@@ -122,6 +125,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
                     <span data-copy="review">Wiederholen</span>
                   </button>
                 </div>
+                <p id="mode-description" class="mode-description" role="status" aria-live="polite"></p>
                 <div id="matching-variants" class="matching-variants" hidden>
                   <button class="matching-variant is-active" data-matching-variant="image" type="button" data-copy="matchingImage">Name + Bild</button>
                   <button class="matching-variant" data-matching-variant="language" type="button" data-copy="matchingLanguage">Deutsch + Englisch</button>
@@ -140,10 +144,14 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
               <button id="start-round-button" class="next-button" type="button">
                 <span data-copy="startRound">Runde starten</span><span aria-hidden="true">→</span>
               </button>
+              <button id="open-library-button" class="soft-button library-shortcut" type="button" aria-controls="collection-section">
+                <span data-copy="openLibrary">Steinbibliothek öffnen</span><span aria-hidden="true">↗</span>
+              </button>
             </div>
           </div>
           <figure id="home-specimen" class="home-specimen">
-            <img id="home-specimen-image" src="./assets/gems/achat.jpg" alt="Achat" loading="lazy">
+            <img id="home-specimen-image" src="./assets/gems/achat.jpg" alt="Achat" loading="eager" fetchpriority="high">
+            <span id="home-specimen-image-status" class="home-specimen-image-status" role="status" hidden></span>
             <img class="specimen-mascot" src="./assets/crystal-guide.svg" alt="" aria-hidden="true">
             <figcaption>
               <span data-copy="homeSpecimenLabel">Ein Stein aus deinem Lernpfad</span>
@@ -290,7 +298,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
           </div>
         </section>
 
-        <details class="collection-section">
+        <details id="collection-section" class="collection-section">
           <summary>
             <span data-copy="collectionTitle">Steinbibliothek</span>
             <span id="collection-count" class="collection-count"></span>
