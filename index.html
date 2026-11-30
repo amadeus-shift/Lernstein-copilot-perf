@@ -44,17 +44,7 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
         </div>
       </header>
 
-      <nav class="learning-tabs" aria-label="Lernbereiche">
-        <button class="learning-tab is-active" data-category="names" type="button">
-          <span class="tab-glyph" aria-hidden="true">Aa</span><span data-copy="names">Namen</span>
-        </button>
-        <button class="learning-tab" data-category="hardness" type="button">
-          <span class="tab-glyph tab-number" aria-hidden="true">7</span><span data-copy="hardnessTab">Mohs-Härte</span>
-        </button>
-        <button class="learning-tab" data-category="properties" type="button">
-          <span class="tab-glyph" aria-hidden="true">⌁</span><span data-copy="propertiesTab">Eigenschaften</span>
-        </button>
-      </nav>
+      <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
 
       <main>
         <section class="study-heading" aria-labelledby="page-title">
@@ -162,6 +152,10 @@ FORM: Sixth grounded structure, staged as an evidence transect; concept seed 0ff
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
                 <span data-copy="review">Wiederholen</span>
               </button>
+            </div>
+            <div id="matching-variants" class="matching-variants" hidden>
+              <button class="matching-variant is-active" data-matching-variant="image" type="button" data-copy="matchingImage">Name + Bild</button>
+              <button class="matching-variant" data-matching-variant="language" type="button" data-copy="matchingLanguage">Deutsch + Englisch</button>
             </div>
 
             <div id="property-picker-wrap" class="property-picker-wrap" hidden>
