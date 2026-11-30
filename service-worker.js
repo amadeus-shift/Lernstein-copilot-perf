@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v3";
+const CACHE_NAME = "lernstein-v4";
 const BASE_URL = self.registration.scope;
 const CORE_FILES = [
   "./",
@@ -117,6 +117,20 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const networkFirst = ["/index.html", "/app.js", "/styles.css", "/manifest.webmanifest", "/service-worker.js"]
+      .some((path) => url.pathname.endsWith(path));
+
+    if (networkFirst) {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+      }
+    }
+
     const cached = await cache.match(request);
     if (cached) return cached;
 
