@@ -103,8 +103,16 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
       </header>
 
       <div class="learning-tabs-shell">
-        <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
-        <span class="learning-scroll-cue" aria-hidden="true">›</span>
+        <details id="learning-area-selector" class="learning-area-selector">
+          <summary id="learning-area-summary" class="learning-area-summary" aria-controls="learning-tabs">
+            <span id="learning-area-summary-icon" class="tab-glyph" aria-hidden="true"></span>
+            <span id="learning-area-summary-label" class="learning-area-summary-label"></span>
+            <svg class="learning-area-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
+        </details>
       </div>
 
       <main>
@@ -187,6 +195,10 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
                     <span data-copy="review">Wiederholen</span>
                   </button>
+                  <button class="mode-button" data-mode="timed" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3"/></svg>
+                    <span data-copy="timed">60-Sekunden-Quiz</span>
+                  </button>
                 </div>
                 <p id="mode-description" class="mode-description" role="status" aria-live="polite"></p>
                 <div id="matching-variants" class="matching-variants" hidden>
@@ -261,6 +273,11 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             </div>
             <div class="exercise-topline">
               <span id="exercise-sequence" class="exercise-sequence">1 / 10</span>
+              <div id="timed-quiz-status" class="timed-quiz-status" role="group" data-aria-copy="timedStatusLabel" hidden>
+                <span id="timed-quiz-timer" class="quiz-timer" aria-live="off"></span>
+                <span id="timed-quiz-score" class="quiz-score" aria-live="polite"></span>
+                <span id="timed-quiz-tier" class="quiz-tier"></span>
+              </div>
               <button id="bookmark-button" class="bookmark-button" type="button" aria-pressed="false">
                 <span class="tabler-icon tabler-icon-bookmark" aria-hidden="true"></span><span data-copy="difficult">Schwieriger Stein</span>
               </button>
@@ -422,7 +439,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           <div class="data-tools-content">
             <label class="toggle-row">
               <input id="sound-toggle" type="checkbox" checked>
-              <span data-copy="soundEnabled">Rückmeldeton bei richtiger Antwort</span>
+              <span data-copy="soundEnabled">Töne bei Antworten, Menüs und Rundenenden</span>
             </label>
             <label class="toggle-row">
               <input id="gamification-toggle" type="checkbox" checked>
@@ -462,6 +479,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
       </main>
     </div>
     <script src="./state.js" defer></script>
+    <script src="./timed-quiz.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

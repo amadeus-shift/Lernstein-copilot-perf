@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v19";
+const CACHE_NAME = "lernstein-v21";
 const PHOTO_CACHE_NAME = "lernstein-photo-pack-v1";
 const BASE_URL = self.registration.scope;
 const CRYSTAL_SYSTEM_IMAGES = [
@@ -18,6 +18,7 @@ const CORE_FILES = [
   "./styles.css",
   "./app.js",
   "./state.js",
+  "./timed-quiz.js",
   "./manifest.webmanifest",
   "./version.json",
   "./assets/icon.png",

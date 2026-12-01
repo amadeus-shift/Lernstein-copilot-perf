@@ -16,7 +16,7 @@ const translations = {
     openNavigation: "Menü öffnen",
     closeNavigation: "Menü schließen",
     retryOfflineImages: "Offline-Bilder laden",
-    soundEnabled: "Rückmeldeton bei richtiger Antwort",
+    soundEnabled: "Töne bei Antworten, Menüs und Rundenenden",
     pageTitle: "Finde deinen nächsten Fund.",
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     modeTitle: "Übungsart",
@@ -55,6 +55,17 @@ const translations = {
     matchingDescription: "Ordne Steine den passenden Namen, Bildern oder Angaben zu.",
     review: "Wiederholen",
     reviewDescription: "Wiederholung: zuerst fällige Lernkarten; ohne Fälligkeit wird ein Stein aus deinem Lernpfad gewählt.",
+    timed: "60-Sekunden-Quiz",
+    timedDescription: "Erkenne in 60 Sekunden so viele Steine wie möglich. Häufige Handelsware erscheint öfter; seltene Steine bleiben im Pool. Die Verfügbarkeitsstufen sind redaktionelle Einschätzungen, keine Marktstatistik.",
+    timedStatusLabel: "Zeitquiz-Status",
+    timedTimer: "Zeit {time}",
+    timedScore: "Punkte {score}",
+    timedTier: "Verfügbarkeit: {tier}",
+    learningAreaPickerLabel: "Lernbereich auswählen: {area}",
+    tierCommon: "häufig",
+    tierOccasional: "gelegentlich",
+    tierRare: "selten",
+    timedResult: "{score} Punkte · {answered} Antworten",
     openLibrary: "Steinbibliothek öffnen",
     homeImageLoading: "Steinbild wird geladen …",
     loadingImageProgress: "Steinbild wird geladen",
@@ -271,7 +282,7 @@ const translations = {
     openNavigation: "Open menu",
     closeNavigation: "Close menu",
     retryOfflineImages: "Load offline images",
-    soundEnabled: "Sound after correct answers",
+    soundEnabled: "Sounds for answers, menus, and round endings",
     pageTitle: "Find your next discovery.",
     pageDescription: "Choose your learning goal and start a round at your own pace.",
     modeTitle: "Practice format",
@@ -310,6 +321,17 @@ const translations = {
     matchingDescription: "Match stones with their names, pictures, or properties.",
     review: "Review",
     reviewDescription: "Review: practice due items first; if nothing is due, choose a stone from your learning path.",
+    timed: "60-second quiz",
+    timedDescription: "Recognize as many stones as you can in 60 seconds. Commonly traded stones appear more often; rare stones remain in the pool. Availability tiers are editorial estimates, not market statistics.",
+    timedStatusLabel: "Timed quiz status",
+    timedTimer: "Time {time}",
+    timedScore: "Points {score}",
+    timedTier: "Availability: {tier}",
+    learningAreaPickerLabel: "Choose learning area: {area}",
+    tierCommon: "common",
+    tierOccasional: "occasional",
+    tierRare: "rare",
+    timedResult: "{score} points · {answered} answers",
     openLibrary: "Open the stone library",
     homeImageLoading: "Loading the stone image …",
     loadingImageProgress: "Loading gemstone image",
@@ -595,8 +617,11 @@ const ui = {
   languageButton: document.querySelector("#language-button"),
   themeButton: document.querySelector("#theme-button"),
   learningTabsShell: document.querySelector(".learning-tabs-shell"),
+  learningAreaSelector: document.querySelector("#learning-area-selector"),
+  learningAreaSummary: document.querySelector("#learning-area-summary"),
+  learningAreaSummaryIcon: document.querySelector("#learning-area-summary-icon"),
+  learningAreaSummaryLabel: document.querySelector("#learning-area-summary-label"),
   learningTabs: document.querySelector("#learning-tabs"),
-  learningScrollCue: document.querySelector(".learning-scroll-cue"),
   tabs: [],
   pageTitle: document.querySelector("#page-title"),
   pageDescription: document.querySelector("#page-description"),
@@ -654,6 +679,10 @@ const ui = {
   next: document.querySelector("#next-button"),
   source: document.querySelector("#source-link"),
   sequence: document.querySelector("#exercise-sequence"),
+  timedQuizStatus: document.querySelector("#timed-quiz-status"),
+  timedQuizTimer: document.querySelector("#timed-quiz-timer"),
+  timedQuizScore: document.querySelector("#timed-quiz-score"),
+  timedQuizTier: document.querySelector("#timed-quiz-tier"),
   bookmark: document.querySelector("#bookmark-button"),
   progressSummary: document.querySelector("#progress-summary"),
   progressTrack: document.querySelector(".progress-track"),
@@ -712,8 +741,21 @@ let updateProgressTotal = 0;
 let updateFeedbackKey = "";
 let appVersion = "1.0.0";
 let hasActiveServiceWorker = false;
-let successAudioContext = null;
+let feedbackAudioContext = null;
 let lastPointerType = "keyboard";
+const FEEDBACK_SOUND_CUES = {
+  click: [[740, 0, 0.045, 0.012]],
+  correct: [[660, 0, 0.1, 0.035], [880, 0.11, 0.14, 0.035]],
+  incorrect: [[330, 0, 0.11, 0.024], [247, 0.13, 0.14, 0.022]],
+  "lesson-complete": [[523, 0, 0.12, 0.032], [659, 0.12, 0.12, 0.032], [784, 0.24, 0.2, 0.032]],
+  "quiz-complete": [[784, 0, 0.11, 0.032], [988, 0.12, 0.13, 0.032], [1175, 0.25, 0.22, 0.036]],
+};
+const HAPTIC_PATTERNS = {
+  correct: [24, 35, 28],
+  incorrect: [48, 30, 48],
+  "lesson-complete": [25, 30, 55],
+  "quiz-complete": [20, 25, 20, 30, 60],
+};
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   if (saved) {
@@ -743,6 +785,8 @@ let roundCorrect = 0;
 const ROUND_LENGTH = 10;
 let roundLength = ROUND_LENGTH;
 let roundQueue = [];
+let timedQuizCycle = null;
+let timedQuizCountdown = null;
 let roundMasteredStart = 0;
 let roundSealsStart = 0;
 let roundRankStart = 0;
@@ -1253,27 +1297,6 @@ function updateHomeSpecimenImageState() {
   ui.homeSpecimen.classList.remove("has-image-error");
 }
 
-function updateLearningTabScrollCue() {
-  const hasMoreRight = ui.learningTabs.scrollLeft + ui.learningTabs.clientWidth < ui.learningTabs.scrollWidth - 1;
-  const hasMoreLeft = ui.learningTabs.scrollLeft > 1;
-  ui.learningTabsShell.classList.toggle("has-more-right", hasMoreRight);
-  ui.learningTabsShell.classList.toggle("has-more-left", hasMoreLeft);
-  ui.learningScrollCue.hidden = !hasMoreRight;
-}
-
-function keepActiveLearningTabVisible() {
-  const activeTab = ui.tabs.find((tab) => tab.classList.contains("is-active"));
-  if (!activeTab || ui.learningTabs.clientWidth === 0) return;
-  const tabsBounds = ui.learningTabs.getBoundingClientRect();
-  const activeBounds = activeTab.getBoundingClientRect();
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (activeBounds.left < tabsBounds.left) {
-    ui.learningTabs.scrollBy({ left: activeBounds.left - tabsBounds.left - 8, behavior: reducedMotion ? "auto" : "smooth" });
-  } else if (activeBounds.right > tabsBounds.right) {
-    ui.learningTabs.scrollBy({ left: activeBounds.right - tabsBounds.right + 8, behavior: reducedMotion ? "auto" : "smooth" });
-  }
-}
-
 function updateModeDescription(mode = state.mode) {
   ui.modeDescription.textContent = translationsFor(`${mode}Description`);
 }
@@ -1299,6 +1322,10 @@ function chooseGem() {
       ? roundAnswered * 4
       : roundAnswered;
     currentGem = roundQueue[position % roundQueue.length];
+    return;
+  }
+  if (roundActive && state.mode === "timed" && timedQuizCycle) {
+    currentGem = timedQuizCycle.next();
     return;
   }
   const candidates = goalCandidates();
@@ -1491,32 +1518,45 @@ function buildLearningTabs() {
     const glyph = document.createElement("span");
     glyph.className = "tab-glyph";
     glyph.setAttribute("aria-hidden", "true");
-    glyph.textContent = category === "names" ? "Aa"
-      : category === "hardness" ? "7"
-      : category === "chemical_formula" ? "⚗"
-      : category === "locations" ? "⌖"
-      : category === "formation" ? "◒"
-      : "•";
+    glyph.textContent = learningIcon(category);
     const label = document.createElement("span");
+    label.className = "learning-tab-label";
     label.textContent = translationsFor(labelKey);
     button.append(glyph, label);
-    button.addEventListener("click", () => switchCategory(category));
+    button.addEventListener("click", () => {
+      switchCategory(category);
+      ui.learningAreaSelector.open = false;
+      ui.learningAreaSummary.focus({ preventScroll: true });
+    });
     ui.learningTabs.append(button);
     ui.tabs.push(button);
   }
   renderHeadings();
 }
 
+function learningIcon(category) {
+  return category === "names" ? "Aa"
+    : category === "hardness" ? "7"
+    : category === "chemical_formula" ? "⚗"
+    : category === "locations" ? "⌖"
+    : category === "formation" ? "◒"
+    : "•";
+}
+
 function renderHeadings() {
+  const activeCategory = state.category === "properties" ? state.property : state.category;
+  const activeOption = learningOptions.find(([category]) => category === activeCategory) || learningOptions[0];
+  ui.learningAreaSummaryIcon.textContent = learningIcon(activeOption[0]);
+  ui.learningAreaSummaryLabel.textContent = translationsFor(activeOption[1]);
+  ui.learningAreaSummary.setAttribute("aria-label", translate("learningAreaPickerLabel", {
+    area: translationsFor(activeOption[1]),
+  }));
   ui.tabs.forEach((tab) => {
-    const tabCategory = tab.dataset.category;
-    const active = tabCategory === "names"
-      ? state.category === "names"
-      : tabCategory === "hardness"
-        ? state.category === "hardness"
-        : state.category === "properties" && tabCategory === state.property;
+    const active = tab.dataset.category === activeCategory;
     tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-current", active ? "page" : "false");
+    if (active) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+    tab.disabled = state.mode === "timed";
   });
   ui.modes.forEach((mode) => {
     const active = mode.dataset.mode === state.mode;
@@ -1524,8 +1564,9 @@ function renderHeadings() {
     mode.setAttribute("aria-pressed", String(active));
   });
   updateModeDescription();
-  keepActiveLearningTabVisible();
-  updateLearningTabScrollCue();
+  ui.sequence.hidden = state.mode === "timed";
+  ui.timedQuizStatus.hidden = !(roundActive && state.mode === "timed");
+  updateTimedQuizStatus();
   ui.matchingVariants.hidden = state.mode !== "matching" || roundActive;
   const languageVariant = ui.matchingVariants.querySelector('[data-matching-variant="language"]');
   if (languageVariant) {
@@ -1580,6 +1621,7 @@ function renderSpecimen() {
   ui.bookmark.setAttribute("aria-pressed", String(isMarked));
   ui.bookmark.classList.toggle("is-marked", isMarked);
   ui.sequence.textContent = `${Math.max(1, sessionNumber)} / ${roundLength}`;
+  updateTimedQuizStatus();
 }
 
 function replayMotion(element, className, duration = 400) {
@@ -1591,12 +1633,21 @@ function replayMotion(element, className, duration = 400) {
   window.setTimeout(() => element.classList.remove(className), duration);
 }
 
-function showFeedback(message, kind = "note") {
+function showFeedback(message, kind = "note", answer) {
   ui.feedback.hidden = false;
   ui.feedback.className = `feedback is-${kind === "correct" ? "correct" : kind === "incorrect" ? "incorrect" : "note"}`;
-  ui.feedback.textContent = message;
+  if (answer !== undefined) {
+    ui.feedback.replaceChildren(
+      createElement("span", "feedback-answer-label", message),
+      createElement("strong", "feedback-answer", answer),
+    );
+  } else {
+    ui.feedback.textContent = message;
+  }
   replayMotion(ui.feedback, "is-entering", 240);
-  replayMotion(ui.figure, kind === "correct" ? "is-correct" : kind === "incorrect" ? "is-incorrect" : "", 540);
+  const figureMotion = kind === "correct" ? "is-correct" : kind === "incorrect" ? "is-incorrect" : "";
+  const motionDuration = kind === "correct" ? 1200 : kind === "incorrect" ? 760 : 540;
+  replayMotion(ui.figure, figureMotion, motionDuration);
 }
 
 function hideFeedback() {
@@ -1691,32 +1742,50 @@ function updateCollectionSeals() {
   if (FOUNDATION_STONE_IDS.every((id) => owned.has(id))) addSeal("twenty");
 }
 
-function playSuccessSound() {
+function playFeedbackSound(kind) {
   if (!state.soundEnabled) return;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) return;
+  const cue = FEEDBACK_SOUND_CUES[kind];
+  if (!AudioContext || !cue) return;
   try {
-    successAudioContext ||= new AudioContext();
-    if (successAudioContext.state === "suspended") {
-      void successAudioContext.resume().catch((error) => console.warn("Could not resume answer sound:", error));
+    feedbackAudioContext ||= new AudioContext();
+    if (feedbackAudioContext.state === "suspended") {
+      void feedbackAudioContext.resume().catch((error) => console.warn("Could not resume feedback sound:", error));
     }
-    const start = successAudioContext.currentTime;
-    for (const [frequency, offset] of [[660, 0], [880, 0.11]]) {
-      const oscillator = successAudioContext.createOscillator();
-      const volume = successAudioContext.createGain();
+    const start = feedbackAudioContext.currentTime;
+    for (const [frequency, offset, duration, peak] of cue) {
+      const oscillator = feedbackAudioContext.createOscillator();
+      const volume = feedbackAudioContext.createGain();
       oscillator.type = "sine";
       oscillator.frequency.setValueAtTime(frequency, start + offset);
       volume.gain.setValueAtTime(0.0001, start + offset);
-      volume.gain.exponentialRampToValueAtTime(0.045, start + offset + 0.015);
-      volume.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.18);
+      volume.gain.exponentialRampToValueAtTime(peak, start + offset + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + offset + duration);
       oscillator.connect(volume);
-      volume.connect(successAudioContext.destination);
+      volume.connect(feedbackAudioContext.destination);
       oscillator.start(start + offset);
-      oscillator.stop(start + offset + 0.19);
+      oscillator.stop(start + offset + duration + 0.01);
     }
   } catch (error) {
-    console.warn("Could not play answer sound:", error);
+    console.warn("Could not play feedback sound:", error);
   }
+}
+
+function vibrateForOutcome(kind) {
+  const pattern = HAPTIC_PATTERNS[kind];
+  if (!pattern || typeof navigator.vibrate !== "function") return;
+  navigator.vibrate(pattern);
+}
+
+function bindControlSounds() {
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest("button, summary") : null;
+    if (!target || target.disabled || target.closest("#answer-area")) return;
+    playFeedbackSound("click");
+  });
+  document.addEventListener("change", (event) => {
+    if (event.target instanceof HTMLSelectElement) playFeedbackSound("click");
+  });
 }
 
 function recordCorrectRecognition(gem, entry) {
@@ -1742,8 +1811,6 @@ function recordCorrectRecognition(gem, entry) {
     ui.rankName.classList.remove("is-new-rank");
     requestAnimationFrame(() => ui.rankName.classList.add("is-new-rank"));
   }
-  playSuccessSound();
-  if (typeof navigator.vibrate === "function") navigator.vibrate(12);
 }
 
 function recordResult(gem, correct) {
@@ -1777,22 +1844,34 @@ function recordResult(gem, correct) {
 function countRoundResult(correct) {
   if (!roundActive) return;
   roundAnswered += 1;
-  if (correct) roundCorrect += 1;
+  roundCorrect = state.mode === "timed"
+    ? LernsteinTimedQuiz.addPoint(roundCorrect, correct)
+    : roundCorrect + (correct ? 1 : 0);
   ui.sequence.textContent = `${Math.min(roundAnswered + 1, roundLength)} / ${roundLength}`;
+  updateTimedQuizStatus();
 }
 
 function completeAnswer(userAnswer) {
   if (hasAnswered || !currentGem) return;
+  if (state.mode === "timed" && timedQuizCountdown
+    && LernsteinTimedQuiz.remainingSeconds(timedQuizCountdown.deadline, performance.now()) === 0) {
+    finishRound();
+    return;
+  }
   const expected = expectedForCurrent();
   const correct = answersMatch(userAnswer, expected);
   hasAnswered = true;
   if (state.mode === "choice") markChoiceFeedback(userAnswer, expected);
   countRoundResult(correct);
   recordResult(currentGem, correct);
-  showFeedback(
-    correct ? translationsFor("correct") : `${translationsFor("incorrect")} ${displayValue(expected)}`,
-    correct ? "correct" : "incorrect",
-  );
+  playFeedbackSound(correct ? "correct" : "incorrect");
+  vibrateForOutcome(correct ? "correct" : "incorrect");
+  if (state.mode === "timed") {
+    nextQuestion();
+    return;
+  }
+  const feedbackMessage = correct ? translationsFor("correct") : translationsFor("incorrect");
+  showFeedback(feedbackMessage, correct ? "correct" : "incorrect", correct ? undefined : displayValue(expected));
   ui.next.hidden = state.mode === "type";
   disableCurrentControls();
   if (state.mode === "type") {
@@ -1904,6 +1983,7 @@ function renderFlashcard() {
   }
   card.disabled = hasAnswered;
   card.addEventListener("click", () => {
+    playFeedbackSound("click");
     answerRevealed = true;
     renderAnswerArea();
   });
@@ -1928,10 +2008,10 @@ function rateFlashcard(correct) {
   hasAnswered = true;
   countRoundResult(correct);
   recordResult(currentGem, correct);
-  const message = correct
-    ? translationsFor("correct")
-    : `${translationsFor("incorrect")} ${displayValue(expectedForCurrent())}`;
-  showFeedback(message, correct ? "correct" : "incorrect");
+  playFeedbackSound(correct ? "correct" : "incorrect");
+  vibrateForOutcome(correct ? "correct" : "incorrect");
+  const message = correct ? translationsFor("correct") : translationsFor("incorrect");
+  showFeedback(message, correct ? "correct" : "incorrect", correct ? undefined : displayValue(expectedForCurrent()));
   ui.next.hidden = false;
   renderAnswerArea();
   ui.next.focus({ preventScroll: true });
@@ -2027,12 +2107,14 @@ function createMatchData() {
 function selectMatch(side, gemId) {
   if (hasAnswered || !matchData) return;
   if (side === "left") {
+    playFeedbackSound("click");
     matchSelectedId = gemId;
     hideFeedback();
     renderAnswerArea();
     return;
   }
   if (!matchSelectedId) {
+    playFeedbackSound("click");
     showFeedback(translationsFor("selectPair"), "note");
     return;
   }
@@ -2045,9 +2127,13 @@ function selectMatch(side, gemId) {
     if (matchData.matched.size === matchData.pairs.length) {
       hasAnswered = true;
       countRoundResult(true);
+      playFeedbackSound("correct");
+      vibrateForOutcome("correct");
       showFeedback(translationsFor("allMatched"), "correct");
       ui.next.hidden = false;
       ui.next.focus({ preventScroll: true });
+    } else {
+      playFeedbackSound("click");
     }
     renderAnswerArea();
     return;
@@ -2056,6 +2142,8 @@ function selectMatch(side, gemId) {
     if (roundFavoriteTarget.has(id)) roundFavoriteErrors.add(id);
   }
   matchSelectedId = null;
+  playFeedbackSound("incorrect");
+  vibrateForOutcome("incorrect");
   showFeedback(translationsFor("wrongPair"), "incorrect");
   renderAnswerArea();
 }
@@ -2103,7 +2191,7 @@ function renderQuestion() {
 
 function nextQuestion() {
   if (!roundActive) return;
-  if (roundAnswered >= roundLength) {
+  if (state.mode !== "timed" && roundAnswered >= roundLength) {
     finishRound();
     return;
   }
@@ -2122,6 +2210,7 @@ function getModeLabel() {
     choice: "choice",
     matching: "matching",
     review: "review",
+    timed: "timed",
   };
   return translationsFor(labelKeys[state.mode] || "type");
 }
@@ -2129,7 +2218,8 @@ function getModeLabel() {
 function setRoundControlsVisible(active) {
   document.body.classList.toggle("round-active", active);
   document.body.classList.toggle("round-typed-answer", active && state.mode === "type");
-  ui.learningTabs.hidden = active;
+  ui.learningTabsShell.hidden = active;
+  if (active) ui.learningAreaSelector.open = false;
   document.querySelector(".study-heading").hidden = active;
   document.querySelector(".progress-section").hidden = active;
   document.querySelector(".collection-section").hidden = active;
@@ -2149,13 +2239,56 @@ function setRoundControlsVisible(active) {
   ui.answerArea.hidden = !active;
   ui.feedback.hidden = true;
   ui.sequence.textContent = active ? `${Math.min(roundAnswered + 1, roundLength)} / ${roundLength}` : "0 / 0";
+  ui.sequence.hidden = state.mode === "timed";
+  ui.timedQuizStatus.hidden = !(active && state.mode === "timed");
+  updateTimedQuizStatus();
+}
+
+function updateTimedQuizStatus() {
+  if (!ui.timedQuizStatus) return;
+  ui.timedQuizScore.textContent = translate("timedScore", { score: roundCorrect });
+  if (currentGem) {
+    const tier = LernsteinTimedQuiz.availabilityTier(currentGem);
+    ui.timedQuizTier.textContent = translate("timedTier", { tier: translationsFor(`tier${tier[0].toUpperCase()}${tier.slice(1)}`) });
+  } else {
+    ui.timedQuizTier.textContent = "";
+  }
+  if (!timedQuizCountdown) {
+    ui.timedQuizTimer.textContent = translate("timedTimer", { time: "1:00" });
+    return;
+  }
+  const seconds = LernsteinTimedQuiz.remainingSeconds(timedQuizCountdown.deadline, performance.now());
+  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  ui.timedQuizTimer.textContent = translate("timedTimer", { time });
+}
+
+function stopTimedQuizTimer() {
+  timedQuizCountdown?.stop();
+  timedQuizCountdown = null;
+}
+
+function startTimedQuizTimer() {
+  stopTimedQuizTimer();
+  timedQuizCountdown = LernsteinTimedQuiz.startCountdown({
+    now: () => performance.now(),
+    schedule: (callback, interval) => window.setInterval(callback, interval),
+    cancel: (intervalId) => window.clearInterval(intervalId),
+    onTick: (seconds) => {
+      const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      ui.timedQuizTimer.textContent = translate("timedTimer", { time });
+      if (seconds === 0) finishRound();
+    },
+  });
+  updateTimedQuizStatus();
 }
 
 function showRoundSetup() {
+  stopTimedQuizTimer();
   setTopbarMenuOpen(false);
   document.body.classList.remove("round-active");
   document.body.classList.remove("round-typed-answer");
   document.body.classList.remove("round-result-active");
+  ui.learningTabsShell.hidden = false;
   ui.learningTabs.hidden = false;
   document.querySelector(".topbar").hidden = false;
   document.querySelector(".study-heading").hidden = false;
@@ -2166,7 +2299,10 @@ function showRoundSetup() {
   roundAnswered = 0;
   roundCorrect = 0;
   roundQueue = [];
+  timedQuizCycle = null;
   roundLength = ROUND_LENGTH;
+  ui.timedQuizStatus.hidden = true;
+  ui.sequence.hidden = state.mode === "timed";
   ui.roundConfig.hidden = false;
   ui.homeConfig.hidden = false;
   ui.workbench.hidden = true;
@@ -2195,7 +2331,7 @@ function leaveRound() {
 }
 
 function startRound() {
-  let candidates = goalCandidates();
+  let candidates = goalCandidates(state.mode === "timed" ? "names" : state.category);
   reviewFallback = false;
   if (state.mode === "review") {
     const due = candidates.filter((gem) => dueForGem(gem));
@@ -2207,10 +2343,18 @@ function startRound() {
     return;
   }
   setTopbarMenuOpen(false);
-  roundLength = state.goal.scope === "favorites"
+  roundLength = state.mode === "timed"
+    ? candidates.length
+    : state.goal.scope === "favorites"
     ? state.mode === "matching" ? Math.ceil(candidates.length / 4) : candidates.length
     : Math.min(ROUND_LENGTH, candidates.length);
-  roundQueue = shuffled(candidates).slice(0, state.goal.scope === "favorites" ? candidates.length : roundLength);
+  if (state.mode === "timed") {
+    roundQueue = [];
+    timedQuizCycle = LernsteinTimedQuiz.createCandidateCycle(candidates);
+  } else {
+    roundQueue = shuffled(candidates).slice(0, state.goal.scope === "favorites" ? candidates.length : roundLength);
+    timedQuizCycle = null;
+  }
   roundFavoriteTarget = state.goal.scope === "favorites" ? new Set(candidates.map((gem) => gem.id)) : new Set();
   roundFavoriteCorrect = new Set();
   roundFavoriteErrors = new Set();
@@ -2227,6 +2371,7 @@ function startRound() {
   setRoundControlsVisible(true);
   chooseGem();
   renderQuestion();
+  if (state.mode === "timed") startTimedQuizTimer();
   replayMotion(ui.workbench, "is-entering", 360);
   replayMotion(document.querySelector(".specimen-side"), "is-entering", 380);
   replayMotion(document.querySelector(".exercise-side"), "is-entering", 440);
@@ -2235,7 +2380,13 @@ function startRound() {
 }
 
 function finishRound() {
+  if (!roundActive) return;
+  stopTimedQuizTimer();
+  const completionCue = state.mode === "timed" ? "quiz-complete" : "lesson-complete";
+  playFeedbackSound(completionCue);
+  vibrateForOutcome(completionCue);
   document.body.classList.remove("round-active");
+  ui.learningTabsShell.hidden = false;
   ui.learningTabs.hidden = false;
   document.querySelector(".topbar").hidden = false;
   document.querySelector(".study-heading").hidden = false;
@@ -2244,7 +2395,7 @@ function finishRound() {
   roundActive = false;
   refreshExpeditionWindows();
   addSeal("first");
-  if (roundCorrect === roundLength) addSeal("perfect");
+  if (state.mode !== "timed" && roundCorrect === roundLength) addSeal("perfect");
   if (roundFavoriteTarget.size
     && [...roundFavoriteTarget].every((id) => roundFavoriteCorrect.has(id))
     && roundFavoriteErrors.size === 0) addSeal("favorites");
@@ -2259,6 +2410,7 @@ function finishRound() {
   ui.roundStart.hidden = true;
   ui.roundConfig.hidden = true;
   ui.roundResult.hidden = false;
+  ui.learningTabsShell.hidden = true;
   const newStones = Math.max(0, state.gamification.weeklyExpedition.masteredStones.length - roundMasteredStart);
   const newSeals = state.gamification.seals
     .slice(roundSealsStart)
@@ -2273,7 +2425,9 @@ function finishRound() {
   const rankText = currentRankIndex() > roundRankStart
     ? translate("newRank", { rank: translationsFor("rankNames").split("|")[currentRankIndex()] })
     : "";
-  ui.roundResultTitle.textContent = translate("roundResult", { correct: roundCorrect, total: roundLength });
+  ui.roundResultTitle.textContent = state.mode === "timed"
+    ? translate("timedResult", { score: roundCorrect, answered: roundAnswered })
+    : translate("roundResult", { correct: roundCorrect, total: roundLength });
   ui.roundResultDetail.textContent = [
     translate("roundResultDetail", { mode: getModeLabel() }),
     loot,
@@ -2588,6 +2742,7 @@ function renderCollection(query = "") {
 
 function switchCategory(category) {
   if (roundActive) return;
+  if (state.mode === "timed") return;
   if (category === "names" || category === "hardness") {
     state.category = category;
   } else {
@@ -2606,6 +2761,7 @@ function switchCategory(category) {
 function switchMode(mode) {
   if (roundActive) return;
   state.mode = mode;
+  if (mode === "timed") state.category = "names";
   chooseGem();
   updateGoalControls();
   persist();
@@ -2845,25 +3001,6 @@ function updateViewportInsets() {
     ? Math.max(0, window.innerHeight - visual.height - visual.offsetTop)
     : 0;
   document.documentElement.style.setProperty("--keyboard-inset", `${keyboardInset}px`);
-  const keyboardOpen = roundActive && keyboardInset > 80;
-  document.body.classList.toggle("keyboard-open", keyboardOpen);
-  const specimenSide = document.querySelector(".round-active .specimen-side");
-  const specimenFigure = document.querySelector(".round-active .specimen-figure");
-  const specimenCaption = document.querySelector(".round-active .specimen-caption");
-  const colorReading = document.querySelector(".round-active .color-reading");
-  const gemImage = document.querySelector(".round-active .gem-image");
-  if (specimenSide) {
-    specimenSide.style.minHeight = keyboardOpen ? "92px" : "";
-    specimenSide.style.maxHeight = keyboardOpen ? "112px" : "";
-  }
-  if (specimenFigure) {
-    specimenFigure.style.height = keyboardOpen ? "82px" : "";
-    specimenFigure.style.minHeight = keyboardOpen ? "82px" : "";
-    specimenFigure.style.maxHeight = keyboardOpen ? "82px" : "";
-  }
-  if (gemImage) gemImage.style.maxHeight = keyboardOpen ? "72px" : "";
-  if (specimenCaption) specimenCaption.style.display = keyboardOpen ? "none" : "";
-  if (colorReading) colorReading.style.display = keyboardOpen ? "none" : "";
 }
 
 function showUpdateFeedback(key) {
@@ -3013,6 +3150,7 @@ async function checkForUpdates() {
 
 function wireControls() {
   syncTopbarCurrentLink();
+  bindControlSounds();
   ui.topbarMenuButton.addEventListener("click", () => {
     setTopbarMenuOpen(ui.topbarMenuButton.getAttribute("aria-expanded") !== "true");
   });
@@ -3084,8 +3222,16 @@ function wireControls() {
     setTopbarMenuOpen(false);
   });
   window.addEventListener("resize", () => setTopbarMenuOpen(false));
-  ui.learningTabs.addEventListener("scroll", updateLearningTabScrollCue, { passive: true });
-  window.addEventListener("resize", updateLearningTabScrollCue);
+  ui.learningAreaSelector.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !ui.learningAreaSelector.open) return;
+    ui.learningAreaSelector.open = false;
+    ui.learningAreaSummary.focus({ preventScroll: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (ui.learningAreaSelector.open && !ui.learningAreaSelector.contains(event.target)) {
+      ui.learningAreaSelector.open = false;
+    }
+  });
   ui.homeSpecimenImage.addEventListener("load", updateHomeSpecimenImageState);
   ui.homeSpecimenImage.addEventListener("error", updateHomeSpecimenImageState);
   let homeSwipeStart = null;
