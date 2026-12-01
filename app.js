@@ -10,6 +10,7 @@ const translations = {
     names: "Namen",
     hardnessTab: "Mohs-Härte",
     propertiesTab: "Eigenschaften",
+    startTab: "Start",
     pageTitle: "Finde deinen nächsten Fund.",
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     modeTitle: "Übungsart",
@@ -31,7 +32,7 @@ const translations = {
     photoPackProgress: "{cached} von {total} Zusatzbildern gespeichert",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
-    specimen: "Präparat",
+    specimen: "Stein",
     colorReading: "Farbprobe",
     difficult: "Schwieriger Stein",
     type: "Eintippen",
@@ -43,7 +44,7 @@ const translations = {
     matching: "Zuordnen",
     matchingDescription: "Ordne Steine den passenden Namen, Bildern oder Angaben zu.",
     review: "Wiederholen",
-    reviewDescription: "Übe zuerst Inhalte, die laut Lernplan wieder fällig sind.",
+    reviewDescription: "Wiederholung: zuerst fällige Lernkarten; ohne Fälligkeit wird ein Stein aus deinem Lernpfad gewählt.",
     openLibrary: "Steinbibliothek öffnen",
     homeImageLoading: "Steinbild wird geladen …",
     homeImageUnavailable: "Steinbild gerade nicht verfügbar.",
@@ -148,7 +149,7 @@ const translations = {
     streakDay: "Tag {count}",
     preserveStreak: "Fundserie bewahren",
     newRank: "Ein neuer Rang: {rank}!",
-    roundLoot: "Neue Fundstücke: {newStones} · Fundserie Tag {streak}",
+    roundLoot: "Neue Steine: {newStones} · Fundserie Tag {streak}",
     newSeals: "Neue Auszeichnungen: {seals}",
     noNewSeals: "Noch keine neue Auszeichnung",
     sensitivityTitle: "Werkstatt-Empfindlichkeit",
@@ -236,7 +237,7 @@ const translations = {
     ariaLearningAreas: "Lernbereiche",
     ariaPracticeModes: "Übungsart",
     ariaDailyProgress: "Lernfortschritt heute",
-    gemAlt: "Edelstein-Präparat",
+    gemAlt: "Edelstein",
     otherLanguage: "Name in der anderen Sprache",
     metaDescription: "Lerne Edelstein-Namen und ihre Eigenschaften mit Lernstein — zweisprachig, kostenlos und offline.",
     knownColors: "Bekannte Farben",
@@ -254,6 +255,7 @@ const translations = {
     names: "Names",
     hardnessTab: "Mohs hardness",
     propertiesTab: "Properties",
+    startTab: "Start",
     pageTitle: "Find your next discovery.",
     pageDescription: "Choose your learning goal and start a round at your own pace.",
     modeTitle: "Practice format",
@@ -275,7 +277,7 @@ const translations = {
     photoPackProgress: "{cached} of {total} extra photos saved",
     streak: "day streak",
     due: "ready to review",
-    specimen: "Specimen",
+    specimen: "Stone",
     colorReading: "Color sample",
     difficult: "Difficult stone",
     type: "Type answer",
@@ -287,10 +289,10 @@ const translations = {
     matching: "Match",
     matchingDescription: "Match stones with their names, pictures, or properties.",
     review: "Review",
-    reviewDescription: "Practice items that are due according to your learning plan first.",
+    reviewDescription: "Review: practice due items first; if nothing is due, choose a stone from your learning path.",
     openLibrary: "Open the stone library",
-    homeImageLoading: "Loading the specimen image …",
-    homeImageUnavailable: "The specimen image is unavailable right now.",
+    homeImageLoading: "Loading the stone image …",
+    homeImageUnavailable: "The stone image is unavailable right now.",
     next: "Next stone",
     source: "View source",
     progressTitle: "Stone by stone",
@@ -392,7 +394,7 @@ const translations = {
     streakDay: "Day {count}",
     preserveStreak: "Preserve find series",
     newRank: "A new rank: {rank}!",
-    roundLoot: "New specimens: {newStones} · Day {streak} find series",
+    roundLoot: "New stones: {newStones} · Day {streak} find series",
     newSeals: "New awards: {seals}",
     noNewSeals: "No new award this time",
     sensitivityTitle: "Workshop sensitivity",
@@ -480,7 +482,7 @@ const translations = {
     ariaLearningAreas: "Learning areas",
     ariaPracticeModes: "Practice mode",
     ariaDailyProgress: "Learning progress today",
-    gemAlt: "Gemstone specimen",
+    gemAlt: "Gemstone",
     otherLanguage: "Name in the other language",
     metaDescription: "Learn gemstone names and properties with Lernstein — bilingual and offline.",
     knownColors: "Known colors",
@@ -585,6 +587,7 @@ const ui = {
   homeDailyBrief: document.querySelector(".home-daily-brief"),
   homeDailyCopy: document.querySelector("#home-daily-copy"),
   homeDailyFill: document.querySelector("#home-daily-fill"),
+  homeMapPanel: document.querySelector(".home-map-panel"),
   homeSpecimen: document.querySelector("#home-specimen"),
   homeSpecimenImage: document.querySelector("#home-specimen-image"),
   homeSpecimenImageStatus: document.querySelector("#home-specimen-image-status"),
@@ -821,6 +824,13 @@ function usableHardness(value) {
   return incompleteRange ? incompleteRange[1] : value;
 }
 
+function normalizeHardnessDisplay(value) {
+  const numbers = String(value || "").match(/\d+(?:[.,]\d+)?/g);
+  if (!numbers?.length) return String(value || "");
+  const formatted = numbers.map((number) => number.replace(/(?:\.|,)0$/, "").replace(",", "."));
+  return formatted.length > 1 ? `${formatted[0]}–${formatted[1]}` : formatted[0];
+}
+
 function getExpectedValue(gem, category = state.category, property = state.property) {
   if (!gem) return null;
   if (category === "names") return capitalizeName(gem.name[state.language]) || null;
@@ -835,6 +845,7 @@ function getExpectedValue(gem, category = state.category, property = state.prope
 function displayValue(value) {
   if (value === null || value === undefined || value === "") return translationsFor("missingSource");
   if (Array.isArray(value)) return value.join(", ");
+  if (state.category === "hardness") return normalizeHardnessDisplay(value);
   return String(value);
 }
 
@@ -967,6 +978,19 @@ function renderSensitivityTable(query = "") {
       const cell = document.createElement(index === 0 ? "th" : "td");
       if (index === 0) cell.scope = "row";
       cell.textContent = String(value || "");
+      if (index === 0) {
+        const markedCount = labels.filter((label) => row.cells?.[label]?.marked).length;
+        const level = markedCount === 0 ? 0 : Math.max(1, Math.min(4, Math.ceil(markedCount / 5 * 4)));
+        const bar = createElement("span", "sensitivity-level-bar");
+        bar.setAttribute("aria-label", `${level}/4 ${translationsFor("sensitivityMarked")}`);
+        bar.setAttribute("role", "img");
+        for (let segment = 1; segment <= 4; segment += 1) {
+          const part = createElement("span", `sensitivity-level-part${segment <= level ? " is-filled" : ""}`);
+          bar.append(part);
+        }
+        const label = createElement("small", "sensitivity-level-label", `${level}/4`);
+        cell.append(bar, label);
+      }
       tr.append(cell);
     });
     labels.forEach((label) => {
@@ -1186,11 +1210,9 @@ function splitColors(value) {
 }
 
 function renderColorReadout(gem) {
-  const numericField = state.category === "hardness"
-    ? "hardness"
-    : state.category === "properties" && ["density", "refractive_index"].includes(state.property)
-      ? state.property
-      : null;
+  const numericField = state.category === "properties" && ["density", "refractive_index"].includes(state.property)
+    ? state.property
+    : null;
   if (numericField) {
     const rawValue = gem.properties[numericField]?.[state.language];
     const value = numericField === "hardness" ? usableHardness(rawValue) : rawValue;
@@ -1344,6 +1366,13 @@ function renderHeadings() {
   keepActiveLearningTabVisible();
   updateLearningTabScrollCue();
   ui.matchingVariants.hidden = state.mode !== "matching" || roundActive;
+  const languageVariant = ui.matchingVariants.querySelector('[data-matching-variant="language"]');
+  if (languageVariant) {
+    languageVariant.hidden = state.category !== "names";
+    if (state.category !== "names" && state.matchingVariant === "language") {
+      state.matchingVariant = "image";
+    }
+  }
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
     const active = button.dataset.matchingVariant === state.matchingVariant;
     button.classList.toggle("is-active", active);
@@ -1366,7 +1395,7 @@ function renderHeadings() {
     });
   }
   ui.hint.textContent = state.category === "names"
-    ? (state.language === "de" ? "Betrachte Form und Farbe des Präparats." : "Study the specimen's shape and color.")
+    ? (state.language === "de" ? "Betrachte Form und Farbe des Steins." : "Study the stone's shape and color.")
     : state.category === "hardness"
       ? (state.language === "de" ? "Gib den Mohs-Wert so an, wie er in der Quelle steht." : "Enter the Mohs value as it appears in the source.")
       : (state.language === "de" ? "Jede Antwort führt zurück zum belegten Steckbrief." : "Every answer is tied back to its sourced profile.");
@@ -1713,8 +1742,10 @@ function renderMatching() {
   const left = createElement("div", "matching-column");
   const right = createElement("div", "matching-column");
   left.append(createElement("span", "matching-heading", translationsFor("propertyName")));
-  right.append(createElement("span", "matching-heading",
-    state.matchingVariant === "language" ? translationsFor("otherLanguage") : translationsFor("displayPair")));
+  const rightHeading = state.category === "names"
+    ? (state.matchingVariant === "language" ? translationsFor("otherLanguage") : translationsFor("displayPair"))
+    : getPropertyLabel();
+  right.append(createElement("span", "matching-heading", rightHeading));
   const rightOrder = matchData.rightOrder;
   for (const pair of matchData.pairs) {
     const button = createElement("button", "match-option", capitalizeName(pair.gem.name[state.language]));
@@ -1739,7 +1770,9 @@ function renderMatching() {
       button.classList.add("is-matched");
       button.disabled = true;
     }
-    if (state.matchingVariant === "language") {
+    if (state.category !== "names") {
+      button.textContent = capitalizeName(displayValue(pair.value));
+    } else if (state.matchingVariant === "language") {
       button.textContent = capitalizeName(displayValue(pair.value));
     } else {
       const image = createElement("img", "match-image");
@@ -1774,7 +1807,7 @@ function createMatchData() {
   matchData = {
     pairs: pool.map((gem) => ({
       gem,
-      value: state.matchingVariant === "language"
+      value: state.category === "names" && state.matchingVariant === "language"
         ? gem.name[state.language === "de" ? "en" : "de"]
         : getExpectedValue(gem),
     })),
@@ -2156,10 +2189,13 @@ function renderCollectorProgress() {
 
   ui.sealList.replaceChildren();
   for (const [id, labelKey] of SEALS) {
-    const seal = createElement("span", `seal${gamification.seals.includes(id) ? " is-open" : ""}`);
-    seal.textContent = `${gamification.seals.includes(id) ? "✦" : "◇"} ${translationsFor(labelKey)}`;
-    if (!gamification.seals.includes(id)) seal.title = translationsFor("sealLocked");
+    if (!gamification.seals.includes(id)) continue;
+    const seal = createElement("span", "seal is-open");
+    seal.textContent = `✦ ${translationsFor(labelKey)}`;
     ui.sealList.append(seal);
+  }
+  if (!gamification.seals.length) {
+    ui.sealList.append(createElement("span", "collection-status", translationsFor("noNewSeals")));
   }
 }
 
@@ -2231,16 +2267,19 @@ function renderCollection(query = "") {
   const owned = new Set(state.gamification.ownedStones);
   for (const gem of results) {
     const row = createElement("div", "collection-row");
+    const detailsPanel = createElement("div", "collection-expanded");
+    detailsPanel.hidden = true;
     const image = createElement("img", "collection-thumb");
     image.src = `./${gem.image}`;
     image.alt = "";
     image.loading = "lazy";
     const name = createElement("button", "", capitalizeName(gem.name[state.language]));
     name.type = "button";
+    name.setAttribute("aria-expanded", "false");
     name.addEventListener("click", () => {
-      currentGem = gem;
-      document.querySelector(".workbench").scrollIntoView({ behavior: "smooth", block: "start" });
-      renderQuestion();
+      const expanded = row.classList.toggle("is-expanded");
+      name.setAttribute("aria-expanded", String(expanded));
+      detailsPanel.hidden = !expanded;
     });
     const rawHardness = gem.properties.hardness[state.language];
     const hardnessValue = usableHardness(rawHardness);
@@ -2260,7 +2299,7 @@ function renderCollection(query = "") {
     info.append(hardness, family, details);
     const ownership = createElement("span", `collection-ownership${owned.has(gem.id) ? " is-owned" : ""}`,
       owned.has(gem.id) ? `✓ ${translationsFor("inCollection")}` : "");
-    const favorite = createElement("button", "collection-favorite", state.markedStones.includes(gem.id) ? "★" : "☆");
+    const favorite = createElement("button", "collection-favorite", state.markedStones.includes(gem.id) ? "♥" : "♡");
     favorite.type = "button";
     favorite.setAttribute("aria-label", `${translationsFor("favorite")}: ${capitalizeName(gem.name[state.language])}`);
     favorite.setAttribute("aria-pressed", String(state.markedStones.includes(gem.id)));
@@ -2278,7 +2317,46 @@ function renderCollection(query = "") {
     source.target = "_blank";
     source.rel = "noreferrer";
     source.setAttribute("aria-label", `${translationsFor("source")}: ${capitalizeName(gem.name[state.language])}`);
-    row.append(image, name, info, ownership, favorite, source);
+    const fieldRows = [
+      gem.properties.chemical_formula?.[state.language],
+      gem.properties.color?.[state.language],
+      gem.properties.luster?.[state.language],
+      gem.properties.cleavage?.[state.language],
+      gem.properties.density?.[state.language],
+      gem.properties.refractive_index?.[state.language],
+      gem.properties.crystal_system?.[state.language],
+      (gem.locations?.[state.language] || []).join(", "),
+      gem.properties.formation?.[state.language],
+    ];
+    const detailGrid = createElement("dl", "collection-detail-grid");
+    const detailLabels = [
+      "propertyFormula", "propertyColor", "propertyLuster", "propertyCleavage", "propertyDensity",
+      "propertyRefractiveIndex", "propertyCrystalSystem", "locations", "formation",
+    ];
+    detailLabels.forEach((key, index) => {
+      if (!fieldRows[index]) return;
+      const wrapper = createElement("div", "");
+      const translatedLabel = key === "locations"
+        ? translationsFor("propertyLocations")
+        : key === "formation"
+          ? translationsFor("propertyFormation")
+          : translationsFor(key);
+      const term = createElement("dt", "", translatedLabel || key);
+      const value = createElement("dd", "", displayValue(fieldRows[index]));
+      wrapper.append(term, value);
+      detailGrid.append(wrapper);
+    });
+    const gallery = createElement("div", "collection-gallery");
+    const imagePaths = [...new Set([gem.image, ...(gem.gallery || []).filter((item) => item.available && item.path).map((item) => item.path)])];
+    imagePaths.forEach((path) => {
+      const galleryImage = createElement("img", "collection-gallery-image");
+      galleryImage.src = `./${path}`;
+      galleryImage.alt = `${capitalizeName(gem.name[state.language])} – ${translationsFor("gemAlt")}`;
+      galleryImage.loading = "lazy";
+      gallery.append(galleryImage);
+    });
+    detailsPanel.append(detailGrid, gallery);
+    row.append(image, name, info, ownership, favorite, source, detailsPanel);
     fragment.append(row);
   }
   ui.collectionList.append(fragment);
@@ -2295,6 +2373,9 @@ function switchCategory(category) {
   } else {
     state.category = "properties";
     state.property = category;
+  }
+  if (state.category !== "names" && state.matchingVariant === "language") {
+    state.matchingVariant = "image";
   }
   chooseGem();
   updateGoalControls();
@@ -2594,6 +2675,14 @@ function wireControls() {
   ui.homeSpecimenImage.addEventListener("load", updateHomeSpecimenImageState);
   ui.homeSpecimenImage.addEventListener("error", updateHomeSpecimenImageState);
   ui.nextFeaturedStone.addEventListener("click", () => renderHomeSpecimen({ advance: true }));
+  let homeWheelLocked = false;
+  ui.homeMapPanel?.addEventListener("wheel", (event) => {
+    if (homeWheelLocked || Math.abs(event.deltaY) < 16) return;
+    event.preventDefault();
+    homeWheelLocked = true;
+    renderHomeSpecimen({ advance: true });
+    window.setTimeout(() => { homeWheelLocked = false; }, 420);
+  }, { passive: false });
   ui.modes.forEach((button) => {
     button.addEventListener("focus", () => updateModeDescription(button.dataset.mode));
     button.addEventListener("pointerenter", () => updateModeDescription(button.dataset.mode));

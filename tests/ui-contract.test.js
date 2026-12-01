@@ -29,3 +29,12 @@ test("all static UI selectors used during app startup exist in the page", () => 
     }
   }
 });
+
+test("mobile feedback keeps heart favorites, start navigation, and collapsed tables", () => {
+  assert.match(html, /data-copy="startTab"/);
+  assert.match(html, /<details class="sensitivity-details">/);
+  assert.match(html, /<details class="workshop-pdf-section">/);
+  assert.match(app, /"♥"/);
+  assert.match(app, /normalizeHardnessDisplay/);
+  assert.doesNotMatch(html, />Präparat</);
+});
