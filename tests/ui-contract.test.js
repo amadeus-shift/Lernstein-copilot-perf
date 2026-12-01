@@ -42,7 +42,7 @@ test("mobile feedback keeps heart favorites, start navigation, and collapsed tab
 test("top navigation is a localized keyboard-operable mobile disclosure", () => {
   assert.match(html, /id="topbar-menu-button"[^>]*aria-controls="topbar-menu-panel"[^>]*aria-expanded="false"/);
   assert.match(html, /id="topbar-nav"[^>]*data-aria-copy="primaryNavigation"/);
-  for (const id of ["home-config", "collection-section", "sensitivity-section", "settings-section"]) {
+  for (const id of ["home-config", "quiz-section", "collection-section", "sensitivity-section", "settings-section"]) {
     assert.match(html, new RegExp(`id="${id}"[^>]*tabindex="-1"`));
   }
   assert.match(app, /function setTopbarMenuOpen/);
@@ -59,6 +59,47 @@ test("top navigation is a localized keyboard-operable mobile disclosure", () => 
   assert.match(css, /@media \(max-width: 1400px\)\s*\{\s*\.topbar\s*\{/);
   assert.match(css, /@media \(max-width: 1016px\)[\s\S]*?\.topbar\.is-menu-open \.topbar-menu-panel/);
   assert.match(css, /\.topbar-link\[aria-current="location"\]/);
+});
+
+test("timed quiz has a dedicated top-level link and the crossed-out library shortcut is gone", () => {
+  assert.match(html, /href="#quiz-section" data-mode="timed"[^>]*>[\s\S]*data-copy="quizTab"/);
+  assert.match(app, /if \(link\.dataset\.mode\) switchMode\(link\.dataset\.mode\)/);
+  assert.match(app, /window\.location\.hash === "#quiz-section"\) switchMode\("timed"\)/);
+  assert.doesNotMatch(html, /open-library-button|library-shortcut|data-copy="openLibrary"/);
+  assert.doesNotMatch(app, /openLibraryButton/);
+});
+
+test("the image-led flip card and immediate self-rating transition are flashcard-only", () => {
+  const renderer = app.slice(app.indexOf("function renderFlashcard"), app.indexOf("\nfunction rateFlashcard"));
+  const actionBuilder = app.slice(app.indexOf("function appendFlashcardRatingActions"), app.indexOf("\nfunction renderFlashcard"));
+  const rating = app.slice(app.indexOf("function rateFlashcard"), app.indexOf("\nfunction renderMatching"));
+  assert.match(actionBuilder, /wrapper\.append\(actions\);\s*return actions;/);
+  assert.match(renderer, /const isFlipCard = state\.mode === "flashcard"/);
+  assert.match(renderer, /if \(isFlipCard\) \{[\s\S]*flashcard-front[\s\S]*flashcard-back/);
+  assert.match(renderer, /card\.setAttribute\(\s*"aria-label"[\s\S]*flashcardRevealPrompt/);
+  assert.match(renderer, /image\.alt = ""/);
+  const revealHandler = renderer.slice(
+    renderer.indexOf('card.addEventListener("click"'),
+    renderer.indexOf("\n    });", renderer.indexOf('card.addEventListener("click"')),
+  );
+  assert.match(revealHandler, /card\.classList\.add\("is-revealed"\)/);
+  assert.match(revealHandler, /back\.setAttribute\("aria-hidden", "false"\)/);
+  assert.doesNotMatch(revealHandler, /renderAnswerArea/);
+  assert.match(revealHandler, /appendFlashcardRatingActions\(wrapper\)[\s\S]*\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(rating, /if \(state\.mode === "flashcard"\) \{\s*renderProgress\(\);\s*nextQuestion\(\);\s*return;/);
+  assert.match(rating, /if \(state\.mode === "flashcard"\)[\s\S]*?nextQuestion\(\);[\s\S]*?return;[\s\S]*?ui\.next\.hidden = false/);
+  assert.match(renderer, /const actions = appendFlashcardRatingActions\(wrapper\);\s*if \(hasAnswered\) actions\.querySelectorAll\("button"\)/);
+  assert.match(rating, /ui\.next\.hidden = false/);
+  assert.match(app, /document\.body\.classList\.toggle\("round-flashcard", active && state\.mode === "flashcard"\)/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.round-active\.round-flashcard \.specimen-side\s*\{\s*display:\s*none/);
+  assert.match(css, /\.round-active\.round-flashcard \.question-block\s*\{\s*order:\s*-1/);
+  assert.match(css, /\.flashcard-front\[aria-hidden="true"\][\s\S]*?\.flashcard-back\[aria-hidden="true"\]\s*\{\s*visibility:\s*hidden/);
+  assert.match(css, /\.flashcard-flip\s*\{[^}]*height:\s*clamp\(300px, 44svh, 480px\)/s);
+  assert.match(css, /\.flashcard-flip\.is-revealed\s*\{\s*transform:\s*rotateY\(180deg\)/);
+  assert.match(css, /\.flashcard-flip \.flashcard-specimen\s*\{[^}]*object-fit:\s*contain/s);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.flashcard-front\[aria-hidden="true"\][\s\S]*?display:\s*none/);
+  assert.match(css, /@media \(max-width: 430px\)[\s\S]*?\.flashcard-flip\s*\{[^}]*grid-template-columns:\s*none/);
 });
 
 test("streak and review stats sit in the start-screen heading with compact mobile spacing", () => {

@@ -645,6 +645,19 @@ a {
   border-bottom: 1px solid var(--rule-soft);
 }
 
+.round-active.round-flashcard .specimen-side {
+  display: none;
+}
+
+.round-active.round-flashcard .exercise-side {
+  width: min(100%, 840px);
+  align-self: center;
+}
+
+.round-active.round-flashcard .question-block {
+  order: -1;
+}
+
 .round-active .specimen-figure {
   width: 100%;
   max-width: 760px;
@@ -1638,16 +1651,6 @@ h1 {
   gap: 12px;
 }
 
-.library-shortcut {
-  min-height: 42px;
-  align-self: flex-start;
-  padding-inline: 12px;
-}
-
-.library-shortcut span:last-child {
-  color: var(--accent-strong);
-}
-
 .round-result:not([hidden]) {
   display: grid;
   grid-template-columns: 132px minmax(0, 1fr);
@@ -1690,6 +1693,78 @@ h1 {
 
 .round-result .next-button {
   grid-column: 1 / -1;
+}
+
+.timed-quiz-review-panel {
+  width: 100%;
+  min-width: 0;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+}
+
+.timed-quiz-review-panel[hidden] {
+  display: none;
+}
+
+.timed-quiz-review-panel h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.timed-quiz-review {
+  display: grid;
+  gap: 8px;
+  max-height: min(42vh, 480px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timed-quiz-review-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.timed-quiz-review-image {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  background: var(--surface-strong);
+  object-fit: cover;
+}
+
+.timed-quiz-review-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.timed-quiz-review-status {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.timed-quiz-review-name {
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+
+.timed-quiz-review-answer {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .round-start {
@@ -1930,6 +2005,95 @@ h1 {
   justify-content: center;
   gap: 10px;
   padding-top: 12px;
+}
+
+.flashcard-wrap.is-flip-card {
+  perspective: 1200px;
+}
+
+.flashcard-flip {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 44svh, 480px);
+  display: block;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  touch-action: manipulation;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.2, 0.78, 0.2, 1);
+}
+
+.flashcard-flip.is-revealed {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-front {
+  gap: 12px;
+}
+
+.flashcard-back {
+  gap: 14px;
+  transform: rotateY(180deg);
+  background: var(--surface-strong);
+}
+
+.flashcard-front[aria-hidden="true"],
+.flashcard-back[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.flashcard-flip .flashcard-specimen {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
+.flashcard-flip .flashcard-label {
+  flex: 0 0 auto;
+  font-size: 15px;
+}
+
+.flashcard-flip .flashcard-value {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(25px, 4vw, 38px);
+}
+
+.is-flip-card .flashcard-actions {
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.is-flip-card .flashcard-actions button {
+  min-width: min(190px, 50%);
+  min-height: 48px;
+  font-size: 14px;
 }
 
 .soft-button {
@@ -3819,11 +3983,6 @@ html[data-theme="dark"] .soft-button.is-retry {
     gap: 6px;
   }
 
-  .library-shortcut {
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .brand {
     gap: 8px;
   }
@@ -3941,6 +4100,19 @@ html[data-theme="dark"] .soft-button.is-retry {
 
   .flashcard-specimen {
     height: 104px;
+  }
+
+  .flashcard-flip {
+    min-height: 0;
+    display: block;
+    grid-template-columns: none;
+    gap: 0;
+    height: clamp(260px, 48svh, 420px);
+    padding: 0;
+  }
+
+  .flashcard-face {
+    padding: 14px;
   }
 
   .primary-button {
@@ -4189,5 +4361,15 @@ html[data-theme="dark"] .soft-button.is-retry {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .flashcard-flip,
+  .flashcard-flip.is-revealed {
+    transform: none;
+  }
+
+  .flashcard-front[aria-hidden="true"],
+  .flashcard-back[aria-hidden="true"] {
+    display: none;
   }
 }
