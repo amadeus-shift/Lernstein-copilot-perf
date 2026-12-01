@@ -272,6 +272,10 @@ a {
   white-space: nowrap;
 }
 
+.settings-version {
+  margin: 0;
+}
+
 .topbar-panel {
   position: relative;
   flex: 0 0 auto;
