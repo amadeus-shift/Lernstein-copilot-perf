@@ -7,28 +7,62 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Require the production branch
+        run: test "$GITHUB_REF" = "refs/heads/main"
+      - name: Validate application files
+        run: |
+          node --check app.js
+          node --check state.js
+          node --test tests/state.test.js
+          node -e "for (const file of ['data/gemstones.json', 'manifest.webmanifest', 'version.json']) JSON.parse(require('node:fs').readFileSync(file, 'utf8'))"
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Check for an existing Pages artifact
+        id: check_artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifact_exists="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            --jq '[.artifacts[] | select(.name == "github-pages" and (.expired | not))] | length > 0')"
+          if [ "$artifact_exists" = true ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif [ "$artifact_exists" = false ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Could not determine whether this workflow run already has a Pages artifact."
+            exit 1
+          fi
+      - name: Upload static site
+        if: steps.check_artifact.outputs.exists != 'true'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: .
+
   deploy:
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
       - name: Deploy site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -35,7 +35,15 @@ Quelle: [Patrick Voillot – Enzyklopädie](https://www.patrickvoillot.com/de/en
 
 ## GitHub Pages
 
-Der Workflow unter `.github/workflows/pages.yml` veröffentlicht die statischen Dateien bei Push auf `main` oder manuellem Start des Workflows. GitHub Pages muss im Repository auf **GitHub Actions** als Quelle gesetzt sein.
+Der Workflow unter `.github/workflows/pages.yml` prüft die JavaScript-Dateien und Zustands-Tests, bevor er ein Pages-Artefakt erstellt und veröffentlicht. Pushes auf `main` starten die Veröffentlichung automatisch.
+
+**Manuell per Knopfdruck veröffentlichen:** Öffne auf GitHub im Repository den Tab **Actions**, wähle **Deploy Lernstein to GitHub Pages**, klicke **Run workflow**, wähle den Branch **main** und bestätige mit **Run workflow**. Der Lauf ist im selben Tab sichtbar; nach erfolgreichem Abschluss ist die Version unter [wasserfall-matrix.github.io/Lernstein](https://wasserfall-matrix.github.io/Lernstein/) verfügbar.
+
+**Aus Copilot heraus veröffentlichen:** Öffne in einer Copilot-Sitzung für dieses Repository das Canvas **Lernstein veröffentlichen** und klicke **Jetzt veröffentlichen**. Der Button startet denselben Workflow auf `main` und zeigt den Laufstatus an. Dazu muss die GitHub-CLI (`gh`) lokal mit einem Konto angemeldet sein, das Zugriff auf das Repository und Workflow-Ausführungen hat; die Erweiterung speichert kein Zugriffstoken.
+
+Der Ablauf ist in Prüfung/Artefakt und Veröffentlichung getrennt. Veröffentlichungen werden serialisiert statt während eines laufenden Deploys abgebrochen; zum Paketieren gelten nur Lese-Rechte, und Schreib-/OIDC-Rechte für Pages gibt es ausschließlich im Deploy-Job. Aktionen sind auf feste Commit-SHAs gepinnt. Bei einem Wiederholungsversuch prüft der Paket-Job, ob das Artefakt für genau diesen Lauf bereits existiert, und lädt es nicht ein zweites Mal hoch. Ein manueller Lauf muss von `main` ausgehen. Für einen Retry entweder **Re-run failed jobs** nutzen oder mit **Run workflow** einen neuen Lauf auf `main` starten; nicht **Re-run all jobs** verwenden, da diese Option bei GitHub-Artefakten einen doppelten Namen erzeugen kann.
+
+GitHub Pages muss im Repository auf **GitHub Actions** als Quelle gesetzt sein.
 
 Die gewünschte Root-Adresse ist `https://lernstein.github.io/`. Dafür müssen diese Dateien in einem Repository `lernstein/lernstein.github.io` veröffentlicht werden. Der aktuelle Checkout gehört zu `wasserfall-matrix/Lernstein`; ein Ziel-Repository `lernstein/lernstein.github.io` ist mit dem aktuellen GitHub-Zugang nicht erreichbar. Ein Deployment aus diesem Repository würde die Projektseite `https://wasserfall-matrix.github.io/Lernstein/` ergeben, nicht die gewünschte Root-Adresse.
 
