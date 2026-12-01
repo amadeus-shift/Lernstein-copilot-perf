@@ -158,6 +158,7 @@ const translations = {
     sensitivitySource: "Vom Nutzer bereitgestellte Tabelle · Seite 42",
     sensitivityMarked: "In der Vorlage markiert",
     sensitivityClear: "Nicht markiert",
+    sensitivityQuarterLabel: "{filled} von 4 Abschnitten in der Vorlage dunkel gefüllt",
     sensitivityNotice: "Die Markierungen werden neutral dargestellt. Die Bedeutung der dunklen Kennzeichnung konnte nicht aus der Vorlage bestätigt werden.",
     sensitivityLegend: "Legende der Tabelle",
     sensitivityStone: "Stein",
@@ -403,6 +404,7 @@ const translations = {
     sensitivitySource: "Table provided by the user · page 42",
     sensitivityMarked: "Marked in the source",
     sensitivityClear: "Not marked",
+    sensitivityQuarterLabel: "{filled} of 4 segments filled dark in the source",
     sensitivityNotice: "Marks are shown neutrally. The meaning of the dark source mark could not be confirmed.",
     sensitivityLegend: "Table legend",
     sensitivityStone: "Stone",
@@ -978,32 +980,21 @@ function renderSensitivityTable(query = "") {
       const cell = document.createElement(index === 0 ? "th" : "td");
       if (index === 0) cell.scope = "row";
       cell.textContent = String(value || "");
-      if (index === 0) {
-        const markedCount = labels.filter((label) => row.cells?.[label]?.marked).length;
-        const level = markedCount === 0 ? 0 : Math.max(1, Math.min(4, Math.ceil(markedCount / 5 * 4)));
-        const bar = createElement("span", "sensitivity-level-bar");
-        bar.setAttribute("aria-label", `${level}/4 ${translationsFor("sensitivityMarked")}`);
-        bar.setAttribute("role", "img");
-        for (let segment = 1; segment <= 4; segment += 1) {
-          const part = createElement("span", `sensitivity-level-part${segment <= level ? " is-filled" : ""}`);
-          bar.append(part);
-        }
-        const label = createElement("small", "sensitivity-level-label", `${level}/4`);
-        cell.append(bar, label);
-      }
       tr.append(cell);
     });
     labels.forEach((label) => {
       const cell = row.cells?.[label];
       const td = document.createElement("td");
-      td.className = cell?.marked ? "is-marked" : "";
-      const marker = document.createElement("span");
-      marker.className = `sensitivity-mark${cell?.marked ? " is-marked" : ""}`;
-      marker.setAttribute("aria-hidden", "true");
-      td.setAttribute("aria-label", cell?.marked
-        ? translationsFor("sensitivityMarked")
-        : translationsFor("sensitivityClear"));
-      td.append(marker);
+      const quarters = cell?.quarters;
+      const bar = createElement("span", "sensitivity-level-bar");
+      bar.setAttribute("aria-label", translate("sensitivityQuarterLabel", { filled: quarters }));
+      bar.setAttribute("role", "img");
+      for (let segment = 1; segment <= 4; segment += 1) {
+        const part = createElement("span", `sensitivity-level-part${segment <= quarters ? " is-filled" : ""}`);
+        part.setAttribute("aria-hidden", "true");
+        bar.append(part);
+      }
+      td.append(bar);
       if (cell?.note || cell?.needsReview) {
         const note = document.createElement("small");
         note.className = cell.needsReview ? "sensitivity-cell-note is-review" : "sensitivity-cell-note";
