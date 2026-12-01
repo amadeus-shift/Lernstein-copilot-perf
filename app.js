@@ -796,7 +796,7 @@ function translate(key, values = {}) {
 }
 
 function setTopbarMenuOpen(open, { restoreFocus = false } = {}) {
-  const isOpen = Boolean(open && window.matchMedia("(max-width: 760px)").matches);
+  const isOpen = Boolean(open && window.matchMedia("(max-width: 1016px)").matches);
   ui.topbar.classList.toggle("is-menu-open", isOpen);
   ui.topbarMenuButton.setAttribute("aria-expanded", String(isOpen));
   ui.topbarMenuButton.setAttribute("aria-label", translationsFor(isOpen ? "closeNavigation" : "openNavigation"));
@@ -3020,7 +3020,7 @@ function wireControls() {
     const link = event.target.closest?.(".topbar-link");
     if (!link) return;
     syncTopbarCurrentLink(link.hash);
-    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    if (!window.matchMedia("(max-width: 1016px)").matches) return;
     setTopbarMenuOpen(false);
     document.querySelector(link.hash)?.focus({ preventScroll: true });
   });
@@ -3073,7 +3073,7 @@ function wireControls() {
     closeTopbarPanels();
   });
   document.addEventListener("click", (event) => {
-    if (!window.matchMedia("(max-width: 760px)").matches
+    if (!window.matchMedia("(max-width: 1016px)").matches
       || ui.topbarMenuButton.getAttribute("aria-expanded") !== "true"
       || ui.topbarMenuButton.contains(event.target)
       || ui.topbarMenuPanel.contains(event.target)) return;
