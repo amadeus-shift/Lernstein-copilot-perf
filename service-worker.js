@@ -61,13 +61,15 @@ async function readAdditionalImages() {
       .map((image) => image.path)))];
 }
 
-async function precacheImages() {
+async function precacheImages(reportProgress) {
   const cache = await caches.open(CACHE_NAME);
   const gems = await readGemstones();
   const images = [...new Set([...gems.map((gem) => gem.image).filter(Boolean), ...CRYSTAL_SYSTEM_IMAGES])];
   const missing = [];
   let cachedImages = 0;
+  let completedImages = 0;
   const batchSize = 8;
+  await reportProgress?.({ completedImages, totalImages: images.length });
 
   for (let start = 0; start < images.length; start += batchSize) {
     const batch = images.slice(start, start + batchSize);
@@ -82,9 +84,12 @@ async function precacheImages() {
       if (result.status === "fulfilled") cachedImages += 1;
       else missing.push(batch[index]);
     });
+    completedImages += batch.length;
+    await reportProgress?.({ completedImages, totalImages: images.length });
     await tellClients({
       type: "OFFLINE_CACHE_PROGRESS",
       cachedImages,
+      completedImages,
       totalImages: images.length,
       missing: missing.length,
     });
@@ -140,8 +145,17 @@ async function checkPhotoPack() {
   const cache = await caches.open(PHOTO_CACHE_NAME);
   const images = await readAdditionalImages();
   let cachedImages = 0;
-  for (const image of images) {
+  for (const [index, image] of images.entries()) {
     if (await cache.match(new URL(`./${image}`, BASE_URL))) cachedImages += 1;
+    const completedImages = index + 1;
+    if (completedImages % 24 === 0 || completedImages === images.length) {
+      await tellClients({
+        type: "PHOTO_PACK_CHECK_PROGRESS",
+        cachedImages,
+        completedImages,
+        totalImages: images.length,
+      });
+    }
   }
   await tellClients({
     type: "PHOTO_PACK_STATUS",
@@ -156,12 +170,22 @@ async function checkCache() {
   const gems = await readGemstones();
   const images = [...new Set([...gems.map((gem) => gem.image).filter(Boolean), ...CRYSTAL_SYSTEM_IMAGES])];
   let cachedImages = 0;
-  for (const image of images) {
+  for (const [index, image] of images.entries()) {
     if (await cache.match(new URL(`./${image}`, BASE_URL))) cachedImages += 1;
+    const completedImages = index + 1;
+    if (completedImages % 16 === 0 || completedImages === images.length) {
+      await tellClients({
+        type: "OFFLINE_CACHE_PROGRESS",
+        cachedImages,
+        completedImages,
+        totalImages: images.length,
+      });
+    }
   }
   await tellClients({
     type: "OFFLINE_CACHE_STATUS",
     cachedImages,
+    completedImages: images.length,
     totalImages: images.length,
     missing: images.length - cachedImages,
   });
@@ -171,7 +195,11 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(CORE_FILES.map((path) => new URL(path, BASE_URL)));
-    await precacheImages();
+    await precacheImages(({ completedImages, totalImages }) => tellClients({
+      type: "APP_UPDATE_PROGRESS",
+      completed: CORE_FILES.length + completedImages,
+      total: CORE_FILES.length + totalImages,
+    }));
     await self.skipWaiting();
   })());
 });

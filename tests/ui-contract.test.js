@@ -39,12 +39,65 @@ test("mobile feedback keeps heart favorites, start navigation, and collapsed tab
   assert.doesNotMatch(html, />Präparat</);
 });
 
-test("round mode includes sticky specimen and keyboard-aware answer positioning", () => {
+test("top navigation is a localized keyboard-operable mobile disclosure", () => {
+  assert.match(html, /id="topbar-menu-button"[^>]*aria-controls="topbar-nav"[^>]*aria-expanded="false"/);
+  assert.match(html, /id="topbar-nav"[^>]*data-aria-copy="primaryNavigation"/);
+  for (const id of ["home-config", "collection-section", "sensitivity-section", "settings-section"]) {
+    assert.match(html, new RegExp(`id="${id}"[^>]*tabindex="-1"`));
+  }
+  assert.match(app, /function setTopbarMenuOpen/);
+  assert.match(app, /event\.key !== "Escape"/);
+  assert.match(app, /document\.querySelector\(link\.hash\)\?\.focus/);
+  assert.match(app, /addEventListener\("hashchange"/);
+  assert.match(app, /openNavigation: "Menü öffnen"/);
+  assert.match(app, /closeNavigation: "Close menu"/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /@media \(max-width: 1400px\)\s*\{\s*\.topbar\s*\{/);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.topbar\.is-menu-open \.topbar-nav/);
+  assert.match(css, /\.topbar-link\[aria-current="location"\]/);
+});
+
+test("sensitivity table headers stick and desktop hover highlights whole rows", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.sensitivity-table-wrap\s*\{[^}]*max-height:[^}]*overflow:\s*auto/s);
+  assert.match(css, /\.sensitivity-table th\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;[^}]*z-index:\s*2/s);
+  assert.match(css, /\.workshop-sensitivity-table th:first-child\s*\{[^}]*z-index:\s*4/s);
+  assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)\s*\{[^}]*tbody tr:hover > td/s);
+  assert.match(html, /class="sensitivity-table-wrap" tabindex="0" role="region" aria-labelledby="sensitivity-title"/);
+  assert.match(html, /class="sensitivity-table-wrap workshop-pdf-table-wrap" tabindex="0" role="region"/);
+});
+
+test("sensitivity tables retain their data without the removed source notes and legend", () => {
+  const removedCopy = [
+    "Chemisches Verhalten der Edel- und Schmucksteine",
+    "Eine separate Werkstatttabelle aus dem bereitgestellten PDF.",
+    "PDF mit 3 Seiten; Seitenzahlen sind nicht angegeben.",
+    "Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A",
+    "Originalformulierungen bleiben erhalten",
+    "Empfindlichkeitsangaben aus der bereitgestellten Tabelle, Seite 42.",
+    "Vom Nutzer bereitgestellte Tabelle · Seite 42",
+    "In der Vorlage markiert",
+    "Nicht markiert",
+    "Die Markierungen werden neutral dargestellt.",
+  ];
+  for (const copy of removedCopy) {
+    assert.ok(!html.includes(copy), `unexpected source copy in page: ${copy}`);
+    assert.ok(!app.includes(copy), `unexpected source copy in translations: ${copy}`);
+  }
+  assert.match(html, /id="sensitivity-table-body"/);
+  assert.match(html, /id="workshop-sensitivity-table-body"/);
+  assert.match(html, /class="sensitivity-table workshop-sensitivity-table"/);
+  assert.match(html, /data-copy="workshopTableTitle"/);
+});
+
+test("round mode sticks only the typed answer form and keeps keyboard-aware positioning", () => {
   assert.match(app, /keyboard-open/);
   assert.match(app, /keyboardInset/);
   assert.match(app, /--keyboard-inset/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-  assert.match(css, /top: env\(safe-area-inset-top\)/);
-  assert.match(css, /bottom: calc\(var\(--keyboard-inset\)/);
+  assert.match(css, /\.round-active \.answer-form\s*\{[^}]*position:\s*sticky/s);
+  assert.doesNotMatch(css, /\.round-active \.next-row\s*\{[^}]*position:\s*sticky/s);
+  assert.doesNotMatch(css, /\.round-active \.specimen-side\s*\{[^}]*position:\s*sticky/s);
+  assert.match(app, /form\.append\(input, submit\)/);
   assert.match(css, /body\.keyboard-open/);
 });

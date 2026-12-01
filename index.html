@@ -34,13 +34,17 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
       </div>
     </dialog>
     <div class="app-shell">
+      <progress id="app-loading-progress" class="loading-progress app-loading-progress" max="1" data-aria-copy="loadingDataProgress"></progress>
       <header class="topbar">
         <a class="brand" href="./" aria-label="Lernstein – Startseite">
           <img class="brand-mark" src="./assets/icon.png" alt="">
           <span class="brand-name">Lernstein</span>
         </a>
-        <nav class="topbar-nav" aria-label="App-Bereiche">
-          <a class="topbar-link" href="#home-config" data-copy="startTab"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
+        <button id="topbar-menu-button" class="topbar-menu-button" type="button" aria-controls="topbar-nav" aria-expanded="false" aria-label="Menü öffnen">
+          <span class="topbar-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav id="topbar-nav" class="topbar-nav" aria-label="Hauptnavigation" data-aria-copy="primaryNavigation">
+          <a class="topbar-link" href="#home-config"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
           <a class="topbar-link" href="#collection-section"><span aria-hidden="true">◈</span><span data-copy="collectionTitle">Steinbibliothek</span></a>
           <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
             <span aria-hidden="true">⚒</span><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
@@ -53,6 +57,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           <button id="offline-status" class="offline-status" type="button" aria-live="polite">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="offline-label">Offline-Daten werden geprüft …</span>
+            <progress id="offline-progress" class="loading-progress offline-progress" max="1" data-aria-copy="offlineProgress" hidden></progress>
           </button>
           <span id="app-version" class="app-version" aria-label="App-Version">v1.3.7</span>
           <div class="update-control">
@@ -62,6 +67,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               <span class="update-short" aria-hidden="true">Update</span>
             </button>
             <span id="update-feedback" class="update-feedback" role="status" hidden></span>
+            <progress id="update-progress" class="loading-progress update-progress" max="1" data-aria-copy="updateProgress" hidden></progress>
           </div>
           <button id="install-button" class="tool-button install-button" type="button" hidden>
             <span aria-hidden="true">↓</span><span data-copy="install">Installieren</span>
@@ -86,19 +92,20 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           </div>
         </section>
 
-        <section id="home-config" class="home-config" aria-label="Lernziel und Übungsart">
+        <section id="home-config" class="home-config" aria-label="Lernziel und Übungsart" tabindex="-1">
           <div class="home-map-panel">
             <div class="home-ambient" aria-hidden="true"></div>
             <figure id="home-specimen" class="home-specimen">
               <img id="home-specimen-image" src="./assets/gems/achat.jpg" alt="Achat" loading="eager" fetchpriority="high">
-              <span id="home-specimen-image-status" class="home-specimen-image-status" role="status" hidden></span>
+              <span id="home-specimen-image-status" class="home-specimen-image-status" role="status" hidden>
+                <span data-copy="homeImageLoading">Steinbild wird geladen …</span>
+                <progress id="home-specimen-image-progress" class="loading-progress" max="1" data-aria-copy="loadingImageProgress" hidden></progress>
+              </span>
+              <nav id="home-carousel-pagination" class="home-carousel-pagination" data-aria-copy="gemstoneCarousel" aria-label="Edelsteinbilder" hidden></nav>
               <figcaption>
                 <span data-copy="homeSpecimenLabel">Ein Stein aus deinem Lernpfad</span>
                 <strong id="home-specimen-name"></strong>
                 <small id="home-specimen-family"></small>
-                <button id="next-featured-stone" class="featured-next-button" type="button">
-                  <span data-copy="anotherSpecimen">Anderen Stein ansehen</span><span aria-hidden="true">→</span>
-                </button>
               </figcaption>
             </figure>
           </div>
@@ -309,7 +316,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           </div>
         </section>
 
-        <section id="collection-section" class="collection-section" aria-labelledby="collection-title">
+        <section id="collection-section" class="collection-section" aria-labelledby="collection-title" tabindex="-1">
           <div class="collection-heading">
             <h2 id="collection-title" data-copy="collectionTitle">Steinbibliothek</h2>
             <span id="collection-count" class="collection-count"></span>
@@ -322,19 +329,12 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           <div id="collection-list" class="collection-list"></div>
         </section>
 
-        <section id="sensitivity-section" class="sensitivity-section" aria-labelledby="sensitivity-title">
+        <section id="sensitivity-section" class="sensitivity-section" aria-labelledby="sensitivity-title" tabindex="-1">
           <div class="sensitivity-heading">
             <div>
               <h2 id="sensitivity-title" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</h2>
-              <p data-copy="sensitivityIntro">Empfindlichkeitsangaben aus der bereitgestellten Tabelle, Seite 42.</p>
             </div>
-            <span class="source-page" data-copy="sensitivitySource">Vom Nutzer bereitgestellte Tabelle · Seite 42</span>
           </div>
-          <div class="sensitivity-legend" data-aria-copy="sensitivityLegend" aria-label="Legende der Tabelle">
-            <span><span class="sensitivity-mark is-marked" aria-hidden="true"></span><span data-copy="sensitivityMarked">In der Vorlage markiert</span></span>
-            <span><span class="sensitivity-mark" aria-hidden="true"></span><span data-copy="sensitivityClear">Nicht markiert</span></span>
-          </div>
-          <p class="sensitivity-notice" data-copy="sensitivityNotice">Die Markierungen werden neutral dargestellt. Die Bedeutung der dunklen Kennzeichnung konnte nicht aus der Vorlage bestätigt werden.</p>
           <details class="sensitivity-details">
             <summary><span data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span><span aria-hidden="true">＋</span></summary>
             <div class="sensitivity-details-content">
@@ -342,7 +342,8 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             <span data-copy="searchLabel">Steine durchsuchen</span>
             <input id="sensitivity-search" type="search" data-placeholder="sensitivitySearchPlaceholder" placeholder="Stein oder Seitenangabe suchen">
           </label>
-          <div class="sensitivity-table-wrap">
+          <div class="sensitivity-table-wrap" tabindex="0" role="region" aria-labelledby="sensitivity-title">
+            <progress id="sensitivity-loading-progress" class="loading-progress table-loading-progress" max="1" data-aria-copy="loadingSensitivityProgress" hidden></progress>
             <table class="sensitivity-table">
               <thead>
                 <tr>
@@ -362,24 +363,16 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             </div>
           </details>
           <details class="workshop-pdf-section">
-            <summary><span data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</span><span aria-hidden="true">＋</span></summary>
+            <summary><span id="workshop-pdf-title" data-copy="workshopTableTitle">Weitere Empfindlichkeitstabelle</span><span aria-hidden="true">＋</span></summary>
             <div class="workshop-pdf-content">
-            <div class="workshop-pdf-heading">
-              <div>
-                <h3 id="workshop-pdf-title" data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</h3>
-                <p data-copy="workshopPdfIntro">Eine separate Werkstatttabelle aus dem bereitgestellten PDF.</p>
-              </div>
-              <span class="source-page" data-copy="workshopPdfPages">PDF mit 3 Seiten; Seitenzahlen sind nicht angegeben.</span>
-            </div>
-            <p class="workshop-pdf-source" data-copy="workshopPdfSource">Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A</p>
-            <p class="sensitivity-notice workshop-pdf-note" data-copy="workshopPdfNote">Die PDF erklärt ihre Abkürzungen nicht. Originalformulierungen bleiben erhalten; leere Felder und „-“ sind getrennt übernommen. Eine ausdrückliche Legende ist nicht enthalten.</p>
             <label class="sensitivity-search-label" for="workshop-sensitivity-search">
               <span data-copy="workshopPdfSearch">Eintrag oder Feldinhalt suchen</span>
               <input id="workshop-sensitivity-search" type="search" data-placeholder="workshopPdfSearch" placeholder="Eintrag oder Feldinhalt suchen">
             </label>
             <div class="sensitivity-table-wrap workshop-pdf-table-wrap" tabindex="0" role="region" aria-labelledby="workshop-pdf-title">
+              <progress id="workshop-loading-progress" class="loading-progress table-loading-progress" max="1" data-aria-copy="loadingWorkshopProgress" hidden></progress>
               <table class="sensitivity-table workshop-sensitivity-table">
-                <caption class="sr-only" data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</caption>
+                <caption class="sr-only" data-copy="workshopTableTitle">Weitere Empfindlichkeitstabelle</caption>
                 <thead>
                   <tr>
                     <th scope="col" data-copy="sensitivityStone">Stein</th>
@@ -401,7 +394,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           </details>
         </section>
 
-        <section id="settings-section" class="data-tools" aria-labelledby="settings-title">
+        <section id="settings-section" class="data-tools" aria-labelledby="settings-title" tabindex="-1">
           <h2 id="settings-title" data-copy="settingsTitle">Einstellungen</h2>
           <div class="data-tools-content">
             <label class="toggle-row">
@@ -413,7 +406,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                 <h3 data-copy="photoPackTitle">Zusatzbilder für Edelsteine</h3>
                 <p data-copy="photoPackDescription">Lade weitere Aufnahmen einmalig herunter. Danach sind sie auch offline verfügbar.</p>
                 <p id="photo-pack-status" class="photo-pack-status" role="status" aria-live="polite"></p>
-                <progress id="photo-pack-progress" max="1" value="0" hidden></progress>
+                <progress id="photo-pack-progress" class="loading-progress photo-pack-progress" max="1" value="0" data-aria-copy="photoPackProgress" hidden></progress>
               </div>
               <div class="image-pack-actions">
                 <button id="download-photo-pack-button" class="soft-button" type="button" data-copy="downloadPhotoPack">Zusatzbilder laden</button>
@@ -429,6 +422,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               <input id="import-file" type="file" accept="application/json,.json" hidden>
               <button id="reset-button" class="soft-button reset-button" type="button" data-copy="resetData">App-Daten zurücksetzen</button>
             </div>
+            <progress id="import-progress" class="loading-progress data-loading-progress" max="1" data-aria-copy="importProgress" hidden></progress>
             <p id="data-feedback" role="status" class="data-feedback" hidden></p>
           </div>
         </section>
