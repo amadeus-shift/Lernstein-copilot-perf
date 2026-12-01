@@ -50,7 +50,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             <span class="status-dot" aria-hidden="true"></span>
             <span id="offline-label">Offline-Daten werden geprüft …</span>
           </button>
-          <span id="app-version" class="app-version" aria-label="App-Version">v1.2.0</span>
+          <span id="app-version" class="app-version" aria-label="App-Version">v1.3.3</span>
           <div class="update-control">
             <button id="check-updates-button" class="tool-button update-button" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
@@ -256,7 +256,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             </div>
         <section class="progress-section" aria-labelledby="progress-title">
           <div class="progress-copy">
-            <h2 id="progress-title" data-copy="progressTitle">Dein Lernstand</h2>
+            <h2 id="progress-title" data-copy="progressTitle">Stein um Stein</h2>
             <p id="progress-summary" data-copy="progressEmpty">Dein Fortschritt bleibt auf diesem Gerät gespeichert.</p>
           </div>
           <div class="progress-track-wrap">
@@ -284,8 +284,8 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               <span id="owned-count" class="owned-count"></span>
               <div id="facet-track" class="facet-track" role="meter" aria-label="Sicher gelernte Steine bis zum nächsten Rang"></div>
             </div>
-            <img class="collector-seal-art" src="./assets/found-seal.svg" alt="" aria-hidden="true">
           </div>
+          <ol id="rank-ladder" class="rank-ladder" aria-label="Alle Rangstufen"></ol>
           <div id="owned-stone-list" class="owned-stone-list"></div>
           <div class="expedition-grid">
             <div class="expedition">
@@ -352,6 +352,41 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             </table>
           </div>
           <p id="sensitivity-status" class="sensitivity-status" role="status"></p>
+          <div class="workshop-pdf-section">
+            <div class="workshop-pdf-heading">
+              <div>
+                <h3 id="workshop-pdf-title" data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</h3>
+                <p data-copy="workshopPdfIntro">Eine separate Werkstatttabelle aus dem bereitgestellten PDF.</p>
+              </div>
+              <span class="source-page" data-copy="workshopPdfPages">PDF mit 3 Seiten; Seitenzahlen sind nicht angegeben.</span>
+            </div>
+            <p class="workshop-pdf-source" data-copy="workshopPdfSource">Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A</p>
+            <p class="sensitivity-notice workshop-pdf-note" data-copy="workshopPdfNote">Die PDF erklärt ihre Abkürzungen nicht. Originalformulierungen bleiben erhalten; leere Felder und „-“ sind getrennt übernommen. Eine ausdrückliche Legende ist nicht enthalten.</p>
+            <label class="sensitivity-search-label" for="workshop-sensitivity-search">
+              <span data-copy="workshopPdfSearch">Eintrag oder Feldinhalt suchen</span>
+              <input id="workshop-sensitivity-search" type="search" data-placeholder="workshopPdfSearch" placeholder="Eintrag oder Feldinhalt suchen">
+            </label>
+            <div class="sensitivity-table-wrap workshop-pdf-table-wrap" tabindex="0" role="region" aria-labelledby="workshop-pdf-title">
+              <table class="sensitivity-table workshop-sensitivity-table">
+                <caption class="sr-only" data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-copy="sensitivityStone">Stein</th>
+                    <th scope="col" data-copy="sensitivityCleavage">Spaltbarkeit / Elastizität</th>
+                    <th scope="col" data-copy="sensitivityHeat">Hitze</th>
+                    <th scope="col" data-copy="sensitivityColorChange">Farbänderung</th>
+                    <th scope="col" data-copy="sensitivityAcids">Säuren</th>
+                    <th scope="col" data-copy="sensitivityLye">Laugen</th>
+                    <th scope="col" data-copy="sensitivityUltrasound">Ultraschall</th>
+                    <th scope="col" data-copy="sensitivityImpact">Druck &amp; Schlag</th>
+                    <th scope="col" data-copy="sensitivityCementSolvents">Kittlösemittel</th>
+                  </tr>
+                </thead>
+                <tbody id="workshop-sensitivity-table-body"></tbody>
+              </table>
+            </div>
+            <p id="workshop-sensitivity-status" class="sensitivity-status" role="status"></p>
+          </div>
         </section>
 
         <section id="settings-section" class="data-tools" aria-labelledby="settings-title">

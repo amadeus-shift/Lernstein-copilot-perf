@@ -49,7 +49,7 @@ const translations = {
     homeImageUnavailable: "Steinbild gerade nicht verfügbar.",
     next: "Nächster Stein",
     source: "Quelle ansehen",
-    progressTitle: "Dein Lernstand",
+    progressTitle: "Stein um Stein",
     progressEmpty: "Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
     progressDone: "Heute bearbeitet",
     difficultList: "Noch üben",
@@ -118,6 +118,13 @@ const translations = {
     rankNames: "Rohling|Geschliffen|Poliert|Juwel|Meisterstein",
     ownedCount: "{count} sicher gelernte Steine",
     rankMeter: "Sicher gelernte Steine bis zum nächsten Rang",
+    rankLadderLabel: "Alle Rangstufen",
+    rankCurrent: "Aktuell",
+    rankReached: "Erreicht",
+    rankLocked: "Gesperrt",
+    rankBeginning: "Start",
+    rankUnlockAtOne: "Ab 1 Stein",
+    rankUnlockAt: "Ab {count} Steinen",
     dailyExpedition: "Tagesziel",
     dailyExpeditionTask: "Erkenne 10 Steine richtig",
     dailyExpeditionProgress: "{done}/10",
@@ -163,6 +170,18 @@ const translations = {
     sensitivityEmpty: "Keine passenden Tabellenzeilen gefunden.",
     sensitivityLoadError: "Die Empfindlichkeitstabelle konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
     sensitivityResults: "{shown} von {total} Einträgen",
+    workshopPdfTitle: "Chemisches Verhalten der Edel- und Schmucksteine",
+    workshopPdfIntro: "Eine separate Werkstatttabelle aus dem bereitgestellten PDF.",
+    workshopPdfSource: "Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A",
+    workshopPdfPages: "PDF mit 3 Seiten; Seitenzahlen sind nicht angegeben.",
+    workshopPdfNote: "Die PDF erklärt ihre Abkürzungen nicht. Originalformulierungen bleiben erhalten; leere Felder und „-“ sind getrennt übernommen. Eine ausdrückliche Legende ist nicht enthalten.",
+    workshopPdfSearch: "Eintrag oder Feldinhalt suchen",
+    workshopPdfLoadError: "Die PDF-Tabelle konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
+    workshopPdfEmpty: "Keine passenden PDF-Einträge gefunden.",
+    sensitivityCleavage: "Spaltbarkeit / Elastizität",
+    sensitivityColorChange: "Farbänderung",
+    sensitivityAcids: "Säuren",
+    sensitivityCementSolvents: "Kittlösemittel",
     dataTools: "Einstellungen & Datensicherung",
     showCollectionProgress: "Sammler-Fortschritt anzeigen",
     exportData: "Daten sichern",
@@ -273,7 +292,7 @@ const translations = {
     homeImageUnavailable: "The specimen image is unavailable right now.",
     next: "Next stone",
     source: "View source",
-    progressTitle: "Your learning",
+    progressTitle: "Stone by stone",
     progressEmpty: "Your progress stays on this device.",
     progressDone: "Practiced today",
     difficultList: "Practice again",
@@ -342,6 +361,13 @@ const translations = {
     rankNames: "Rough|Cut|Polished|Jewel|Master gem",
     ownedCount: "{count} confidently learned stones",
     rankMeter: "Confidently learned stones until the next rank",
+    rankLadderLabel: "All rank levels",
+    rankCurrent: "Current",
+    rankReached: "Reached",
+    rankLocked: "Locked",
+    rankBeginning: "Start",
+    rankUnlockAtOne: "From 1 stone",
+    rankUnlockAt: "From {count} stones",
     dailyExpedition: "Today's goal",
     dailyExpeditionTask: "Recognize 10 stones correctly",
     dailyExpeditionProgress: "{done}/10",
@@ -387,6 +413,18 @@ const translations = {
     sensitivityEmpty: "No matching table rows found.",
     sensitivityLoadError: "The sensitivity table could not be loaded. Reload the page when a connection is available.",
     sensitivityResults: "{shown} of {total} entries",
+    workshopPdfTitle: "Chemical behaviour of precious and ornamental stones",
+    workshopPdfIntro: "A separate workshop table from the provided PDF.",
+    workshopPdfSource: "Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A",
+    workshopPdfPages: "Three-page PDF; page numbers are not provided.",
+    workshopPdfNote: "The PDF does not define its abbreviations. Original wording is preserved; blank cells and “-” are transcribed separately. No explicit legend is provided.",
+    workshopPdfSearch: "Search entries or cell text",
+    workshopPdfLoadError: "The PDF table could not be loaded. Reload the page when a connection is available.",
+    workshopPdfEmpty: "No matching PDF entries found.",
+    sensitivityCleavage: "Cleavage / elasticity",
+    sensitivityColorChange: "Color change",
+    sensitivityAcids: "Acids",
+    sensitivityCementSolvents: "Cement solvents",
     dataTools: "Settings & data backup",
     showCollectionProgress: "Show collector progress",
     exportData: "Back up data",
@@ -542,7 +580,6 @@ const ui = {
   sourceNote: document.querySelector("#source-note"),
   crystalSystemVisual: document.querySelector("#crystal-system-visual"),
   homeConfig: document.querySelector("#home-config"),
-  homeModeLabel: document.querySelector("#home-mode-label"),
   homeDailyBrief: document.querySelector(".home-daily-brief"),
   homeDailyCopy: document.querySelector("#home-daily-copy"),
   homeDailyFill: document.querySelector("#home-daily-fill"),
@@ -596,6 +633,7 @@ const ui = {
   rankName: document.querySelector("#rank-name"),
   ownedCount: document.querySelector("#owned-count"),
   facetTrack: document.querySelector("#facet-track"),
+  rankLadder: document.querySelector("#rank-ladder"),
   dailyExpeditionCopy: document.querySelector("#daily-expedition-copy"),
   dailyExpeditionFill: document.querySelector("#daily-expedition-fill"),
   weeklyExpeditionCopy: document.querySelector("#weekly-expedition-copy"),
@@ -609,6 +647,9 @@ const ui = {
   sensitivitySearch: document.querySelector("#sensitivity-search"),
   sensitivityTableBody: document.querySelector("#sensitivity-table-body"),
   sensitivityStatus: document.querySelector("#sensitivity-status"),
+  workshopSensitivitySearch: document.querySelector("#workshop-sensitivity-search"),
+  workshopSensitivityTableBody: document.querySelector("#workshop-sensitivity-table-body"),
+  workshopSensitivityStatus: document.querySelector("#workshop-sensitivity-status"),
   photoPackStatus: document.querySelector("#photo-pack-status"),
   photoPackProgress: document.querySelector("#photo-pack-progress"),
   downloadPhotoPackButton: document.querySelector("#download-photo-pack-button"),
@@ -672,6 +713,8 @@ let featuredGemId = null;
 const recentImageByGem = new Map();
 const selectedImageByGem = new Map();
 let sensitivityRows = [];
+let workshopSensitivityRows = [];
+let workshopSensitivityColumns = [];
 
 function persist() {
   try {
@@ -966,6 +1009,55 @@ async function loadSensitivityTable() {
   renderSensitivityTable();
 }
 
+function renderWorkshopSensitivityTable(query = "") {
+  const normalizedQuery = normalizeAnswer(query);
+  const visible = workshopSensitivityRows.filter((row) => {
+    if (!normalizedQuery) return true;
+    return normalizeAnswer(`${row.stone} ${Object.values(row.cells || {}).join(" ")}`).includes(normalizedQuery);
+  });
+  ui.workshopSensitivityTableBody.replaceChildren();
+  if (!visible.length) {
+    ui.workshopSensitivityStatus.textContent = translationsFor("workshopPdfEmpty");
+    return;
+  }
+  ui.workshopSensitivityStatus.textContent = translate("sensitivityResults", {
+    shown: visible.length,
+    total: workshopSensitivityRows.length,
+  });
+  for (const row of visible) {
+    const tr = document.createElement("tr");
+    const stone = document.createElement("th");
+    stone.scope = "row";
+    stone.textContent = row.stone;
+    tr.append(stone);
+    for (const column of workshopSensitivityColumns) {
+      const cell = document.createElement("td");
+      cell.textContent = row.cells?.[column] ?? "";
+      tr.append(cell);
+    }
+    ui.workshopSensitivityTableBody.append(tr);
+  }
+}
+
+async function loadWorkshopSensitivityTable() {
+  try {
+    const response = await fetch("./data/workshop-sensitivity-pdf.json");
+    if (!response.ok) throw new Error(`Workshop PDF table request failed (${response.status})`);
+    const data = await response.json();
+    if (!Array.isArray(data.columns) || !Array.isArray(data.rows) || !data.rows.length) {
+      throw new Error("Workshop PDF table is empty or malformed");
+    }
+    workshopSensitivityColumns = data.columns;
+    workshopSensitivityRows = data.rows;
+    renderWorkshopSensitivityTable();
+  } catch (error) {
+    workshopSensitivityRows = [];
+    workshopSensitivityColumns = [];
+    ui.workshopSensitivityStatus.textContent = translationsFor("workshopPdfLoadError");
+    console.error("Could not load workshop PDF sensitivity table:", error);
+  }
+}
+
 function updateHomeSpecimenImageState() {
   const imageLoaded = ui.homeSpecimenImage.complete && ui.homeSpecimenImage.naturalWidth > 0;
   if (imageLoaded) {
@@ -1249,7 +1341,6 @@ function renderHeadings() {
   updateModeDescription();
   keepActiveLearningTabVisible();
   updateLearningTabScrollCue();
-  ui.homeModeLabel.textContent = getModeLabel();
   ui.matchingVariants.hidden = state.mode !== "matching" || roundActive;
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
     const active = button.dataset.matchingVariant === state.matchingVariant;
@@ -1996,6 +2087,40 @@ function renderCollectorProgress() {
     ui.facetTrack.append(facet);
   }
 
+  ui.rankLadder.setAttribute("aria-label", translationsFor("rankLadderLabel"));
+  ui.rankLadder.replaceChildren();
+  for (let index = 0; index < rankNames.length; index += 1) {
+    const rankState = index < rank ? "reached" : index === rank ? "current" : "locked";
+    const stateLabel = translationsFor(`rank${rankState[0].toUpperCase()}${rankState.slice(1)}`);
+    const threshold = RANK_THRESHOLDS[index];
+    const requirement = index === 0
+      ? translationsFor("rankBeginning")
+      : translate(threshold === 1 ? "rankUnlockAtOne" : "rankUnlockAt", { count: threshold });
+    const step = createElement("li", `rank-step is-${rankState}`);
+    step.dataset.state = rankState;
+    step.setAttribute("aria-label", `${rankNames[index]} · ${stateLabel} · ${requirement}`);
+
+    const heading = createElement("span", "rank-step-heading");
+    const marker = createElement("span", "rank-step-marker", rankState === "reached" ? "✓" : rankState === "current" ? "●" : "◇");
+    marker.setAttribute("aria-hidden", "true");
+    heading.append(marker, createElement("strong", "rank-step-name", rankNames[index]));
+    step.append(heading, createElement("span", "rank-step-status", stateLabel));
+    step.append(createElement("span", "rank-step-requirement", requirement));
+
+    const track = createElement("span", "rank-step-track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = createElement("span", "rank-step-fill");
+    const stepProgress = index < rank
+      ? 1
+      : index === rank && nextThreshold > currentThreshold
+        ? Math.max(0, Math.min(1, (ownedCount - currentThreshold) / (nextThreshold - currentThreshold)))
+        : index === rank ? 1 : 0;
+    fill.style.transform = `scaleX(${stepProgress})`;
+    track.append(fill);
+    step.append(track);
+    ui.rankLadder.append(step);
+  }
+
   const owned = new Set(gamification.ownedStones);
   ui.collectorSummary.textContent = translate("collectionSummary", {
     owned: owned.size,
@@ -2534,6 +2659,8 @@ function wireControls() {
     chooseGem();
     renderQuestion();
     renderCollection(ui.collectionSearch.value);
+    renderSensitivityTable(ui.sensitivitySearch.value);
+    renderWorkshopSensitivityTable(ui.workshopSensitivitySearch.value);
     renderProgress();
   });
   ui.themeButton.addEventListener("click", () => {
@@ -2543,6 +2670,7 @@ function wireControls() {
   });
   ui.collectionSearch.addEventListener("input", () => renderCollection(ui.collectionSearch.value));
   ui.sensitivitySearch.addEventListener("input", () => renderSensitivityTable(ui.sensitivitySearch.value));
+  ui.workshopSensitivitySearch.addEventListener("input", () => renderWorkshopSensitivityTable(ui.workshopSensitivitySearch.value));
   ui.downloadPhotoPackButton.addEventListener("click", requestPhotoPackDownload);
   ui.photoVarietyToggle.addEventListener("change", () => {
     if (ui.photoVarietyToggle.checked && photoPackCached !== photoPackTotal) {
@@ -2638,6 +2766,7 @@ async function start() {
     renderCollection();
     renderProgress();
     void loadSensitivityTable();
+    void loadWorkshopSensitivityTable();
     registerOfflineWorker();
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.setInterval(() => {
