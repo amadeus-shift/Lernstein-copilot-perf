@@ -28,7 +28,7 @@ jobs:
         run: |
           node --check app.js
           node --check state.js
-          node -e "for (const file of ['data/gemstones.json', 'data/sensitivity-table.json', 'manifest.webmanifest', 'version.json']) JSON.parse(require('node:fs').readFileSync(file, 'utf8'))"
+          node -e "for (const file of ['data/gemstones.json', 'data/sensitivity-table.json', 'data/workshop-sensitivity-pdf.json', 'manifest.webmanifest', 'version.json']) JSON.parse(require('node:fs').readFileSync(file, 'utf8'))"
           node --test tests/*.test.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

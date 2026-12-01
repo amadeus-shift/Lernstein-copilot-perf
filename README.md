@@ -23,6 +23,7 @@ Die aktuelle App-Version steht in `version.json` und wird in der Kopfzeile angez
 - `data/gemstones.sqlite` ist die SQLite-Quelldatenbank.
 - `data/gemstones.json` ist der statische, von der Web-App offline lesbare Export derselben Einträge.
 - `data/sensitivity-table.json` enthält die vom Nutzer bereitgestellte Werkstatttabelle (Seite 42). Dunkle Markierungen werden neutral wiedergegeben, da die Vorlage ihre Bedeutung nicht erklärt; unleserliche Zellnotizen sind zur Prüfung markiert.
+- `data/workshop-sensitivity-pdf.json` enthält getrennt davon die drei Seiten der PDF „Chemisches Verhalten der Edel- und Schmucksteine“ von Benno Bühlmann / Schule für Gestaltung Zürich (Fasser / Goldschmiede GO 17 A). Die Originalformulierungen, leeren Felder und Bindestriche bleiben erhalten; die PDF enthält keine ausdrückliche Legende.
 - `assets/gems/` enthält lokale Bilder. Dateinamen basieren auf dem deutschen Eintragsnamen.
 - `assets/gems/*-extra-*.jpg|png|webp` enthält 901 zusätzliche, quellenbelegte Galerieaufnahmen. Die JSON-/SQLite-Metadaten behalten Bildcaption und Patrick-Voillot-Quell-URL je Aufnahme; 251 von 281 Steckbriefen haben mindestens eine zusätzliche Aufnahme.
 - Die Zusatzbilder werden nicht automatisch Teil des Basis-Caches. In **Einstellungen** können sie über „Zusatzbilder laden“ einmalig in einen separaten Offline-Cache geladen werden. Danach lässt sich die Bildvariante optional beim Üben aktivieren; eine Wiederholung desselben Fotos unmittelbar nacheinander wird vermieden.

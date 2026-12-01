@@ -1260,6 +1260,7 @@ h1 {
 
 .home-daily-brief .expedition-track {
   max-width: 420px;
+  height: 14px;
 }
 
 .home-map-panel .home-specimen {
@@ -1902,7 +1903,7 @@ h1 {
 }
 
 .progress-track {
-  height: 9px;
+  height: 16px;
   flex: 1;
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -1933,16 +1934,9 @@ h1 {
 
 .collector-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.7fr) 100px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.9fr);
   align-items: center;
   gap: 16px 30px;
-}
-
-.collector-seal-art {
-  width: 100px;
-  height: 100px;
-  justify-self: end;
-  object-fit: contain;
 }
 
 .collector-heading h2 {
@@ -2039,7 +2033,7 @@ h1 {
 }
 
 .facet {
-  height: 8px;
+  height: 12px;
   border: 1px solid var(--rule);
   background: var(--surface);
   clip-path: polygon(20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%, 0 50%);
@@ -2109,7 +2103,7 @@ h1 {
 }
 
 .expedition-track {
-  height: 7px;
+  height: 13px;
   overflow: hidden;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -2123,6 +2117,89 @@ h1 {
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rank-ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 18px);
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule-soft);
+  list-style: none;
+}
+
+.rank-step {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 7px 0 0;
+  border-bottom: 2px solid transparent;
+}
+
+.rank-step.is-current {
+  border-bottom-color: var(--accent);
+}
+
+.rank-step-heading {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.rank-step-marker {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.rank-step.is-current .rank-step-marker,
+.rank-step.is-reached .rank-step-marker {
+  color: var(--accent-strong);
+}
+
+.rank-step-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 720;
+}
+
+.rank-step-status,
+.rank-step-requirement {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.rank-step.is-current .rank-step-status {
+  color: var(--accent-strong);
+  font-weight: 760;
+}
+
+.rank-step-track {
+  height: 11px;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--surface-strong);
+}
+
+.rank-step-fill {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rank-step.is-reached .rank-step-fill {
+  background: var(--accent-strong);
 }
 
 .seal-section {
@@ -2356,6 +2433,73 @@ h1 {
   margin: 10px 0 0;
   color: var(--muted);
   font-size: 12px;
+}
+
+.workshop-pdf-section {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.workshop-pdf-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.workshop-pdf-heading h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.25;
+}
+
+.workshop-pdf-heading p,
+.workshop-pdf-source {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.workshop-pdf-source {
+  margin-top: 10px;
+}
+
+.workshop-pdf-note {
+  margin-top: 12px;
+}
+
+.workshop-sensitivity-table {
+  min-width: 1360px;
+}
+
+.workshop-sensitivity-table th,
+.workshop-sensitivity-table td {
+  min-width: 138px;
+  white-space: pre-line;
+  vertical-align: top;
+}
+
+.workshop-sensitivity-table th:first-child,
+.workshop-sensitivity-table td:first-child {
+  min-width: 190px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.workshop-sensitivity-table th:first-child {
+  z-index: 2;
+  background: var(--surface-strong);
+}
+
+.workshop-sensitivity-table td:first-child {
+  background: var(--surface);
+}
+
+.workshop-pdf-table-wrap:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
 }
 
 .collection-tools {
@@ -2796,11 +2940,6 @@ html[data-theme="dark"] .soft-button.is-retry {
     min-height: 56px;
   }
 
-  .collector-seal-art {
-    width: 76px;
-    height: 76px;
-  }
-
   .topbar {
     flex-wrap: wrap;
     min-height: 70px;
@@ -3095,8 +3234,8 @@ html[data-theme="dark"] .soft-button.is-retry {
     gap: 12px;
   }
 
-  .collector-seal-art {
-    display: none;
+  .rank-ladder {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .expedition-grid {
@@ -3233,6 +3372,10 @@ html[data-theme="dark"] .soft-button.is-retry {
 
   .home-config-controls {
     gap: 12px;
+  }
+
+  .rank-ladder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .round-config > p {
