@@ -46,6 +46,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         <div id="topbar-menu-panel" class="topbar-menu-panel">
           <nav id="topbar-nav" class="topbar-nav" aria-label="Hauptnavigation" data-aria-copy="primaryNavigation">
             <a class="topbar-link" href="#home-config"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
+            <a class="topbar-link" href="#quiz-section" data-mode="timed"><span aria-hidden="true">◴</span><span data-copy="quizTab">Quiz</span></a>
             <a class="topbar-link" href="#collection-section"><span aria-hidden="true">◈</span><span data-copy="collectionTitle">Steinbibliothek</span></a>
             <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
               <span aria-hidden="true">⚒</span><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
@@ -168,7 +169,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               </div>
               <p id="goal-summary" class="goal-summary" aria-live="polite"></p>
             </section>
-            <section class="home-mode-config" aria-labelledby="mode-title">
+            <section id="quiz-section" class="home-mode-config" aria-labelledby="mode-title" tabindex="-1">
               <div class="home-mode-heading">
                 <span class="tabler-icon tabler-icon-route" aria-hidden="true"></span>
                 <h2 id="mode-title" data-copy="modeTitle">Übungsart</h2>
@@ -219,9 +220,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                   <div class="expedition-track"><span id="home-daily-fill"></span></div>
                 </div>
               </div>
-              <button id="open-library-button" class="soft-button library-shortcut" type="button" aria-controls="collection-section">
-                <span data-copy="openLibrary">Steinbibliothek öffnen</span><span aria-hidden="true">↗</span>
-              </button>
             </div>
           </div>
         </section>
@@ -264,9 +262,13 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               </div>
               <div>
                 <span class="round-kicker" data-copy="roundComplete">Runde beendet</span>
-                <h2 id="round-result-title"></h2>
+                <h2 id="round-result-title" tabindex="-1"></h2>
                 <p id="round-result-detail"></p>
               </div>
+              <section id="timed-quiz-review-panel" class="timed-quiz-review-panel" aria-labelledby="timed-quiz-review-title" hidden>
+                <h3 id="timed-quiz-review-title" tabindex="-1" data-copy="timedReviewTitle">Deine Antworten</h3>
+                <ol id="timed-quiz-review" class="timed-quiz-review" tabindex="0"></ol>
+              </section>
               <button id="new-round-button" class="next-button" type="button">
                 <span data-copy="backToGoal">Zurück zum Lernziel</span><span aria-hidden="true">←</span>
               </button>

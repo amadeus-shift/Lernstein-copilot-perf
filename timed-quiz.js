@@ -85,11 +85,23 @@
     return score + (correct ? 1 : 0);
   }
 
+  function createReviewEntry(gem, givenAnswer, correct) {
+    const answered = givenAnswer !== null && givenAnswer !== undefined;
+    return {
+      id: gem.id,
+      image: gem.image,
+      correctName: gem.name,
+      givenAnswer: answered ? String(givenAnswer).trim() : null,
+      status: answered ? (correct ? "correct" : "incorrect") : "unanswered",
+    };
+  }
+
   root.LernsteinTimedQuiz = {
     ROUND_DURATION_MS,
     addPoint,
     availabilityTier,
     createCandidateCycle,
+    createReviewEntry,
     remainingSeconds,
     startCountdown,
     weightedShuffle,

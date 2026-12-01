@@ -11,6 +11,7 @@ const translations = {
     hardnessTab: "Mohs-Härte",
     propertiesTab: "Eigenschaften",
     startTab: "Start",
+    quizTab: "Quiz",
     primaryNavigation: "Hauptnavigation",
     quickControls: "Schnelleinstellungen",
     openNavigation: "Menü öffnen",
@@ -49,6 +50,8 @@ const translations = {
     typeDescription: "Antworte selbst – ohne vorgegebene Auswahl.",
     flashcard: "Karteikarte",
     flashcardDescription: "Rufe die Antwort aus dem Gedächtnis ab, decke sie auf und bewerte dich.",
+    flashcardRevealPrompt: "Karte antippen, um den Namen aufzudecken",
+    flashcardAnswerSide: "Name des Edelsteins",
     choice: "Auswahl",
     choiceDescription: "Wähle die passende Antwort aus mehreren Möglichkeiten.",
     matching: "Zuordnen",
@@ -66,7 +69,15 @@ const translations = {
     tierOccasional: "gelegentlich",
     tierRare: "selten",
     timedResult: "{score} Punkte · {answered} Antworten",
-    openLibrary: "Steinbibliothek öffnen",
+    quizAnswerLabel: "Die Antwort ist:",
+    quizNotQuite: "Nicht ganz.",
+    timedReviewTitle: "Deine Antworten",
+    timedReviewCorrect: "Richtig",
+    timedReviewIncorrect: "Falsch",
+    timedReviewUnanswered: "Nicht beantwortet",
+    timedReviewAttempt: "Deine Antwort: {answer}",
+    timedReviewImageAlt: "Bild von {name}",
+    timedReviewBlankAnswer: "leere Eingabe",
     homeImageLoading: "Steinbild wird geladen …",
     loadingImageProgress: "Steinbild wird geladen",
     loadingDataProgress: "Steinsammlung wird geladen",
@@ -277,6 +288,7 @@ const translations = {
     hardnessTab: "Mohs hardness",
     propertiesTab: "Properties",
     startTab: "Start",
+    quizTab: "Quiz",
     primaryNavigation: "Main navigation",
     quickControls: "Quick controls",
     openNavigation: "Open menu",
@@ -315,6 +327,8 @@ const translations = {
     typeDescription: "Recall the answer yourself without multiple-choice prompts.",
     flashcard: "Flashcard",
     flashcardDescription: "Recall the answer, reveal it, then rate how well you knew it.",
+    flashcardRevealPrompt: "Activate the card to reveal its name",
+    flashcardAnswerSide: "Gemstone name",
     choice: "Choose",
     choiceDescription: "Choose the best answer from several options.",
     matching: "Match",
@@ -332,7 +346,15 @@ const translations = {
     tierOccasional: "occasional",
     tierRare: "rare",
     timedResult: "{score} points · {answered} answers",
-    openLibrary: "Open the stone library",
+    quizAnswerLabel: "The answer is:",
+    quizNotQuite: "Not quite.",
+    timedReviewTitle: "Your answers",
+    timedReviewCorrect: "Correct",
+    timedReviewIncorrect: "Incorrect",
+    timedReviewUnanswered: "Not answered",
+    timedReviewAttempt: "Your answer: {answer}",
+    timedReviewImageAlt: "Image of {name}",
+    timedReviewBlankAnswer: "blank entry",
     homeImageLoading: "Loading the stone image …",
     loadingImageProgress: "Loading gemstone image",
     loadingDataProgress: "Loading gemstone collection",
@@ -662,10 +684,11 @@ const ui = {
   goalGroupLabel: document.querySelector("#goal-group-label"),
   goalSummary: document.querySelector("#goal-summary"),
   roundStart: document.querySelector("#round-start"),
-  openLibraryButton: document.querySelector("#open-library-button"),
   roundResult: document.querySelector("#round-result"),
   roundResultTitle: document.querySelector("#round-result-title"),
   roundResultDetail: document.querySelector("#round-result-detail"),
+  timedQuizReviewPanel: document.querySelector("#timed-quiz-review-panel"),
+  timedQuizReview: document.querySelector("#timed-quiz-review"),
   leaveRoundButton: document.querySelector("#leave-round-button"),
   startRoundButton: document.querySelector("#start-round-button"),
   newRoundButton: document.querySelector("#new-round-button"),
@@ -787,6 +810,7 @@ let roundLength = ROUND_LENGTH;
 let roundQueue = [];
 let timedQuizCycle = null;
 let timedQuizCountdown = null;
+let timedQuizReview = [];
 let roundMasteredStart = 0;
 let roundSealsStart = 0;
 let roundRankStart = 0;
@@ -1633,14 +1657,17 @@ function replayMotion(element, className, duration = 400) {
   window.setTimeout(() => element.classList.remove(className), duration);
 }
 
-function showFeedback(message, kind = "note", answer) {
+function showFeedback(message, kind = "note", answer, answerLabel = message) {
   ui.feedback.hidden = false;
   ui.feedback.className = `feedback is-${kind === "correct" ? "correct" : kind === "incorrect" ? "incorrect" : "note"}`;
   if (answer !== undefined) {
-    ui.feedback.replaceChildren(
-      createElement("span", "feedback-answer-label", message),
+    const feedbackParts = [];
+    if (answerLabel !== message) feedbackParts.push(createElement("span", "feedback-status", message));
+    feedbackParts.push(
+      createElement("span", "feedback-answer-label", answerLabel),
       createElement("strong", "feedback-answer", answer),
     );
+    ui.feedback.replaceChildren(...feedbackParts);
   } else {
     ui.feedback.textContent = message;
   }
@@ -1863,11 +1890,26 @@ function completeAnswer(userAnswer) {
   hasAnswered = true;
   if (state.mode === "choice") markChoiceFeedback(userAnswer, expected);
   countRoundResult(correct);
+  if (state.mode === "timed") {
+    timedQuizReview.push(LernsteinTimedQuiz.createReviewEntry(currentGem, userAnswer, correct));
+  }
   recordResult(currentGem, correct);
   playFeedbackSound(correct ? "correct" : "incorrect");
   vibrateForOutcome(correct ? "correct" : "incorrect");
   if (state.mode === "timed") {
-    nextQuestion();
+    showFeedback(
+      translationsFor(correct ? "correct" : "quizNotQuite"),
+      correct ? "correct" : "incorrect",
+      displayValue(expected),
+      translationsFor("quizAnswerLabel"),
+    );
+    disableCurrentControls();
+    const continueButton = ui.answerArea.querySelector(".answer-form button[type=submit]");
+    if (continueButton) {
+      continueButton.textContent = translationsFor("continueQuestion");
+      continueButton.focus({ preventScroll: true });
+    }
+    renderProgress();
     return;
   }
   const feedbackMessage = correct ? translationsFor("correct") : translationsFor("incorrect");
@@ -1899,7 +1941,8 @@ function markChoiceFeedback(userAnswer, expected) {
 
 function disableCurrentControls() {
   ui.answerArea.querySelectorAll("input, button").forEach((control) => {
-    if (state.mode === "type" && control.matches(".answer-form button[type=submit]")) return;
+    if ((state.mode === "type" || state.mode === "timed")
+      && control.matches(".answer-form button[type=submit]")) return;
     if (control !== ui.next) control.disabled = true;
   });
 }
@@ -1960,12 +2003,71 @@ function renderChoices() {
   ui.answerArea.append(list);
 }
 
+function appendFlashcardRatingActions(wrapper) {
+  const actions = createElement("div", "flashcard-actions");
+  const again = createElement("button", "soft-button is-retry", translationsFor("practiceAgain"));
+  again.type = "button";
+  again.addEventListener("click", () => rateFlashcard(false));
+  const knew = createElement("button", "soft-button is-success", translationsFor("knewIt"));
+  knew.type = "button";
+  knew.addEventListener("click", () => rateFlashcard(true));
+  actions.append(again, knew);
+  wrapper.append(actions);
+  return actions;
+}
+
 function renderFlashcard() {
-  const wrapper = createElement("div", "flashcard-wrap");
-  const card = createElement("button", "flashcard");
+  const isFlipCard = state.mode === "flashcard";
+  const wrapper = createElement("div", `flashcard-wrap${isFlipCard ? " is-flip-card" : ""}`);
+  const card = createElement("button", `flashcard${isFlipCard ? " flashcard-flip" : ""}`);
   card.type = "button";
   card.setAttribute("aria-expanded", String(answerRevealed));
   const imagePath = selectGemImage(currentGem);
+  if (isFlipCard) {
+    card.classList.toggle("is-revealed", answerRevealed);
+    card.setAttribute(
+      "aria-label",
+      answerRevealed
+        ? `${translationsFor("flashcardAnswerSide")}: ${displayValue(expectedForCurrent())}`
+        : translationsFor("flashcardRevealPrompt"),
+    );
+    const front = createElement("span", "flashcard-face flashcard-front");
+    front.setAttribute("aria-hidden", String(answerRevealed));
+    if (imagePath) {
+      const image = createElement("img", "flashcard-specimen");
+      image.src = new URL(`./${imagePath}`, document.baseURI).href;
+      image.alt = "";
+      image.loading = "lazy";
+      front.append(image);
+      trackImageLoading(image, front);
+    }
+    front.append(createElement("span", "flashcard-label", translationsFor("flashcardRevealPrompt")));
+    const back = createElement("span", "flashcard-face flashcard-back");
+    back.setAttribute("aria-hidden", String(!answerRevealed));
+    back.append(
+      createElement("span", "flashcard-label", translationsFor("flashcardAnswerSide")),
+      createElement("strong", "flashcard-value", displayValue(expectedForCurrent())),
+    );
+    card.append(front, back);
+    card.disabled = answerRevealed || hasAnswered;
+    card.addEventListener("click", () => {
+      if (answerRevealed) return;
+      playFeedbackSound("click");
+      answerRevealed = true;
+      card.classList.add("is-revealed");
+      card.setAttribute("aria-expanded", "true");
+      card.setAttribute("aria-label", `${translationsFor("flashcardAnswerSide")}: ${displayValue(expectedForCurrent())}`);
+      card.disabled = true;
+      front.setAttribute("aria-hidden", "true");
+      back.setAttribute("aria-hidden", "false");
+      appendFlashcardRatingActions(wrapper);
+      ui.answerArea.querySelector(".flashcard-actions button")?.focus({ preventScroll: true });
+    });
+    wrapper.append(card);
+    if (answerRevealed) appendFlashcardRatingActions(wrapper);
+    ui.answerArea.append(wrapper);
+    return;
+  }
   if (imagePath) {
     const image = createElement("img", "flashcard-specimen");
     image.src = new URL(`./${imagePath}`, document.baseURI).href;
@@ -1989,15 +2091,7 @@ function renderFlashcard() {
   });
   wrapper.append(card);
   if (answerRevealed) {
-    const actions = createElement("div", "flashcard-actions");
-    const again = createElement("button", "soft-button is-retry", translationsFor("practiceAgain"));
-    again.type = "button";
-    again.addEventListener("click", () => rateFlashcard(false));
-    const knew = createElement("button", "soft-button is-success", translationsFor("knewIt"));
-    knew.type = "button";
-    knew.addEventListener("click", () => rateFlashcard(true));
-    actions.append(again, knew);
-    wrapper.append(actions);
+    const actions = appendFlashcardRatingActions(wrapper);
     if (hasAnswered) actions.querySelectorAll("button").forEach((button) => { button.disabled = true; });
   }
   ui.answerArea.append(wrapper);
@@ -2010,6 +2104,11 @@ function rateFlashcard(correct) {
   recordResult(currentGem, correct);
   playFeedbackSound(correct ? "correct" : "incorrect");
   vibrateForOutcome(correct ? "correct" : "incorrect");
+  if (state.mode === "flashcard") {
+    renderProgress();
+    nextQuestion();
+    return;
+  }
   const message = correct ? translationsFor("correct") : translationsFor("incorrect");
   showFeedback(message, correct ? "correct" : "incorrect", correct ? undefined : displayValue(expectedForCurrent()));
   ui.next.hidden = false;
@@ -2217,6 +2316,7 @@ function getModeLabel() {
 
 function setRoundControlsVisible(active) {
   document.body.classList.toggle("round-active", active);
+  document.body.classList.toggle("round-flashcard", active && state.mode === "flashcard");
   document.body.classList.toggle("round-typed-answer", active && state.mode === "type");
   ui.learningTabsShell.hidden = active;
   if (active) ui.learningAreaSelector.open = false;
@@ -2284,6 +2384,9 @@ function startTimedQuizTimer() {
 
 function showRoundSetup() {
   stopTimedQuizTimer();
+  timedQuizReview = [];
+  ui.timedQuizReview.replaceChildren();
+  ui.timedQuizReviewPanel.hidden = true;
   setTopbarMenuOpen(false);
   document.body.classList.remove("round-active");
   document.body.classList.remove("round-typed-answer");
@@ -2358,6 +2461,9 @@ function startRound() {
   roundFavoriteTarget = state.goal.scope === "favorites" ? new Set(candidates.map((gem) => gem.id)) : new Set();
   roundFavoriteCorrect = new Set();
   roundFavoriteErrors = new Set();
+  timedQuizReview = [];
+  ui.timedQuizReview.replaceChildren();
+  ui.timedQuizReviewPanel.hidden = true;
   roundActive = true;
   roundAnswered = 0;
   roundCorrect = 0;
@@ -2379,9 +2485,48 @@ function startRound() {
   document.querySelector(".workbench").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function renderTimedQuizReview() {
+  const statusLabels = {
+    correct: "timedReviewCorrect",
+    incorrect: "timedReviewIncorrect",
+    unanswered: "timedReviewUnanswered",
+  };
+  ui.timedQuizReview.replaceChildren();
+  timedQuizReview.forEach((entry) => {
+    const item = createElement("li", "timed-quiz-review-item");
+    const correctName = capitalizeName(entry.correctName[state.language]);
+    const image = createElement("img", "timed-quiz-review-image");
+    image.src = new URL(`./${entry.image}`, document.baseURI).href;
+    image.alt = translate("timedReviewImageAlt", { name: correctName });
+    image.loading = "lazy";
+    const copy = createElement("div", "timed-quiz-review-copy");
+    const status = createElement(
+      "span",
+      `timed-quiz-review-status is-${entry.status}`,
+      translationsFor(statusLabels[entry.status]),
+    );
+    const name = createElement("strong", "timed-quiz-review-name", correctName);
+    const attempt = entry.status === "unanswered"
+      ? translationsFor("timedReviewUnanswered")
+      : entry.givenAnswer || translationsFor("timedReviewBlankAnswer");
+    const answer = createElement(
+      "span",
+      "timed-quiz-review-answer",
+      translate("timedReviewAttempt", { answer: attempt }),
+    );
+    copy.append(status, name, answer);
+    item.append(image, copy);
+    ui.timedQuizReview.append(item);
+  });
+  ui.timedQuizReviewPanel.hidden = timedQuizReview.length === 0;
+}
+
 function finishRound() {
   if (!roundActive) return;
   stopTimedQuizTimer();
+  if (state.mode === "timed" && !hasAnswered && currentGem) {
+    timedQuizReview.push(LernsteinTimedQuiz.createReviewEntry(currentGem, null, null));
+  }
   const completionCue = state.mode === "timed" ? "quiz-complete" : "lesson-complete";
   playFeedbackSound(completionCue);
   vibrateForOutcome(completionCue);
@@ -2428,6 +2573,9 @@ function finishRound() {
   ui.roundResultTitle.textContent = state.mode === "timed"
     ? translate("timedResult", { score: roundCorrect, answered: roundAnswered })
     : translate("roundResult", { correct: roundCorrect, total: roundLength });
+  ui.timedQuizReviewPanel.hidden = state.mode !== "timed";
+  if (state.mode === "timed") renderTimedQuizReview();
+  else ui.timedQuizReview.replaceChildren();
   ui.roundResultDetail.textContent = [
     translate("roundResultDetail", { mode: getModeLabel() }),
     loot,
@@ -2447,7 +2595,7 @@ function finishRound() {
   });
   document.body.classList.add("round-result-active");
   replayMotion(ui.roundResult, "is-entering", 620);
-  ui.newRoundButton.focus({ preventScroll: true });
+  (state.mode === "timed" ? ui.roundResultTitle : ui.newRoundButton).focus({ preventScroll: true });
   persist();
 }
 
@@ -3157,6 +3305,7 @@ function wireControls() {
   ui.topbarNav.addEventListener("click", (event) => {
     const link = event.target.closest?.(".topbar-link");
     if (!link) return;
+    if (link.dataset.mode) switchMode(link.dataset.mode);
     syncTopbarCurrentLink(link.hash);
     if (!window.matchMedia("(max-width: 1016px)").matches) return;
     setTopbarMenuOpen(false);
@@ -3257,13 +3406,6 @@ function wireControls() {
     button.addEventListener("pointerenter", () => updateModeDescription(button.dataset.mode));
     button.addEventListener("click", () => {
       switchMode(button.dataset.mode);
-    });
-  });
-  ui.openLibraryButton.addEventListener("click", () => {
-    requestAnimationFrame(() => {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      ui.collectionSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-      ui.collectionSearch.focus({ preventScroll: true });
     });
   });
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
@@ -3430,6 +3572,7 @@ async function start() {
     photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
     updatePhotoPackUI();
     ui.collectionCount.textContent = String(gemstones.length);
+    if (window.location.hash === "#quiz-section") switchMode("timed");
     updateGoalControls();
     showRoundSetup();
     renderCollection();

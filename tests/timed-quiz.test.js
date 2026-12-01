@@ -9,12 +9,14 @@ const {
   addPoint,
   availabilityTier,
   createCandidateCycle,
+  createReviewEntry,
   remainingSeconds,
   startCountdown,
   weightedShuffle,
 } = require("../timed-quiz.js");
 
 const root = path.join(__dirname, "..");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 
 test("the timed quiz deadline counts down from exactly 60 seconds", () => {
   assert.equal(ROUND_DURATION_MS, 60_000);
@@ -71,6 +73,36 @@ test("only correct answers add one point", () => {
   assert.equal(addPoint(4, false), 4);
 });
 
+test("timed quiz review records correct, incorrect, and unanswered attempts", () => {
+  const gem = {
+    id: "gem-001",
+    image: "assets/gems/amethyst.jpg",
+    name: { de: "Amethyst", en: "Amethyst" },
+  };
+
+  assert.deepEqual(createReviewEntry(gem, "  Amethyst  ", true), {
+    id: "gem-001",
+    image: "assets/gems/amethyst.jpg",
+    correctName: gem.name,
+    givenAnswer: "Amethyst",
+    status: "correct",
+  });
+  assert.deepEqual(createReviewEntry(gem, "Achat", false), {
+    id: "gem-001",
+    image: "assets/gems/amethyst.jpg",
+    correctName: gem.name,
+    givenAnswer: "Achat",
+    status: "incorrect",
+  });
+  assert.deepEqual(createReviewEntry(gem, null, null), {
+    id: "gem-001",
+    image: "assets/gems/amethyst.jpg",
+    correctName: gem.name,
+    givenAnswer: null,
+    status: "unanswered",
+  });
+});
+
 test("weighted candidate cycles include every eligible stone once before repeating", () => {
   const candidates = [
     { id: "gem-006", name: { de: "achat" } },
@@ -102,4 +134,24 @@ test("availability weighting is only connected to timed mode", () => {
   assert.match(app, /function showRoundSetup\(\) \{\s*stopTimedQuizTimer\(\)/);
   assert.match(app, /function startTimedQuizTimer\(\) \{\s*stopTimedQuizTimer\(\)/);
   assert.match(app, /if \(state\.mode === "timed"\) startTimedQuizTimer\(\)/);
+});
+
+test("timed answers reveal the canonical name and wait for an intentional continue", () => {
+  const answerFlow = app.slice(app.indexOf("function completeAnswer"), app.indexOf("function markChoiceFeedback"));
+  assert.match(answerFlow, /timedQuizReview\.push\(LernsteinTimedQuiz\.createReviewEntry\(currentGem, userAnswer, correct\)\)/);
+  assert.match(answerFlow, /showFeedback\([\s\S]*?displayValue\(expected\)[\s\S]*?translationsFor\("quizAnswerLabel"\)/);
+  assert.match(answerFlow, /continueButton\.textContent = translationsFor\("continueQuestion"\)/);
+  assert.doesNotMatch(answerFlow, /if \(state\.mode === "timed"\) \{\s*nextQuestion\(\)/);
+});
+
+test("timed quiz results render each image, canonical name, attempt, and timeout omission", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /id="timed-quiz-review-panel"[^>]*aria-labelledby="timed-quiz-review-title" hidden/);
+  assert.match(html, /<ol id="timed-quiz-review" class="timed-quiz-review" tabindex="0"><\/ol>/);
+  const renderer = app.slice(app.indexOf("function renderTimedQuizReview"), app.indexOf("\nfunction finishRound"));
+  assert.match(renderer, /image\.src = new URL\(`\.\/\$\{entry\.image\}`/);
+  assert.match(renderer, /entry\.correctName\[state\.language\]/);
+  assert.match(renderer, /entry\.givenAnswer/);
+  assert.match(app, /state\.mode === "timed" && !hasAnswered && currentGem[\s\S]*?createReviewEntry\(currentGem, null, null\)/);
+  assert.match(app, /if \(state\.mode === "timed"\) renderTimedQuizReview\(\)/);
 });
