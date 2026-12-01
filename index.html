@@ -103,19 +103,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         </div>
       </header>
 
-      <div class="learning-tabs-shell">
-        <details id="learning-area-selector" class="learning-area-selector">
-          <summary id="learning-area-summary" class="learning-area-summary" aria-controls="learning-tabs">
-            <span id="learning-area-summary-icon" class="tab-glyph" aria-hidden="true"></span>
-            <span id="learning-area-summary-label" class="learning-area-summary-label"></span>
-            <svg class="learning-area-chevron" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </summary>
-          <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
-        </details>
-      </div>
-
       <main>
         <section class="study-heading" aria-labelledby="page-title">
           <div>
@@ -128,10 +115,10 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               <span><strong id="streak-value">0</strong><small data-copy="streak">Tage in Folge</small></span>
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
+            <button id="review-start-button" class="stat-item review-stat-button" type="button" disabled aria-label="Fällige Steine wiederholen: 0">
               <span class="stat-symbol" aria-hidden="true">◷</span>
               <span><strong id="due-value">0</strong><small data-copy="due">zur Wiederholung</small></span>
-            </div>
+            </button>
           </div>
         </section>
 
@@ -154,7 +141,21 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           </div>
           <div class="home-config-controls">
             <section class="round-config" aria-labelledby="round-config-title">
-              <h2 id="round-config-title" data-copy="roundTitle">Dein Lernziel</h2>
+              <div class="round-config-heading">
+                <h2 id="round-config-title" data-copy="roundTitle">Dein Lernziel</h2>
+                <div class="learning-tabs-shell">
+                  <details id="learning-area-selector" class="learning-area-selector">
+                    <summary id="learning-area-summary" class="learning-area-summary" aria-controls="learning-tabs">
+                      <span id="learning-area-summary-icon" class="tab-glyph" aria-hidden="true"></span>
+                      <span id="learning-area-summary-label" class="learning-area-summary-label"></span>
+                      <svg class="learning-area-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </summary>
+                    <nav id="learning-tabs" class="learning-tabs" aria-label="Lernbereiche"></nav>
+                  </details>
+                </div>
+              </div>
               <p data-copy="roundDescription">Was möchtest du heute lernen?</p>
               <div class="goal-controls">
                 <label for="goal-scope" data-copy="goalScopeLabel">Welche Steine?</label>
@@ -191,10 +192,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                   <button class="mode-button" data-mode="matching" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h3m8-14h3v14h-3M8 9h8m-8 6h8"/></svg>
                     <span data-copy="matching">Zuordnen</span>
-                  </button>
-                  <button class="mode-button review-mode" data-mode="review" type="button">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
-                    <span data-copy="review">Wiederholen</span>
                   </button>
                   <button class="mode-button" data-mode="timed" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3"/></svg>

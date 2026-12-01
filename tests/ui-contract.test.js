@@ -64,9 +64,31 @@ test("top navigation is a localized keyboard-operable mobile disclosure", () => 
 test("timed quiz has a dedicated top-level link and the crossed-out library shortcut is gone", () => {
   assert.match(html, /href="#quiz-section" data-mode="timed"[^>]*>[\s\S]*data-copy="quizTab"/);
   assert.match(app, /if \(link\.dataset\.mode\) switchMode\(link\.dataset\.mode\)/);
-  assert.match(app, /window\.location\.hash === "#quiz-section"\) switchMode\("timed"\)/);
+  assert.match(app, /if \(startsTimedQuiz\) startRound\(\)/);
+  assert.match(app, /button\.dataset\.mode === "timed"\) \{\s*startRound\(\);[\s\S]*?\.focus/);
+  assert.match(app, /if \(startsTimedQuiz\) \{\s*event\.preventDefault\(\);[\s\S]*?window\.history\.pushState/);
+  assert.match(app, /if \(startsTimedQuiz && roundActive\) \{\s*ui\.answerArea\.querySelector\("input, button:not\(\[disabled\]\)"\)\?\.focus/);
+  assert.match(app, /ui\.startRoundButton\.hidden = state\.mode === "timed"/);
+  assert.match(app, /const startsTimedQuiz = window\.location\.hash === "#quiz-section";\s*if \(startsTimedQuiz\) switchMode\("timed"\)/);
+  assert.match(app, /if \(startsTimedQuiz\) startRound\(\);/);
   assert.doesNotMatch(html, /open-library-button|library-shortcut|data-copy="openLibrary"/);
   assert.doesNotMatch(app, /openLibraryButton/);
+});
+
+test("due-review is a localized start-page action instead of a generic mode", () => {
+  assert.match(html, /<button id="review-start-button" class="stat-item review-stat-button" type="button" disabled aria-label=/);
+  assert.doesNotMatch(html, /<button class="mode-button[^"]*" data-mode="review"/);
+  assert.match(app, /ui\.reviewStartButton\.disabled = dueCount === 0/);
+  assert.match(app, /ui\.reviewStartButton\.setAttribute\("aria-label", translate\("reviewDue", \{ count: dueCount \}\)\)/);
+  assert.match(app, /ui\.reviewStartButton\.addEventListener\("click", \(\) => \{\s*switchMode\("review"\);\s*startRound\(\);/);
+  assert.match(app, /reviewDue: "Fällige Steine wiederholen: \{count\}"/);
+  assert.match(app, /reviewDue: "Review \{count\} due stones"/);
+});
+
+test("the active specimen image scales within its frame without cropping", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.round-active \.gem-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*max-width:\s*calc\(100% - 20px\);[^}]*max-height:\s*min\(460px, calc\(40svh - 20px\)\);[^}]*object-fit:\s*contain;/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.round-active \.gem-image\s*\{\s*max-height:\s*calc\(26svh - 16px\)/);
 });
 
 test("the image-led flip card and immediate self-rating transition are flashcard-only", () => {

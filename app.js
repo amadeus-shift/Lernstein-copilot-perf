@@ -43,6 +43,7 @@ const translations = {
     photoPackCheckingProgress: "{completed} von {total} Zusatzbildern geprüft",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
+    reviewDue: "Fällige Steine wiederholen: {count}",
     specimen: "Stein",
     colorReading: "Farbprobe",
     difficult: "Schwieriger Stein",
@@ -320,6 +321,7 @@ const translations = {
     photoPackCheckingProgress: "{completed} of {total} extra photos checked",
     streak: "day streak",
     due: "ready to review",
+    reviewDue: "Review {count} due stones",
     specimen: "Stone",
     colorReading: "Color sample",
     difficult: "Difficult stone",
@@ -649,6 +651,7 @@ const ui = {
   pageDescription: document.querySelector("#page-description"),
   streak: document.querySelector("#streak-value"),
   due: document.querySelector("#due-value"),
+  reviewStartButton: document.querySelector("#review-start-button"),
   index: document.querySelector("#specimen-index"),
   figure: document.querySelector("#specimen-figure"),
   specimenName: document.querySelector("#specimen-name"),
@@ -1074,6 +1077,7 @@ function updateGoalControls() {
       ? translate("goalSummary", { count: pool.length })
       : translationsFor("goalEmptyGroup");
   ui.startRoundButton.disabled = !pool.length || (state.mode === "matching" && pool.length < 4);
+  ui.startRoundButton.hidden = state.mode === "timed";
   renderHomeSpecimen();
 }
 
@@ -2603,6 +2607,8 @@ function renderDueAndStreak() {
   const now = Date.now();
   const dueCount = Object.values(state.progress).filter((entry) => Number(entry.due) <= now).length;
   ui.due.textContent = String(dueCount);
+  ui.reviewStartButton.disabled = dueCount === 0;
+  ui.reviewStartButton.setAttribute("aria-label", translate("reviewDue", { count: dueCount }));
   const lastDay = state.gamification.fundserie.lastDay;
   const gap = lastDay ? dayGap(lastDay, todayKey()) : Infinity;
   ui.streak.textContent = String(gap <= 1 ? state.gamification.fundserie.days : 0);
@@ -3305,10 +3311,21 @@ function wireControls() {
   ui.topbarNav.addEventListener("click", (event) => {
     const link = event.target.closest?.(".topbar-link");
     if (!link) return;
+    const startsTimedQuiz = link.dataset.mode === "timed";
+    if (startsTimedQuiz) {
+      event.preventDefault();
+      if (window.location.hash !== link.hash) window.history.pushState(null, "", link.hash);
+    }
     if (link.dataset.mode) switchMode(link.dataset.mode);
+    if (startsTimedQuiz) startRound();
     syncTopbarCurrentLink(link.hash);
-    if (!window.matchMedia("(max-width: 1016px)").matches) return;
-    setTopbarMenuOpen(false);
+    const isMobile = window.matchMedia("(max-width: 1016px)").matches;
+    if (isMobile) setTopbarMenuOpen(false);
+    if (startsTimedQuiz && roundActive) {
+      ui.answerArea.querySelector("input, button:not([disabled])")?.focus({ preventScroll: true });
+      return;
+    }
+    if (!isMobile) return;
     document.querySelector(link.hash)?.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", (event) => {
@@ -3406,6 +3423,12 @@ function wireControls() {
     button.addEventListener("pointerenter", () => updateModeDescription(button.dataset.mode));
     button.addEventListener("click", () => {
       switchMode(button.dataset.mode);
+      if (button.dataset.mode === "timed") {
+        startRound();
+        if (roundActive) {
+          ui.answerArea.querySelector("input, button:not([disabled])")?.focus({ preventScroll: true });
+        }
+      }
     });
   });
   ui.matchingVariants.querySelectorAll(".matching-variant").forEach((button) => {
@@ -3419,6 +3442,10 @@ function wireControls() {
     });
   });
   ui.startRoundButton.addEventListener("click", startRound);
+  ui.reviewStartButton.addEventListener("click", () => {
+    switchMode("review");
+    startRound();
+  });
   ui.newRoundButton.addEventListener("click", () => {
     ui.roundResult.hidden = true;
     showRoundSetup();
@@ -3572,9 +3599,11 @@ async function start() {
     photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
     updatePhotoPackUI();
     ui.collectionCount.textContent = String(gemstones.length);
-    if (window.location.hash === "#quiz-section") switchMode("timed");
+    const startsTimedQuiz = window.location.hash === "#quiz-section";
+    if (startsTimedQuiz) switchMode("timed");
     updateGoalControls();
     showRoundSetup();
+    if (startsTimedQuiz) startRound();
     renderCollection();
     renderProgress();
     void loadSensitivityTable();

@@ -18,6 +18,17 @@ test("learning areas are presented in one native expandable selector", () => {
   assert.match(app, /event\.key !== "Escape" \|\| !ui\.learningAreaSelector\.open/);
 });
 
+test("the learning-area selector is aligned with the goal heading and stacks on narrow screens", () => {
+  const configStart = html.indexOf('<section class="round-config"');
+  const modeStart = html.indexOf('<section id="quiz-section"');
+  const config = html.slice(configStart, modeStart);
+
+  assert.equal([...html.matchAll(/id="learning-area-selector"/g)].length, 1);
+  assert.match(config, /<div class="round-config-heading">[\s\S]*<h2 id="round-config-title"[\s\S]*<div class="learning-tabs-shell">[\s\S]*<\/div>\s*<\/div>\s*<p data-copy="roundDescription"/);
+  assert.match(css, /\.round-config-heading\s*\{[^}]*display:\s*flex;[^}]*justify-content:\s*space-between/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.round-config-heading\s*\{\s*flex-direction:\s*column/);
+});
+
 test("the selected area is labelled and options retain keyboard-accessible active state", () => {
   assert.match(app, /ui\.learningAreaSummaryLabel\.textContent = translationsFor\(activeOption\[1\]\)/);
   assert.match(app, /learningAreaPickerLabel/);
