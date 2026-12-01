@@ -94,13 +94,27 @@ test("top status actions are icon-first exclusive panels inside the mobile menu"
   assert.match(css, /\.topbar\.is-menu-open \.topbar-menu-panel/);
 });
 
-test("correct answers use the saved sound preference and supported permission-free vibration", () => {
+test("sound cues honor the saved preference and use supported-only haptics", () => {
   assert.match(html, /id="sound-toggle" type="checkbox" checked/);
   assert.match(html, /data-copy="soundEnabled"/);
-  assert.match(app, /function playSuccessSound\(\)\s*\{\s*if \(!state\.soundEnabled\) return/);
+  assert.match(app, /function playFeedbackSound\(kind\)\s*\{\s*if \(!state\.soundEnabled\) return/);
   assert.match(app, /window\.AudioContext \|\| window\.webkitAudioContext/);
-  assert.match(app, /if \(typeof navigator\.vibrate === "function"\) navigator\.vibrate\(12\)/);
+  assert.match(app, /function vibrateForOutcome\(kind\)\s*\{[\s\S]*typeof navigator\.vibrate !== "function"\) return;[\s\S]*navigator\.vibrate\(pattern\)/);
   assert.match(app, /ui\.soundToggle\.addEventListener\("change"/);
+  assert.match(app, /target\.closest\("button, summary"\)/);
+  assert.match(app, /event\.target instanceof HTMLSelectElement/);
+  assert.match(app, /const completionCue = state\.mode === "timed" \? "quiz-complete" : "lesson-complete";\s*playFeedbackSound\(completionCue\)/);
+  assert.match(app, /playFeedbackSound\(correct \? "correct" : "incorrect"\);\s*vibrateForOutcome\(correct \? "correct" : "incorrect"\)/);
+  assert.match(app, /playFeedbackSound\(completionCue\);\s*vibrateForOutcome\(completionCue\)/);
+  assert.doesNotMatch(app, /playSuccessSound/);
+});
+
+test("correct and incorrect outcomes have perceptible animations with reduced-motion support", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.feedback\.is-correct\s*\{[^}]*animation:\s*correct-feedback 1250ms/s);
+  assert.match(css, /\.feedback\.is-incorrect\s*\{[^}]*animation:\s*incorrect-feedback 820ms/s);
+  assert.match(css, /\.specimen-figure\.is-incorrect\s*\{\s*animation:\s*specimen-incorrect 680ms/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation-duration:\s*0\.01ms\s*!important/);
 });
 
 test("typed answers reuse the check button to continue and keep the lower row compact", () => {
@@ -146,16 +160,30 @@ test("sensitivity tables retain their data without the removed source notes and 
   assert.match(html, /data-copy="workshopTableTitle"/);
 });
 
-test("round mode sticks only the typed answer form and keeps keyboard-aware positioning", () => {
-  assert.match(app, /keyboard-open/);
+test("mobile soft keyboard preserves specimen size and sticks only the answer form", () => {
   assert.match(app, /keyboardInset/);
   assert.match(app, /--keyboard-inset/);
+  assert.doesNotMatch(app, /keyboardOpen|keyboard-open/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.round-active \.answer-form\s*\{[^}]*position:\s*sticky/s);
   assert.doesNotMatch(css, /\.round-active \.next-row\s*\{[^}]*position:\s*sticky/s);
   assert.doesNotMatch(css, /\.round-active \.specimen-side\s*\{[^}]*position:\s*sticky/s);
   assert.match(app, /form\.append\(input, submit\)/);
-  assert.match(css, /body\.keyboard-open/);
+  assert.doesNotMatch(css, /body\.keyboard-open/);
+  const specimenRules = [
+    ...css.matchAll(/\.round-active \.(?:specimen-figure|gem-image)\s*\{[^}]*\}/g),
+  ].map(([rule]) => rule).join("\n");
+  assert.match(specimenRules, /\d+svh/);
+  assert.doesNotMatch(specimenRules, /\d+d?vh\b/);
+});
+
+test("incorrect answer feedback separates the solution as prominent semantic text", () => {
+  assert.match(app, /createElement\("strong", "feedback-answer", answer\)/);
+  assert.match(app, /correct \? undefined : displayValue\(expected\)/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.feedback-answer\s*\{[^}]*font-size:\s*clamp\(/s);
+  assert.match(css, /\.feedback-answer\s*\{[^}]*font-weight:\s*800/s);
+  assert.match(css, /\.feedback-answer\s*\{[^}]*overflow-wrap:\s*anywhere/s);
 });
 
 test("the color sample is hidden only while a learning round is active", () => {

@@ -3,7 +3,7 @@
 (function exposeLernsteinState(root) {
   const VERSION = 4;
   const categories = ["names", "hardness", "properties"];
-  const modes = ["type", "flashcard", "choice", "matching", "review"];
+  const modes = ["type", "flashcard", "choice", "matching", "review", "timed"];
   const properties = [
     "chemical_formula", "color", "other_colors", "streak", "luster", "cleavage",
     "density", "fracture", "transparency", "refractive_index", "crystal_system",
@@ -56,6 +56,7 @@
     if (!["light", "dark"].includes(state.theme)) state.theme = defaults.theme;
     if (!categories.includes(state.category)) state.category = defaults.category;
     if (!modes.includes(state.mode)) state.mode = defaults.mode;
+    if (state.mode === "timed") state.category = "names";
     if (!["image", "language"].includes(state.matchingVariant)) state.matchingVariant = defaults.matchingVariant;
     state.soundEnabled = saved.soundEnabled === undefined ? defaults.soundEnabled : saved.soundEnabled === true;
     state.photoVarietyEnabled = state.photoVarietyEnabled === true;

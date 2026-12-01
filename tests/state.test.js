@@ -38,6 +38,12 @@ test("keeps optional photo variety disabled unless explicitly enabled", () => {
   assert.equal(invalid.photoVarietyEnabled, false);
 });
 
+test("restores the new timed quiz mode", () => {
+  const restored = normalizeState({ mode: "timed", category: "hardness" });
+  assert.equal(restored.mode, "timed");
+  assert.equal(restored.category, "names");
+});
+
 test("persists the enabled-by-default answer sound preference", () => {
   const enabledByDefault = freshState();
   const disabled = normalizeState({ soundEnabled: false });

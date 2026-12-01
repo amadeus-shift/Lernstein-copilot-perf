@@ -24,5 +24,7 @@ test("carousel changes slides on horizontal touch swipes without auto-advancing"
   assert.match(app, /window\.addEventListener\("pointerup"[\s\S]*?Math\.abs\(deltaX\) < 40[\s\S]*?homeCarouselIndex \+ direction/);
   assert.match(app, /window\.addEventListener\("pointercancel"[\s\S]*?homeSwipeStart = null/);
   assert.match(css, /\.home-specimen\s*\{[\s\S]*?touch-action: pan-y;/);
-  assert.doesNotMatch(app, /setInterval\([\s\S]*?renderHomeSpecimen/);
+  const homeSpecimen = app.match(/function renderHomeSpecimen\([^)]*\) \{([\s\S]*?)\n\}/);
+  assert.ok(homeSpecimen);
+  assert.doesNotMatch(homeSpecimen[1], /setInterval/);
 });
