@@ -38,6 +38,18 @@ test("keeps optional photo variety disabled unless explicitly enabled", () => {
   assert.equal(invalid.photoVarietyEnabled, false);
 });
 
+test("persists the enabled-by-default answer sound preference", () => {
+  const enabledByDefault = freshState();
+  const disabled = normalizeState({ soundEnabled: false });
+  const invalid = normalizeState({ soundEnabled: "yes" });
+  const restored = parseBackup(JSON.stringify(createBackup(disabled)));
+
+  assert.equal(enabledByDefault.soundEnabled, true);
+  assert.equal(disabled.soundEnabled, false);
+  assert.equal(invalid.soundEnabled, false);
+  assert.equal(restored.soundEnabled, false);
+});
+
 test("migrates Glanz rewards to mastery-based collection progress", () => {
   const previous = freshState();
   previous.schemaVersion = 2;

@@ -19,6 +19,7 @@
       mode: "type",
       property: "hardness",
       matchingVariant: "image",
+      soundEnabled: true,
       photoVarietyEnabled: false,
       progress: {},
       markedStones: [],
@@ -56,6 +57,7 @@
     if (!categories.includes(state.category)) state.category = defaults.category;
     if (!modes.includes(state.mode)) state.mode = defaults.mode;
     if (!["image", "language"].includes(state.matchingVariant)) state.matchingVariant = defaults.matchingVariant;
+    state.soundEnabled = saved.soundEnabled === undefined ? defaults.soundEnabled : saved.soundEnabled === true;
     state.photoVarietyEnabled = state.photoVarietyEnabled === true;
     if (!properties.includes(state.property)) state.property = defaults.property;
     state.progress = objectOrEmpty(state.progress);

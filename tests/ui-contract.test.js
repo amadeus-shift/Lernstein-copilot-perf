@@ -40,7 +40,7 @@ test("mobile feedback keeps heart favorites, start navigation, and collapsed tab
 });
 
 test("top navigation is a localized keyboard-operable mobile disclosure", () => {
-  assert.match(html, /id="topbar-menu-button"[^>]*aria-controls="topbar-nav"[^>]*aria-expanded="false"/);
+  assert.match(html, /id="topbar-menu-button"[^>]*aria-controls="topbar-menu-panel"[^>]*aria-expanded="false"/);
   assert.match(html, /id="topbar-nav"[^>]*data-aria-copy="primaryNavigation"/);
   for (const id of ["home-config", "collection-section", "sensitivity-section", "settings-section"]) {
     assert.match(html, new RegExp(`id="${id}"[^>]*tabindex="-1"`));
@@ -53,8 +53,47 @@ test("top navigation is a localized keyboard-operable mobile disclosure", () => 
   assert.match(app, /closeNavigation: "Close menu"/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /@media \(max-width: 1400px\)\s*\{\s*\.topbar\s*\{/);
-  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.topbar\.is-menu-open \.topbar-nav/);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.topbar\.is-menu-open \.topbar-menu-panel/);
   assert.match(css, /\.topbar-link\[aria-current="location"\]/);
+});
+
+test("top status actions are icon-first exclusive panels inside the mobile menu", () => {
+  assert.match(html, /id="topbar-menu-panel" class="topbar-menu-panel"[\s\S]*?class="topbar-tools"/);
+  assert.match(html, /id="offline-status"[^>]*aria-controls="offline-panel"/);
+  assert.match(html, /id="update-panel-trigger"[^>]*aria-controls="update-panel"/);
+  assert.match(html, /id="install-panel-trigger"[^>]*aria-controls="install-panel"/);
+  assert.doesNotMatch(html, /library-count|281 Steckbriefe aus der Enzyklopädie/);
+  assert.doesNotMatch(app, /sourceCount/);
+  assert.match(app, /function closeTopbarPanels\(\)/);
+  assert.match(app, /function setTopbarPanelOpen\(panel, open\)\s*\{\s*if \(open\) closeTopbarPanels\(\)/);
+  assert.match(app, /ui\.topbarMenuPanel\.contains\(event\.target\)/);
+  assert.match(app, /lastPointerType = event\.pointerType/);
+  assert.match(app, /lastPointerType === "touch" \|\| !canHover \? !isOpen : true/);
+  assert.match(app, /lastPointerType !== "touch" && window\.matchMedia/);
+  assert.match(app, /panel\.addEventListener\("pointerenter"/);
+  assert.match(app, /event\.key !== "Escape"/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.topbar-panel\.is-open \.topbar-popover/);
+  assert.match(css, /\.topbar\.is-menu-open \.topbar-menu-panel/);
+});
+
+test("correct answers use the saved sound preference and supported permission-free vibration", () => {
+  assert.match(html, /id="sound-toggle" type="checkbox" checked/);
+  assert.match(html, /data-copy="soundEnabled"/);
+  assert.match(app, /function playSuccessSound\(\)\s*\{\s*if \(!state\.soundEnabled\) return/);
+  assert.match(app, /window\.AudioContext \|\| window\.webkitAudioContext/);
+  assert.match(app, /if \(typeof navigator\.vibrate === "function"\) navigator\.vibrate\(12\)/);
+  assert.match(app, /ui\.soundToggle\.addEventListener\("change"/);
+});
+
+test("typed answers reuse the check button to continue and keep the lower row compact", () => {
+  assert.match(app, /form\.addEventListener\("submit", \(event\) => \{\s*event\.preventDefault\(\);\s*if \(hasAnswered\) \{\s*nextQuestion\(\)/);
+  assert.match(app, /ui\.next\.hidden = state\.mode === "type"/);
+  assert.match(app, /continueButton\.textContent = translationsFor\("continueQuestion"\)/);
+  assert.match(app, /ui\.answerArea\.querySelector\("input, button:not\(\[disabled\]\)"\)\?\.focus/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.round-active\.round-typed-answer \.answer-area\s*\{[^}]*flex:\s*0 0 auto/s);
+  assert.match(css, /\.round-active\.round-typed-answer \.next-row\s*\{[^}]*margin:\s*12px 0 0/s);
 });
 
 test("sensitivity table headers stick and desktop hover highlights whole rows", () => {

@@ -12,8 +12,11 @@ const translations = {
     propertiesTab: "Eigenschaften",
     startTab: "Start",
     primaryNavigation: "Hauptnavigation",
+    quickControls: "Schnelleinstellungen",
     openNavigation: "Menü öffnen",
     closeNavigation: "Menü schließen",
+    retryOfflineImages: "Offline-Bilder laden",
+    soundEnabled: "Rückmeldeton bei richtiger Antwort",
     pageTitle: "Finde deinen nächsten Fund.",
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     modeTitle: "Übungsart",
@@ -64,6 +67,7 @@ const translations = {
     importProgress: "Sicherung wird geladen",
     homeImageUnavailable: "Steinbild gerade nicht verfügbar.",
     next: "Nächster Stein",
+    continueQuestion: "Weiter",
     source: "Quelle ansehen",
     progressTitle: "Stein um Stein",
     progressEmpty: "Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
@@ -127,7 +131,6 @@ const translations = {
     loadError: "Die lokale Steinsammlung konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
     storageError: "Der Browser kann Lernfortschritte nicht speichern.",
     savedLocal: "Fortschritt lokal gespeichert",
-    sourceCount: "{count} Steckbriefe aus der Enzyklopädie",
     noSearchResults: "Keine passenden Steine gefunden.",
     searchResults: "{shown} von {total} Steinen",
     myCollection: "Meine Sammlung",
@@ -264,8 +267,11 @@ const translations = {
     propertiesTab: "Properties",
     startTab: "Start",
     primaryNavigation: "Main navigation",
+    quickControls: "Quick controls",
     openNavigation: "Open menu",
     closeNavigation: "Close menu",
+    retryOfflineImages: "Load offline images",
+    soundEnabled: "Sound after correct answers",
     pageTitle: "Find your next discovery.",
     pageDescription: "Choose your learning goal and start a round at your own pace.",
     modeTitle: "Practice format",
@@ -316,6 +322,7 @@ const translations = {
     importProgress: "Loading backup",
     homeImageUnavailable: "The stone image is unavailable right now.",
     next: "Next stone",
+    continueQuestion: "Continue",
     source: "View source",
     progressTitle: "Stone by stone",
     progressEmpty: "Your progress stays on this device.",
@@ -379,7 +386,6 @@ const translations = {
     loadError: "The local gemstone collection could not be loaded. Reload when a connection is available.",
     storageError: "This browser cannot save learning progress.",
     savedLocal: "Progress saved locally",
-    sourceCount: "{count} encyclopedia profiles",
     noSearchResults: "No matching gemstones found.",
     searchResults: "{shown} of {total} stones",
     myCollection: "My collection",
@@ -571,10 +577,17 @@ const translationsFor = (key) => translations[state.language][key] || key;
 const ui = {
   topbar: document.querySelector(".topbar"),
   topbarMenuButton: document.querySelector("#topbar-menu-button"),
+  topbarMenuPanel: document.querySelector("#topbar-menu-panel"),
   topbarNav: document.querySelector("#topbar-nav"),
-  libraryCount: document.querySelector("#library-count"),
+  topbarPanels: [...document.querySelectorAll(".topbar-panel")],
   offlineButton: document.querySelector("#offline-status"),
   offlineLabel: document.querySelector("#offline-label"),
+  offlinePanelCopy: document.querySelector("#offline-panel-copy"),
+  offlineRetryButton: document.querySelector("#offline-retry-button"),
+  updateControl: document.querySelector(".update-control"),
+  updatePanelTrigger: document.querySelector("#update-panel-trigger"),
+  installControl: document.querySelector("#install-control"),
+  installPanelTrigger: document.querySelector("#install-panel-trigger"),
   installButton: document.querySelector("#install-button"),
   installDialog: document.querySelector("#install-dialog"),
   installDialogCopy: document.querySelector("#install-dialog-copy"),
@@ -668,6 +681,7 @@ const ui = {
   weeklyExpeditionFill: document.querySelector("#weekly-expedition-fill"),
   sealList: document.querySelector("#seal-list"),
   gamificationToggle: document.querySelector("#gamification-toggle"),
+  soundToggle: document.querySelector("#sound-toggle"),
   exportButton: document.querySelector("#export-button"),
   importFile: document.querySelector("#import-file"),
   resetButton: document.querySelector("#reset-button"),
@@ -698,6 +712,8 @@ let updateProgressTotal = 0;
 let updateFeedbackKey = "";
 let appVersion = "1.0.0";
 let hasActiveServiceWorker = false;
+let successAudioContext = null;
+let lastPointerType = "keyboard";
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   if (saved) {
@@ -784,7 +800,23 @@ function setTopbarMenuOpen(open, { restoreFocus = false } = {}) {
   ui.topbar.classList.toggle("is-menu-open", isOpen);
   ui.topbarMenuButton.setAttribute("aria-expanded", String(isOpen));
   ui.topbarMenuButton.setAttribute("aria-label", translationsFor(isOpen ? "closeNavigation" : "openNavigation"));
+  closeTopbarPanels();
   if (restoreFocus) ui.topbarMenuButton.focus();
+}
+
+function closeTopbarPanels() {
+  ui.topbarPanels.forEach((panel) => {
+    panel.classList.remove("is-open");
+    panel.querySelector("[aria-controls]")?.setAttribute("aria-expanded", "false");
+    panel.querySelector(".topbar-popover")?.setAttribute("aria-hidden", "true");
+  });
+}
+
+function setTopbarPanelOpen(panel, open) {
+  if (open) closeTopbarPanels();
+  panel.classList.toggle("is-open", open);
+  panel.querySelector("[aria-controls]")?.setAttribute("aria-expanded", String(open));
+  panel.querySelector(".topbar-popover")?.setAttribute("aria-hidden", String(!open));
 }
 
 function syncTopbarCurrentLink(hash = window.location.hash || "#home-config") {
@@ -814,12 +846,16 @@ function applyLanguage() {
   ui.checkUpdatesButton.querySelector(".update-label").textContent = translationsFor(updateReady ? "reloadApp" : "checkUpdates");
   ui.checkUpdatesButton.querySelector(".update-short").textContent = translationsFor(updateReady ? "reloadAppShort" : "updateShort");
   ui.checkUpdatesButton.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
+  ui.updatePanelTrigger.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
   if (updateFeedbackKey) ui.updateFeedback.textContent = translationsFor(updateFeedbackKey);
   ui.appVersion.textContent = `v${appVersion}`;
   ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
   ui.languageButton.textContent = state.language === "de" ? "EN" : "DE";
   ui.languageButton.setAttribute("aria-label", state.language === "de" ? "Switch to English" : "Zu Deutsch wechseln");
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
+  ui.installPanelTrigger.setAttribute("aria-label", translationsFor("install"));
+  ui.soundToggle.checked = state.soundEnabled;
+  refreshOfflineStatusCopy();
   ui.installDialogCopy.textContent = /Firefox\//i.test(navigator.userAgent)
     ? translationsFor("installFirefoxHint")
     : translationsFor("installOtherHint");
@@ -1655,6 +1691,34 @@ function updateCollectionSeals() {
   if (FOUNDATION_STONE_IDS.every((id) => owned.has(id))) addSeal("twenty");
 }
 
+function playSuccessSound() {
+  if (!state.soundEnabled) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  try {
+    successAudioContext ||= new AudioContext();
+    if (successAudioContext.state === "suspended") {
+      void successAudioContext.resume().catch((error) => console.warn("Could not resume answer sound:", error));
+    }
+    const start = successAudioContext.currentTime;
+    for (const [frequency, offset] of [[660, 0], [880, 0.11]]) {
+      const oscillator = successAudioContext.createOscillator();
+      const volume = successAudioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, start + offset);
+      volume.gain.setValueAtTime(0.0001, start + offset);
+      volume.gain.exponentialRampToValueAtTime(0.045, start + offset + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.18);
+      oscillator.connect(volume);
+      volume.connect(successAudioContext.destination);
+      oscillator.start(start + offset);
+      oscillator.stop(start + offset + 0.19);
+    }
+  } catch (error) {
+    console.warn("Could not play answer sound:", error);
+  }
+}
+
 function recordCorrectRecognition(gem, entry) {
   const gamification = state.gamification;
   refreshExpeditionWindows();
@@ -1678,6 +1742,7 @@ function recordCorrectRecognition(gem, entry) {
     ui.rankName.classList.remove("is-new-rank");
     requestAnimationFrame(() => ui.rankName.classList.add("is-new-rank"));
   }
+  playSuccessSound();
   if (typeof navigator.vibrate === "function") navigator.vibrate(12);
 }
 
@@ -1728,8 +1793,17 @@ function completeAnswer(userAnswer) {
     correct ? translationsFor("correct") : `${translationsFor("incorrect")} ${displayValue(expected)}`,
     correct ? "correct" : "incorrect",
   );
-  ui.next.hidden = false;
+  ui.next.hidden = state.mode === "type";
   disableCurrentControls();
+  if (state.mode === "type") {
+    const continueButton = ui.answerArea.querySelector(".answer-form button[type=submit]");
+    if (continueButton) {
+      continueButton.textContent = translationsFor("continueQuestion");
+      continueButton.focus({ preventScroll: true });
+    }
+  } else {
+    ui.next.focus({ preventScroll: true });
+  }
   renderProgress();
 }
 
@@ -1746,6 +1820,7 @@ function markChoiceFeedback(userAnswer, expected) {
 
 function disableCurrentControls() {
   ui.answerArea.querySelectorAll("input, button").forEach((control) => {
+    if (state.mode === "type" && control.matches(".answer-form button[type=submit]")) return;
     if (control !== ui.next) control.disabled = true;
   });
 }
@@ -1768,6 +1843,10 @@ function renderTypedAnswer() {
   form.append(input, submit);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (hasAnswered) {
+      nextQuestion();
+      return;
+    }
     completeAnswer(input.value);
   });
   ui.answerArea.append(form);
@@ -1855,6 +1934,7 @@ function rateFlashcard(correct) {
   showFeedback(message, correct ? "correct" : "incorrect");
   ui.next.hidden = false;
   renderAnswerArea();
+  ui.next.focus({ preventScroll: true });
   renderProgress();
 }
 
@@ -1967,6 +2047,7 @@ function selectMatch(side, gemId) {
       countRoundResult(true);
       showFeedback(translationsFor("allMatched"), "correct");
       ui.next.hidden = false;
+      ui.next.focus({ preventScroll: true });
     }
     renderAnswerArea();
     return;
@@ -2029,6 +2110,7 @@ function nextQuestion() {
   chooseGem();
   sessionNumber = roundAnswered + 1;
   renderQuestion();
+  ui.answerArea.querySelector("input, button:not([disabled])")?.focus({ preventScroll: true });
   replayMotion(document.querySelector(".specimen-side"), "is-entering", 380);
   replayMotion(document.querySelector(".exercise-side"), "is-entering", 440);
 }
@@ -2046,6 +2128,7 @@ function getModeLabel() {
 
 function setRoundControlsVisible(active) {
   document.body.classList.toggle("round-active", active);
+  document.body.classList.toggle("round-typed-answer", active && state.mode === "type");
   ui.learningTabs.hidden = active;
   document.querySelector(".study-heading").hidden = active;
   document.querySelector(".progress-section").hidden = active;
@@ -2071,6 +2154,7 @@ function setRoundControlsVisible(active) {
 function showRoundSetup() {
   setTopbarMenuOpen(false);
   document.body.classList.remove("round-active");
+  document.body.classList.remove("round-typed-answer");
   document.body.classList.remove("round-result-active");
   ui.learningTabs.hidden = false;
   document.querySelector(".topbar").hidden = false;
@@ -2209,6 +2293,7 @@ function finishRound() {
   });
   document.body.classList.add("round-result-active");
   replayMotion(ui.roundResult, "is-entering", 620);
+  ui.newRoundButton.focus({ preventScroll: true });
   persist();
 }
 
@@ -2527,6 +2612,25 @@ function switchMode(mode) {
   renderQuestion();
 }
 
+function refreshOfflineStatusCopy() {
+  const message = offlineStatusKind === "ready"
+    ? translationsFor("offlineReady")
+    : offlineStatusKind === "partial"
+      ? translate("offlinePartial", { count: offlineMissingCount })
+      : offlineStatusKind === "error"
+        ? translationsFor("offlineError")
+        : offlineStatusKind === "online"
+          ? translationsFor("online")
+          : offlineStatusKind === "offline"
+            ? translationsFor("offline")
+            : translationsFor("offlineChecking");
+  const hint = offlineStatusKind === "partial" ? translationsFor("offlineRetry") : message;
+  ui.offlineLabel.textContent = message;
+  ui.offlinePanelCopy.textContent = message;
+  ui.offlineButton.title = hint;
+  ui.offlineButton.setAttribute("aria-label", message);
+}
+
 function setOfflineStatus(kind, detail) {
   offlineStatusKind = kind;
   ui.offlineProgress.hidden = kind !== "checking";
@@ -2536,29 +2640,10 @@ function setOfflineStatus(kind, detail) {
   }
   if (kind === "partial" && Number.isFinite(Number(detail))) offlineMissingCount = Number(detail);
   ui.offlineButton.classList.remove("is-ready", "is-error");
-  if (kind === "ready") {
-    ui.offlineButton.classList.add("is-ready");
-    ui.offlineLabel.textContent = translationsFor("offlineReady");
-    ui.offlineButton.title = translationsFor("offlineReady");
-  } else if (kind === "partial") {
-    ui.offlineButton.classList.add("is-error");
-    ui.offlineLabel.textContent = translate("offlinePartial", { count: offlineMissingCount });
-    ui.offlineButton.title = translationsFor("offlineRetry");
-  } else if (kind === "error") {
-    ui.offlineButton.classList.add("is-error");
-    ui.offlineLabel.textContent = translationsFor("offlineError");
-    ui.offlineButton.title = translationsFor("offlineError");
-  } else if (kind === "online") {
-    ui.offlineLabel.textContent = translationsFor("online");
-    ui.offlineButton.title = translationsFor("online");
-  } else if (kind === "offline") {
-    ui.offlineLabel.textContent = translationsFor("offline");
-    ui.offlineButton.title = translationsFor("offline");
-  } else {
-    ui.offlineLabel.textContent = translationsFor("offlineChecking");
-    ui.offlineButton.title = translationsFor("offlineChecking");
-  }
-  ui.offlineButton.setAttribute("aria-label", ui.offlineLabel.textContent);
+  if (kind === "ready") ui.offlineButton.classList.add("is-ready");
+  if (kind === "partial" || kind === "error") ui.offlineButton.classList.add("is-error");
+  ui.offlineRetryButton.hidden = !["partial", "error"].includes(kind);
+  refreshOfflineStatusCopy();
 }
 
 function updatePhotoPackUI(kind = "status") {
@@ -2785,6 +2870,7 @@ function showUpdateFeedback(key) {
   updateFeedbackKey = key;
   ui.updateFeedback.textContent = translate(key);
   ui.updateFeedback.hidden = false;
+  setTopbarPanelOpen(ui.updateControl, true);
 }
 
 function setUpdateProgress(completed, total) {
@@ -2845,6 +2931,7 @@ function markUpdateReady() {
   ui.checkUpdatesButton.querySelector(".update-label").textContent = translate("reloadApp");
   ui.checkUpdatesButton.querySelector(".update-short").textContent = translate("reloadAppShort");
   ui.checkUpdatesButton.setAttribute("aria-label", translate("reloadApp"));
+  ui.updatePanelTrigger.setAttribute("aria-label", translate("reloadApp"));
   ui.checkUpdatesButton.disabled = false;
   showUpdateFeedback("updateReady");
 }
@@ -2938,15 +3025,58 @@ function wireControls() {
     document.querySelector(link.hash)?.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || ui.topbarMenuButton.getAttribute("aria-expanded") !== "true") return;
+    if (event.key === "Tab") lastPointerType = "keyboard";
+    if (event.key !== "Escape") return;
+    const openPanel = ui.topbarPanels.find((panel) => panel.classList.contains("is-open"));
+    if (openPanel) {
+      event.preventDefault();
+      const trigger = openPanel.querySelector("[aria-controls]");
+      trigger?.focus({ preventScroll: true });
+      closeTopbarPanels();
+      return;
+    }
+    if (ui.topbarMenuButton.getAttribute("aria-expanded") !== "true") return;
     event.preventDefault();
     setTopbarMenuOpen(false, { restoreFocus: true });
+  });
+  document.addEventListener("pointerdown", (event) => {
+    lastPointerType = event.pointerType;
+  }, true);
+  ui.topbarPanels.forEach((panel) => {
+    const trigger = panel.querySelector("[aria-controls]");
+    panel.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") setTopbarPanelOpen(panel, true);
+    });
+    panel.addEventListener("pointerleave", () => {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        && !panel.contains(document.activeElement)) {
+        setTopbarPanelOpen(panel, false);
+      }
+    });
+    panel.addEventListener("focusin", () => {
+      if (lastPointerType !== "touch" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        setTopbarPanelOpen(panel, true);
+      }
+    });
+    panel.addEventListener("focusout", (event) => {
+      if (panel.contains(event.relatedTarget)) return;
+      if (!panel.matches(":hover")) setTopbarPanelOpen(panel, false);
+    });
+    trigger?.addEventListener("click", () => {
+      const isOpen = panel.classList.contains("is-open");
+      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      setTopbarPanelOpen(panel, lastPointerType === "touch" || !canHover ? !isOpen : true);
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (ui.topbarPanels.some((panel) => panel.contains(event.target))) return;
+    closeTopbarPanels();
   });
   document.addEventListener("click", (event) => {
     if (!window.matchMedia("(max-width: 760px)").matches
       || ui.topbarMenuButton.getAttribute("aria-expanded") !== "true"
       || ui.topbarMenuButton.contains(event.target)
-      || ui.topbarNav.contains(event.target)) return;
+      || ui.topbarMenuPanel.contains(event.target)) return;
     setTopbarMenuOpen(false);
   });
   window.addEventListener("hashchange", () => {
@@ -3071,6 +3201,10 @@ function wireControls() {
     state.gamification.enabled = ui.gamificationToggle.checked;
     persist();
   });
+  ui.soundToggle.addEventListener("change", () => {
+    state.soundEnabled = ui.soundToggle.checked;
+    persist();
+  });
   ui.exportButton.addEventListener("click", exportData);
   ui.importFile.addEventListener("change", () => {
     const file = ui.importFile.files?.[0];
@@ -3085,7 +3219,7 @@ function wireControls() {
     }
     checkForUpdates();
   });
-  ui.offlineButton.addEventListener("click", () => {
+  ui.offlineRetryButton.addEventListener("click", () => {
     if (!offlineWorker) {
       setOfflineStatus("error");
       return;
@@ -3103,22 +3237,23 @@ function wireControls() {
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches
     || window.navigator.standalone === true;
   if (!isStandalone && (isFirefox || /Safari\//i.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg\//i.test(navigator.userAgent))) {
-    ui.installButton.hidden = false;
+    ui.installControl.hidden = false;
   }
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
-    ui.installButton.hidden = false;
+    ui.installControl.hidden = false;
   });
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
-    ui.installButton.hidden = true;
+    ui.installControl.hidden = true;
+    closeTopbarPanels();
   });
   ui.installButton.addEventListener("click", async () => {
     if (deferredInstallPrompt) {
       await deferredInstallPrompt.prompt();
       deferredInstallPrompt = null;
-      ui.installButton.hidden = true;
+      ui.installControl.hidden = true;
       return;
     }
     ui.installDialogCopy.textContent = isFirefox
@@ -3148,7 +3283,6 @@ async function start() {
     ui.appLoadingProgress.hidden = true;
     photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
     updatePhotoPackUI();
-    ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
     ui.collectionCount.textContent = String(gemstones.length);
     updateGoalControls();
     showRoundSetup();

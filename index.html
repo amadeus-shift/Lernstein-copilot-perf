@@ -40,42 +40,65 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           <img class="brand-mark" src="./assets/icon.png" alt="">
           <span class="brand-name">Lernstein</span>
         </a>
-        <button id="topbar-menu-button" class="topbar-menu-button" type="button" aria-controls="topbar-nav" aria-expanded="false" aria-label="Menü öffnen">
+        <button id="topbar-menu-button" class="topbar-menu-button" type="button" aria-controls="topbar-menu-panel" aria-expanded="false" aria-label="Menü öffnen">
           <span class="topbar-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
-        <nav id="topbar-nav" class="topbar-nav" aria-label="Hauptnavigation" data-aria-copy="primaryNavigation">
-          <a class="topbar-link" href="#home-config"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
-          <a class="topbar-link" href="#collection-section"><span aria-hidden="true">◈</span><span data-copy="collectionTitle">Steinbibliothek</span></a>
-          <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
-            <span aria-hidden="true">⚒</span><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
-            <span class="topbar-link-short" data-copy="sensitivityNavShort">Werkstatt</span>
-          </a>
-          <a class="topbar-link" href="#settings-section"><span aria-hidden="true">⚙</span><span data-copy="settingsTitle">Einstellungen</span></a>
-        </nav>
-        <div class="topbar-tools">
-          <span id="library-count" class="library-count"></span>
-          <button id="offline-status" class="offline-status" type="button" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="offline-label">Offline-Daten werden geprüft …</span>
-            <progress id="offline-progress" class="loading-progress offline-progress" max="1" data-aria-copy="offlineProgress" hidden></progress>
-          </button>
-          <span id="app-version" class="app-version" aria-label="App-Version">v1.3.7</span>
-          <div class="update-control">
-            <button id="check-updates-button" class="tool-button update-button" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
-              <span class="update-label" data-copy="checkUpdates">Auf Aktualisierungen prüfen</span>
-              <span class="update-short" aria-hidden="true">Update</span>
+        <div id="topbar-menu-panel" class="topbar-menu-panel">
+          <nav id="topbar-nav" class="topbar-nav" aria-label="Hauptnavigation" data-aria-copy="primaryNavigation">
+            <a class="topbar-link" href="#home-config"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
+            <a class="topbar-link" href="#collection-section"><span aria-hidden="true">◈</span><span data-copy="collectionTitle">Steinbibliothek</span></a>
+            <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
+              <span aria-hidden="true">⚒</span><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
+              <span class="topbar-link-short" data-copy="sensitivityNavShort">Werkstatt</span>
+            </a>
+            <a class="topbar-link" href="#settings-section"><span aria-hidden="true">⚙</span><span data-copy="settingsTitle">Einstellungen</span></a>
+          </nav>
+          <div class="topbar-tools" role="group" data-aria-copy="quickControls" aria-label="Schnelleinstellungen">
+            <div class="topbar-panel offline-control">
+              <button id="offline-status" class="tool-button offline-status" type="button" aria-expanded="false" aria-controls="offline-panel" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4zM4 14h16v5H4zM7 7.5h.01M7 16.5h.01"/></svg>
+                <span id="offline-label" class="sr-only">Offline-Daten werden geprüft …</span>
+              </button>
+              <div id="offline-panel" class="topbar-popover" aria-hidden="true">
+                <div class="topbar-popover-content">
+                  <p id="offline-panel-copy" class="topbar-panel-copy">Offline-Daten werden geprüft …</p>
+                  <progress id="offline-progress" class="loading-progress offline-progress" max="1" data-aria-copy="offlineProgress" hidden></progress>
+                  <button id="offline-retry-button" class="topbar-panel-action" type="button" data-copy="retryOfflineImages">Offline-Bilder laden</button>
+                </div>
+              </div>
+            </div>
+            <div class="topbar-panel update-control">
+              <button id="update-panel-trigger" class="tool-button topbar-panel-trigger" type="button" aria-expanded="false" aria-controls="update-panel" data-aria-copy="checkUpdates">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
+              </button>
+              <div id="update-panel" class="topbar-popover" aria-hidden="true">
+                <div class="topbar-popover-content">
+                  <button id="check-updates-button" class="topbar-panel-action" type="button">
+                    <span class="update-label" data-copy="checkUpdates">Auf Aktualisierungen prüfen</span>
+                    <span class="update-short" aria-hidden="true">Update</span>
+                  </button>
+                  <span id="update-feedback" class="update-feedback" role="status" hidden></span>
+                  <progress id="update-progress" class="loading-progress update-progress" max="1" data-aria-copy="updateProgress" hidden></progress>
+                </div>
+              </div>
+            </div>
+            <div id="install-control" class="topbar-panel install-control" hidden>
+              <button id="install-panel-trigger" class="tool-button topbar-panel-trigger" type="button" aria-expanded="false" aria-controls="install-panel" data-aria-copy="install">
+                <span aria-hidden="true">↓</span>
+              </button>
+              <div id="install-panel" class="topbar-popover" aria-hidden="true">
+                <div class="topbar-popover-content">
+                  <span id="app-version" class="app-version" aria-label="App-Version">v1.3.7</span>
+                  <button id="install-button" class="topbar-panel-action" type="button" data-copy="install">Installieren</button>
+                </div>
+              </div>
+            </div>
+            <button id="language-button" class="tool-button language-button" type="button" aria-label="Switch language">EN</button>
+            <button id="theme-button" class="tool-button theme-button" type="button" aria-label="Dunkelmodus aktivieren">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8 8 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z"/></svg>
             </button>
-            <span id="update-feedback" class="update-feedback" role="status" hidden></span>
-            <progress id="update-progress" class="loading-progress update-progress" max="1" data-aria-copy="updateProgress" hidden></progress>
           </div>
-          <button id="install-button" class="tool-button install-button" type="button" hidden>
-            <span aria-hidden="true">↓</span><span data-copy="install">Installieren</span>
-          </button>
-          <button id="language-button" class="tool-button language-button" type="button" aria-label="Switch language">EN</button>
-          <button id="theme-button" class="tool-button theme-button" type="button" aria-label="Dunkelmodus aktivieren">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8 8 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z"/></svg>
-          </button>
         </div>
       </header>
 
@@ -397,6 +420,10 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         <section id="settings-section" class="data-tools" aria-labelledby="settings-title" tabindex="-1">
           <h2 id="settings-title" data-copy="settingsTitle">Einstellungen</h2>
           <div class="data-tools-content">
+            <label class="toggle-row">
+              <input id="sound-toggle" type="checkbox" checked>
+              <span data-copy="soundEnabled">Rückmeldeton bei richtiger Antwort</span>
+            </label>
             <label class="toggle-row">
               <input id="gamification-toggle" type="checkbox" checked>
               <span data-copy="showCollectionProgress">Sammler-Fortschritt auf der Startseite anzeigen</span>
