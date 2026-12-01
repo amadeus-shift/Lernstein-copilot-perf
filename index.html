@@ -1,16 +1,16 @@
 <!doctype html>
 <!--
 THESIS: Mineral learning is a field expedition guided by a precise evidence bench, not a generic quiz card.
-OWN-WORLD: Mineral-paper surfaces, measured teal controls, map contours, and gemstone hues reserved for sourced facts; local Tabler line icons keep utility symbols consistent.
+OWN-WORLD: Warm mineral-paper surfaces, umber ink, restrained copper controls, and gemstone hues reserved for sourced facts; local Tabler line icons keep utility symbols consistent.
 STORY: Choose a bounded learning goal, inspect the complete specimen, answer, review clear feedback, then continue or leave without losing progress.
-FIRST VIEWPORT: The home specimen sits in a framed mount over the expedition map, beside goal controls and the start action. In every round, the uncropped specimen stays above the question; sticky actions remain in the mobile thumb zone.
-FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce72d) joined to the Mineral Study Station's evidence-first workbench.
+FIRST VIEWPORT: The home specimen sits in a framed mount over a subtle animated warm mineral atmosphere, beside goal controls and the start action. In every round, the uncropped specimen stays above the question; stable reserved actions remain in the mobile thumb zone.
+FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's evidence-first workbench.
 -->
 <html lang="de">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#edf3ef">
+    <meta name="theme-color" content="#f5efe5">
     <meta name="description" content="Lerne Edelsteine und ihre Eigenschaften mit Lernstein — zweisprachig, kostenlos und offline.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -39,6 +39,11 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
           <img class="brand-mark" src="./assets/icon.png" alt="">
           <span class="brand-name">Lernstein</span>
         </a>
+        <nav class="topbar-nav" aria-label="App-Bereiche">
+          <a class="topbar-link" href="#collection-section" data-copy="collectionTitle">Steinbibliothek</a>
+          <a class="topbar-link" href="#sensitivity-section" data-copy="sensitivityTitle">Werkstatt-Tabelle</a>
+          <a class="topbar-link" href="#settings-section" data-copy="settingsTitle">Einstellungen</a>
+        </nav>
         <div class="topbar-tools">
           <span id="library-count" class="library-count"></span>
           <button id="offline-status" class="offline-status" type="button" aria-live="polite">
@@ -79,7 +84,7 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
 
         <section id="home-config" class="home-config" aria-label="Lernziel und Übungsart">
           <div class="home-map-panel">
-            <img class="home-landscape-art" src="./assets/mineral-learning-landscape.svg" alt="" aria-hidden="true">
+            <div class="home-ambient" aria-hidden="true"></div>
             <figure id="home-specimen" class="home-specimen">
               <img id="home-specimen-image" src="./assets/gems/achat.jpg" alt="Achat" loading="eager" fetchpriority="high">
               <span id="home-specimen-image-status" class="home-specimen-image-status" role="status" hidden></span>
@@ -87,6 +92,9 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
                 <span data-copy="homeSpecimenLabel">Ein Stein aus deinem Lernpfad</span>
                 <strong id="home-specimen-name"></strong>
                 <small id="home-specimen-family"></small>
+                <button id="next-featured-stone" class="featured-next-button" type="button">
+                  <span data-copy="anotherSpecimen">Anderen Stein ansehen</span><span aria-hidden="true">→</span>
+                </button>
               </figcaption>
             </figure>
           </div>
@@ -107,13 +115,11 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
               </div>
               <p id="goal-summary" class="goal-summary" aria-live="polite"></p>
             </section>
-            <details class="home-mode-config">
-              <summary class="home-mode-summary">
+            <section class="home-mode-config" aria-labelledby="mode-title">
+              <div class="home-mode-heading">
                 <span class="tabler-icon tabler-icon-route" aria-hidden="true"></span>
-                <span data-copy="modeTitle">Übungsart</span>
-                <strong id="home-mode-label">Eintippen</strong>
-                <span class="home-mode-chevron" aria-hidden="true"></span>
-              </summary>
+                <h2 id="mode-title" data-copy="modeTitle">Übungsart</h2>
+              </div>
               <div class="mode-config-content">
                 <div class="mode-picker" role="group" aria-label="Übungsart">
                   <button class="mode-button is-active" data-mode="type" type="button">
@@ -143,16 +149,16 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
                   <button class="matching-variant" data-matching-variant="language" type="button" data-copy="matchingLanguage">Deutsch + Englisch</button>
                 </div>
               </div>
-            </details>
+            </section>
             <div id="round-start" class="round-start">
               <button id="start-round-button" class="next-button" type="button">
                 <span data-copy="startRound">Runde starten</span><span aria-hidden="true">→</span>
               </button>
               <div class="home-daily-brief">
-                <img class="daily-trail-art" src="./assets/mineral-expedition-route.svg" alt="" aria-hidden="true">
                 <div class="home-daily-copy-wrap">
-                  <span class="reading-label"><span aria-hidden="true">✦</span><span data-copy="dailyExpedition">Tagesziel</span></span>
+                  <span class="reading-label"><span aria-hidden="true">✦</span><span data-copy="learningPathToday">Dein Lernpfad heute</span></span>
                   <p id="home-daily-copy"></p>
+                  <span class="learning-path-steps" data-copy="learningPathSteps">Üben · festigen · wiedererkennen</span>
                   <div class="expedition-track"><span id="home-daily-fill"></span></div>
                 </div>
               </div>
@@ -220,7 +226,7 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
             </div>
 
             <div id="answer-area" class="answer-area" aria-live="polite" aria-atomic="true"></div>
-            <div id="feedback" class="feedback" role="status" hidden></div>
+            <div class="feedback-slot"><div id="feedback" class="feedback" role="status" hidden></div></div>
             <div class="next-row">
               <button id="leave-round-button" class="round-back-button" type="button" hidden>
                 <span aria-hidden="true">←</span><span data-copy="leaveRound">Runde verlassen</span>
@@ -235,8 +241,7 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
           </section>
         </div>
 
-        <details class="more-details">
-          <summary><span aria-hidden="true">◇</span><span data-copy="moreDetails">Sammlung &amp; mehr</span></summary>
+        <div class="more-details">
           <div class="more-details-content">
             <div class="study-stats" aria-label="Dein Lernfortschritt">
               <div class="stat-item">
@@ -295,31 +300,82 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
             </div>
           </div>
           <div class="seal-section">
-            <h3 data-copy="sealsTitle">Siegel &amp; Schätze</h3>
+            <h3 data-copy="sealsTitle">Auszeichnungen</h3>
             <div id="seal-list" class="seal-list"></div>
           </div>
         </section>
 
-        <details id="collection-section" class="collection-section">
-          <summary>
-            <span data-copy="collectionTitle">Steinbibliothek</span>
+        <section id="collection-section" class="collection-section" aria-labelledby="collection-title">
+          <div class="collection-heading">
+            <h2 id="collection-title" data-copy="collectionTitle">Steinbibliothek</h2>
             <span id="collection-count" class="collection-count"></span>
-          </summary>
+          </div>
           <div class="collection-tools">
             <label class="sr-only" for="collection-search" data-copy="searchLabel">Steine durchsuchen</label>
             <input id="collection-search" type="search" data-placeholder="searchPlaceholder" placeholder="Name, Farbe oder Fundort suchen">
             <span id="collection-status" class="collection-status"></span>
           </div>
           <div id="collection-list" class="collection-list"></div>
-        </details>
+        </section>
 
-        <details class="data-tools">
-          <summary data-copy="dataTools">Einstellungen &amp; Datensicherung</summary>
+        <section id="sensitivity-section" class="sensitivity-section" aria-labelledby="sensitivity-title">
+          <div class="sensitivity-heading">
+            <div>
+              <h2 id="sensitivity-title" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</h2>
+              <p data-copy="sensitivityIntro">Empfindlichkeitsangaben aus der bereitgestellten Tabelle, Seite 42.</p>
+            </div>
+            <span class="source-page" data-copy="sensitivitySource">Vom Nutzer bereitgestellte Tabelle · Seite 42</span>
+          </div>
+          <div class="sensitivity-legend" data-aria-copy="sensitivityLegend" aria-label="Legende der Tabelle">
+            <span><span class="sensitivity-mark is-marked" aria-hidden="true"></span><span data-copy="sensitivityMarked">In der Vorlage markiert</span></span>
+            <span><span class="sensitivity-mark" aria-hidden="true"></span><span data-copy="sensitivityClear">Nicht markiert</span></span>
+          </div>
+          <p class="sensitivity-notice" data-copy="sensitivityNotice">Die Markierungen werden neutral dargestellt. Die Bedeutung der dunklen Kennzeichnung konnte nicht aus der Vorlage bestätigt werden.</p>
+          <label class="sensitivity-search-label" for="sensitivity-search">
+            <span data-copy="searchLabel">Steine durchsuchen</span>
+            <input id="sensitivity-search" type="search" data-placeholder="sensitivitySearchPlaceholder" placeholder="Stein oder Seitenangabe suchen">
+          </label>
+          <div class="sensitivity-table-wrap">
+            <table class="sensitivity-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-copy="sensitivityStone">Stein</th>
+                  <th scope="col" data-copy="sensitivityPage">Seiten</th>
+                  <th scope="col" data-copy="sensitivityAcid">Säure</th>
+                  <th scope="col" data-copy="sensitivityLye">Lauge</th>
+                  <th scope="col" data-copy="sensitivityHeat">Hitze</th>
+                  <th scope="col" data-copy="sensitivityUltrasound">Ultraschall</th>
+                  <th scope="col" data-copy="sensitivityImpact">Druck/Schlag</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivity-table-body"></tbody>
+            </table>
+          </div>
+          <p id="sensitivity-status" class="sensitivity-status" role="status"></p>
+        </section>
+
+        <section id="settings-section" class="data-tools" aria-labelledby="settings-title">
+          <h2 id="settings-title" data-copy="settingsTitle">Einstellungen</h2>
           <div class="data-tools-content">
             <label class="toggle-row">
               <input id="gamification-toggle" type="checkbox" checked>
               <span data-copy="showCollectionProgress">Sammler-Fortschritt auf der Startseite anzeigen</span>
             </label>
+            <div class="image-pack-settings">
+              <div class="image-pack-copy">
+                <h3 data-copy="photoPackTitle">Zusatzbilder für Edelsteine</h3>
+                <p data-copy="photoPackDescription">Lade weitere Aufnahmen einmalig herunter. Danach sind sie auch offline verfügbar.</p>
+                <p id="photo-pack-status" class="photo-pack-status" role="status" aria-live="polite"></p>
+                <progress id="photo-pack-progress" max="1" value="0" hidden></progress>
+              </div>
+              <div class="image-pack-actions">
+                <button id="download-photo-pack-button" class="soft-button" type="button" data-copy="downloadPhotoPack">Zusatzbilder laden</button>
+                <label class="toggle-row photo-variety-toggle">
+                  <input id="photo-variety-toggle" type="checkbox" disabled>
+                  <span data-copy="usePhotoVariety">Zusatzbilder beim Üben verwenden</span>
+                </label>
+              </div>
+            </div>
             <div class="backup-actions">
               <button id="export-button" class="soft-button" type="button" data-copy="exportData">Daten sichern</button>
               <label class="soft-button import-button" for="import-file" data-copy="restoreData">Sicherung wiederherstellen</label>
@@ -328,13 +384,13 @@ FORM: User-pinned Mineral Field Atlas synthesis—guide-map staging (seed 0ffce7
             </div>
             <p id="data-feedback" role="status" class="data-feedback" hidden></p>
           </div>
-        </details>
+        </section>
           </div>
           <footer class="app-footer">
             <p><span data-copy="attribution">Edelstein-Steckbriefe und Bilder:</span> <a href="https://www.patrickvoillot.com/de/enzyklopaedie/" target="_blank" rel="noreferrer">Patrick Voillot – Enzyklopädie</a></p>
             <p data-copy="offlineNote">Lernfortschritt wird nur auf diesem Gerät gespeichert.</p>
           </footer>
-        </details>
+        </div>
       </main>
     </div>
     <script src="./state.js" defer></script>

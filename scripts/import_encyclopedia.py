@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +91,68 @@ class ParagraphParser(HTMLParser):
             self.in_paragraph = False
 
 
+class GalleryParser(HTMLParser):
+    """Collect captioned photographs from the profile body, not site chrome."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str, str, str | None]] = []
+        self.entry_depth = 0
+        self.images: list[dict[str, str]] = []
+        self.seen: set[str] = set()
+
+    def handle_starttag(self, tag: str, raw_attrs: list[tuple[str, str | None]]) -> None:
+        attrs = dict(raw_attrs)
+        classes = attrs.get("class") or ""
+        if "entry-content" in classes.split():
+            self.entry_depth += 1
+        if tag == "img" and self.entry_depth:
+            self._add_image(attrs)
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.stack.append((tag, classes, attrs.get("href")))
+
+    def handle_endtag(self, tag: str) -> None:
+        for index in range(len(self.stack) - 1, -1, -1):
+            stack_tag, classes, _href = self.stack[index]
+            if stack_tag != tag:
+                continue
+            removed = self.stack[index:]
+            self.stack = self.stack[:index]
+            self.entry_depth -= sum("entry-content" in item_classes.split() for _item_tag, item_classes, _item_href in removed)
+            self.entry_depth = max(0, self.entry_depth)
+            return
+
+    def _add_image(self, attrs: dict[str, str | None]) -> None:
+        alt = (attrs.get("alt") or "").strip()
+        classes = set((attrs.get("class") or "").split())
+        if not alt or "wp-post-image" in classes:
+            return
+
+        candidates: list[tuple[int, str]] = []
+        for item in (attrs.get("srcset") or "").split(","):
+            pieces = item.strip().split()
+            if not pieces:
+                continue
+            width = re.search(r"(\d+)w$", pieces[1]) if len(pieces) > 1 else None
+            candidates.append((int(width.group(1)) if width else 0, pieces[0]))
+        if attrs.get("src"):
+            candidates.append((0, attrs["src"] or ""))
+        if not candidates:
+            return
+
+        anchor = next((href for tag, _classes, href in reversed(self.stack) if tag == "a" and href), None)
+        source = anchor if anchor and "wp-content/uploads/" in anchor else max(candidates)[1]
+        parsed = urlparse(source)
+        if parsed.scheme not in {"http", "https"} or "wp-content/uploads/" not in parsed.path:
+            return
+        if Path(parsed.path).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+            return
+        if "zoom-in" in parsed.path.lower() or source in self.seen:
+            return
+        self.seen.add(source)
+        self.images.append({"source": source, "caption": alt})
+
+
 def request_bytes(url: str, allow_error_page: bool = False) -> bytes:
     headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
@@ -155,6 +218,50 @@ def parse_properties(page: bytes, language: str) -> dict[str, str | None]:
     return properties
 
 
+def parse_gallery(page: bytes) -> list[dict[str, str]]:
+    html = page.decode("utf-8", errors="replace")
+    body = html
+
+    images: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for match in re.finditer(r'<img\b[^>]*>', body, re.IGNORECASE):
+        tag = match.group(0)
+        if "wp-post-image" in (re.search(r'\bclass=["\']([^"\']*)', tag, re.IGNORECASE).group(1) if re.search(r'\bclass=["\']([^"\']*)', tag, re.IGNORECASE) else ""):
+            continue
+        alt_match = re.search(r'\balt=["\']([^"\']*)', tag, re.IGNORECASE)
+        caption = (alt_match.group(1) if alt_match else "").strip()
+        srcset_match = re.search(r'\bsrcset=["\']([^"\']*)', tag, re.IGNORECASE)
+        candidates: list[tuple[int, str]] = []
+        if srcset_match:
+            for item in srcset_match.group(1).split(","):
+                pieces = item.strip().split()
+                if not pieces:
+                    continue
+                width_match = re.search(r"(\d+)w$", pieces[1]) if len(pieces) > 1 else None
+                candidates.append((int(width_match.group(1)) if width_match else 0, pieces[0]))
+        src_match = re.search(r'\bsrc=["\']([^"\']+)', tag, re.IGNORECASE)
+        if src_match:
+            candidates.append((0, src_match.group(1)))
+        if not candidates:
+            continue
+        source = max(candidates)[1]
+        parsed = urlparse(source)
+        if (
+            not caption
+            or parsed.scheme not in {"http", "https"}
+            or "wp-content/uploads/" not in parsed.path
+            or Path(parsed.path).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}
+            or "zoom-in" in parsed.path.lower()
+            or "logo" in parsed.path.lower()
+            or re.search(r"-\d+x\d+\.", parsed.path)
+            or source in seen
+        ):
+            continue
+        seen.add(source)
+        images.append({"source": source, "caption": caption})
+    return images
+
+
 def slugify(name: str) -> str:
     value = unicodedata.normalize("NFKD", name.casefold())
     value = "".join(c for c in value if not unicodedata.combining(c))
@@ -176,26 +283,36 @@ def load_source_lists() -> tuple[list[dict], list[dict]]:
     return german, english
 
 
-def fetch_detail(stone: dict, language: str) -> dict[str, str | None]:
+def fetch_detail(stone: dict, language: str) -> dict[str, object]:
     url = SITE + stone["u"]
     try:
-        return parse_properties(request_bytes(url, allow_error_page=True), language)
+        page = request_bytes(url, allow_error_page=True)
+        details = parse_properties(page, language)
+        if language == "de":
+            details["_gallery"] = parse_gallery(page)
+        return details
     except RuntimeError as error:
         print(f"Profile detail unavailable for {stone['n']} ({language}): {error}", file=sys.stderr, flush=True)
-        return {field: None for field in FIELDS}
+        details = {field: None for field in FIELDS}
+        details["_gallery"] = []
+        return details
 
 
-def download_image(stone: dict, filename: str) -> bool:
-    destination = ROOT / "assets" / "gems" / filename
+def download_image_url(url: str, relative_path: str) -> bool:
+    destination = ROOT / relative_path
     if destination.exists() and destination.stat().st_size:
         return True
     try:
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(request_bytes(f"{CDN}/gems/{stone['i']}"))
+        destination.write_bytes(request_bytes(url))
         return True
     except (RuntimeError, OSError) as error:
-        print(f"Image unavailable for {stone['n']}: {error}", file=sys.stderr)
+        print(f"Image unavailable ({url}): {error}", file=sys.stderr)
         return False
+
+
+def download_primary_image(stone: dict, relative_path: str) -> bool:
+    return download_image_url(f"{CDN}/gems/{stone['i']}", relative_path)
 
 
 def import_data() -> None:
@@ -208,7 +325,7 @@ def import_data() -> None:
         for language, stones in (("de", german), ("en", english)):
             for stone in stones:
                 detail_jobs[executor.submit(fetch_detail, stone, language)] = (language, stone["ix"])
-        detail_results: dict[tuple[str, int], dict[str, str | None]] = {}
+        detail_results: dict[tuple[str, int], dict[str, object]] = {}
         for future in concurrent.futures.as_completed(detail_jobs):
             language, index = detail_jobs[future]
             detail_results[(language, index)] = future.result()
@@ -216,16 +333,25 @@ def import_data() -> None:
                 print(f"Read {len(detail_results)}/562 localized gemstone entries", flush=True)
 
     for de, en in zip(german, english):
+        slug = slugify(de["n"])
+        if slug in used_slugs:
+            slug = f"{slug}-{de['ix'] + 1}"
+        used_slugs.add(slug)
         if not de.get("i"):
             image = None
         else:
-            slug = slugify(de["n"])
-            if slug in used_slugs:
-                slug = f"{slug}-{de['ix'] + 1}"
-            used_slugs.add(slug)
             extension = Path(de["i"]).suffix.lower() or ".jpg"
             image = f"assets/gems/{slug}{extension}"
 
+        gallery = [
+            {
+                "path": None,
+                "caption": photo["caption"],
+                "source": photo["source"],
+                "available": False,
+            }
+            for photo in detail_results[("de", de["ix"])].get("_gallery", [])
+        ]
         properties = {
             field: {
                 "de": detail_results[("de", de["ix"])].get(field),
@@ -241,6 +367,7 @@ def import_data() -> None:
                 "properties": properties,
                 "locations": {"de": de.get("p", []), "en": en.get("p", [])},
                 "image": image,
+                "gallery": gallery,
                 "source": {
                     "de": SITE + de["u"],
                     "en": SITE + en["u"],
@@ -250,16 +377,29 @@ def import_data() -> None:
         )
 
     image_jobs = {}
+    gallery_jobs = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
         for stone, record in zip(german, records):
             if record["image"]:
-                filename = Path(record["image"]).name
-                image_jobs[executor.submit(download_image, stone, filename)] = record["name"]["de"]
+                image_jobs[executor.submit(download_primary_image, stone, record["image"])] = record["name"]["de"]
+            slug = Path(record["image"]).stem if record["image"] else slugify(record["name"]["de"])
+            for index, photo in enumerate(record["gallery"], start=1):
+                extension = Path(urlparse(photo["source"]).path).suffix.lower()
+                relative_path = f"assets/gems/{slug}-extra-{index:02d}{extension}"
+                photo["path"] = relative_path
+                gallery_jobs[executor.submit(download_image_url, photo["source"], relative_path)] = photo
         missing_images = [
             image_jobs[future]
             for future in concurrent.futures.as_completed(image_jobs)
             if not future.result()
         ]
+        missing_gallery = 0
+        for future in concurrent.futures.as_completed(gallery_jobs):
+            photo = gallery_jobs[future]
+            photo["available"] = future.result()
+            if not photo["available"]:
+                photo["path"] = None
+                missing_gallery += 1
 
     data_directory = ROOT / "data"
     data_directory.mkdir(parents=True, exist_ok=True)
@@ -282,17 +422,18 @@ def import_data() -> None:
                 image_path TEXT,
                 source_de TEXT NOT NULL,
                 source_en TEXT NOT NULL,
-                source_image TEXT
+                source_image TEXT,
+                gallery_json TEXT NOT NULL
             );
             CREATE INDEX gemstones_name_de ON gemstones(name_de);
             CREATE INDEX gemstones_name_en ON gemstones(name_en);
-            PRAGMA user_version = 1;
+            PRAGMA user_version = 2;
             """
         )
         for index, record in enumerate(records):
             connection.execute(
                 """
-                INSERT INTO gemstones VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO gemstones VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     record["id"],
@@ -308,6 +449,7 @@ def import_data() -> None:
                     record["source"]["de"],
                     record["source"]["en"],
                     record["source"]["image"],
+                    json.dumps(record["gallery"], ensure_ascii=False),
                 ),
             )
 
@@ -319,11 +461,17 @@ def import_data() -> None:
     }
     print(f"Imported {len(records)} stones into SQLite and {json_path.relative_to(ROOT)}", flush=True)
     print(f"Downloaded {len(image_jobs) - len(missing_images)}/{len(image_jobs)} local images", flush=True)
+    print(
+        "Additional photo coverage: "
+        f"{sum(bool(record['gallery']) for record in records)}/{len(records)} profiles; "
+        f"{len(gallery_jobs) - missing_gallery}/{len(gallery_jobs)} photos downloaded; "
+        f"{missing_gallery} unavailable (kept in metadata without a local path).",
+        flush=True,
+    )
     print("German source field coverage:", json.dumps(coverage, ensure_ascii=False), flush=True)
     print("Formation: no dedicated formation field is provided by the source; values remain unknown.", flush=True)
     if missing_images:
         print(f"Missing images ({len(missing_images)}): {', '.join(missing_images)}", file=sys.stderr)
-        raise SystemExit(1)
 
 
 if __name__ == "__main__":

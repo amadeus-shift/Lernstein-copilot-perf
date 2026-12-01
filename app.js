@@ -14,6 +14,21 @@ const translations = {
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     modeTitle: "Übungsart",
     homeSpecimenLabel: "Dein nächster Fund",
+    anotherSpecimen: "Anderen Stein ansehen",
+    learningPathToday: "Dein Lernpfad heute",
+    learningPathSteps: "Üben · festigen · wiedererkennen",
+    settingsTitle: "Einstellungen",
+    photoPackTitle: "Zusatzbilder für Edelsteine",
+    photoPackDescription: "Lade weitere Aufnahmen einmalig herunter. Danach sind sie auch offline verfügbar.",
+    downloadPhotoPack: "Zusatzbilder laden",
+    photoPackDownloading: "Zusatzbilder werden geladen …",
+    photoPackReady: "{count} Zusatzbilder sind offline verfügbar.",
+    photoPackPartial: "{cached} von {total} Zusatzbildern gespeichert. Fehlende Bilder kannst du erneut laden.",
+    photoPackNone: "Für dieses Bildpaket sind keine zusätzlichen Aufnahmen verfügbar.",
+    photoPackError: "Das Bildpaket konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+    photoPackDownloaded: "Zusatzbilder geladen",
+    usePhotoVariety: "Zusatzbilder beim Üben verwenden",
+    photoPackProgress: "{cached} von {total} Zusatzbildern gespeichert",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
     specimen: "Präparat",
@@ -99,7 +114,7 @@ const translations = {
     noSearchResults: "Keine passenden Steine gefunden.",
     searchResults: "{shown} von {total} Steinen",
     myCollection: "Meine Sammlung",
-    collectionSummary: "{owned} sicher gelernte Steine · {seals} geöffnete Siegel",
+    collectionSummary: "{owned} sicher gelernte Steine · {seals} erhaltene Auszeichnungen",
     rankNames: "Rohling|Geschliffen|Poliert|Juwel|Meisterstein",
     ownedCount: "{count} sicher gelernte Steine",
     rankMeter: "Sicher gelernte Steine bis zum nächsten Rang",
@@ -110,8 +125,8 @@ const translations = {
     streakPreserved: "Deine Fundserie ist für heute bewahrt.",
     weeklyExpedition: "Wochenziel",
     weeklyExpeditionTask: "Meistere 10 neue Steine",
-    weeklyExpeditionProgress: "{done}/10 sichere Fundstücke · Siegel „Sammler“ bei Ziel",
-    sealsTitle: "Siegel & Schätze",
+    weeklyExpeditionProgress: "{done}/10 sichere Fundstücke · Auszeichnung „Sammler“ bei Ziel",
+    sealsTitle: "Auszeichnungen",
     sealFirst: "Erster Fund",
     sealStreak: "Fleißiger Sammler",
     sealTwenty: "Hüter der 20",
@@ -119,7 +134,7 @@ const translations = {
     sealFavorites: "Favoriten-Kenner",
     sealPerfect: "Lupenrein",
     sealCollector: "Sammler",
-    sealLocked: "Noch versiegelt",
+    sealLocked: "Noch nicht erhalten",
     inCollection: "Im Besitz",
     favorite: "Favorit",
     dailyStreak: "Fundserie",
@@ -127,8 +142,27 @@ const translations = {
     preserveStreak: "Fundserie bewahren",
     newRank: "Ein neuer Rang: {rank}!",
     roundLoot: "Neue Fundstücke: {newStones} · Fundserie Tag {streak}",
-    newSeals: "Neue Siegel: {seals}",
-    noNewSeals: "Noch kein neues Siegel",
+    newSeals: "Neue Auszeichnungen: {seals}",
+    noNewSeals: "Noch keine neue Auszeichnung",
+    sensitivityTitle: "Werkstatt-Empfindlichkeit",
+    sensitivityIntro: "Empfindlichkeitsangaben aus der bereitgestellten Tabelle, Seite 42.",
+    sensitivitySource: "Vom Nutzer bereitgestellte Tabelle · Seite 42",
+    sensitivityMarked: "In der Vorlage markiert",
+    sensitivityClear: "Nicht markiert",
+    sensitivityNotice: "Die Markierungen werden neutral dargestellt. Die Bedeutung der dunklen Kennzeichnung konnte nicht aus der Vorlage bestätigt werden.",
+    sensitivityLegend: "Legende der Tabelle",
+    sensitivityStone: "Stein",
+    sensitivityPage: "Seiten",
+    sensitivitySearchPlaceholder: "Stein oder Seitenangabe suchen",
+    sensitivityAcid: "Säure",
+    sensitivityLye: "Lauge",
+    sensitivityHeat: "Hitze",
+    sensitivityUltrasound: "Ultraschall",
+    sensitivityImpact: "Druck/Schlag",
+    sensitivityReview: "Bitte prüfen",
+    sensitivityEmpty: "Keine passenden Tabellenzeilen gefunden.",
+    sensitivityLoadError: "Die Empfindlichkeitstabelle konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
+    sensitivityResults: "{shown} von {total} Einträgen",
     dataTools: "Einstellungen & Datensicherung",
     showCollectionProgress: "Sammler-Fortschritt anzeigen",
     exportData: "Daten sichern",
@@ -204,6 +238,21 @@ const translations = {
     pageDescription: "Choose your learning goal and start a round at your own pace.",
     modeTitle: "Practice format",
     homeSpecimenLabel: "Your next discovery",
+    anotherSpecimen: "See another stone",
+    learningPathToday: "Your learning path today",
+    learningPathSteps: "Practice · strengthen · recognize",
+    settingsTitle: "Settings",
+    photoPackTitle: "Additional gemstone photos",
+    photoPackDescription: "Download extra photographs once. They will then be available offline.",
+    downloadPhotoPack: "Download extra photos",
+    photoPackDownloading: "Downloading extra photos …",
+    photoPackReady: "{count} extra photos are available offline.",
+    photoPackPartial: "{cached} of {total} extra photos saved. You can retry missing photos.",
+    photoPackNone: "No additional photographs are available in this pack.",
+    photoPackError: "The photo pack could not be saved. Check your connection and try again.",
+    photoPackDownloaded: "Extra photos downloaded",
+    usePhotoVariety: "Use extra photos while practicing",
+    photoPackProgress: "{cached} of {total} extra photos saved",
     streak: "day streak",
     due: "ready to review",
     specimen: "Specimen",
@@ -289,8 +338,8 @@ const translations = {
     noSearchResults: "No matching gemstones found.",
     searchResults: "{shown} of {total} stones",
     myCollection: "My collection",
-    collectionSummary: "{owned} confidently learned stones · {seals} opened seals",
-    rankNames: "Rough|Cut|Polished|Jewel|Masterstone",
+    collectionSummary: "{owned} confidently learned stones · {seals} earned awards",
+    rankNames: "Rough|Cut|Polished|Jewel|Master gem",
     ownedCount: "{count} confidently learned stones",
     rankMeter: "Confidently learned stones until the next rank",
     dailyExpedition: "Today's goal",
@@ -300,8 +349,8 @@ const translations = {
     streakPreserved: "Your find series is preserved for today.",
     weeklyExpedition: "Weekly goal",
     weeklyExpeditionTask: "Master 10 new stones",
-    weeklyExpeditionProgress: "{done}/10 confidently learned · “Collector” seal at goal",
-    sealsTitle: "Seals & treasures",
+    weeklyExpeditionProgress: "{done}/10 confidently learned · “Collector” award at goal",
+    sealsTitle: "Awards",
     sealFirst: "First find",
     sealStreak: "Diligent collector",
     sealTwenty: "Keeper of 20",
@@ -309,7 +358,7 @@ const translations = {
     sealFavorites: "Favorite expert",
     sealPerfect: "Flawless lens",
     sealCollector: "Collector",
-    sealLocked: "Still sealed",
+    sealLocked: "Not earned yet",
     inCollection: "Collected",
     favorite: "Favorite",
     dailyStreak: "Find series",
@@ -317,8 +366,27 @@ const translations = {
     preserveStreak: "Preserve find series",
     newRank: "A new rank: {rank}!",
     roundLoot: "New specimens: {newStones} · Day {streak} find series",
-    newSeals: "New seals: {seals}",
-    noNewSeals: "No new seal this time",
+    newSeals: "New awards: {seals}",
+    noNewSeals: "No new award this time",
+    sensitivityTitle: "Workshop sensitivity",
+    sensitivityIntro: "Sensitivity information from the provided table, page 42.",
+    sensitivitySource: "Table provided by the user · page 42",
+    sensitivityMarked: "Marked in the source",
+    sensitivityClear: "Not marked",
+    sensitivityNotice: "Marks are shown neutrally. The meaning of the dark source mark could not be confirmed.",
+    sensitivityLegend: "Table legend",
+    sensitivityStone: "Stone",
+    sensitivityPage: "Pages",
+    sensitivitySearchPlaceholder: "Search stone or page",
+    sensitivityAcid: "Acid",
+    sensitivityLye: "Lye",
+    sensitivityHeat: "Heat",
+    sensitivityUltrasound: "Ultrasound",
+    sensitivityImpact: "Pressure/impact",
+    sensitivityReview: "Please review",
+    sensitivityEmpty: "No matching table rows found.",
+    sensitivityLoadError: "The sensitivity table could not be loaded. Reload the page when a connection is available.",
+    sensitivityResults: "{shown} of {total} entries",
     dataTools: "Settings & data backup",
     showCollectionProgress: "Show collector progress",
     exportData: "Back up data",
@@ -474,7 +542,6 @@ const ui = {
   sourceNote: document.querySelector("#source-note"),
   crystalSystemVisual: document.querySelector("#crystal-system-visual"),
   homeConfig: document.querySelector("#home-config"),
-  homeModeConfig: document.querySelector(".home-mode-config"),
   homeModeLabel: document.querySelector("#home-mode-label"),
   homeDailyBrief: document.querySelector(".home-daily-brief"),
   homeDailyCopy: document.querySelector("#home-daily-copy"),
@@ -484,6 +551,7 @@ const ui = {
   homeSpecimenImageStatus: document.querySelector("#home-specimen-image-status"),
   homeSpecimenName: document.querySelector("#home-specimen-name"),
   homeSpecimenFamily: document.querySelector("#home-specimen-family"),
+  nextFeaturedStone: document.querySelector("#next-featured-stone"),
   workbench: document.querySelector(".workbench"),
   roundConfig: document.querySelector(".round-config"),
   goalScope: document.querySelector("#goal-scope"),
@@ -538,6 +606,13 @@ const ui = {
   importFile: document.querySelector("#import-file"),
   resetButton: document.querySelector("#reset-button"),
   dataFeedback: document.querySelector("#data-feedback"),
+  sensitivitySearch: document.querySelector("#sensitivity-search"),
+  sensitivityTableBody: document.querySelector("#sensitivity-table-body"),
+  sensitivityStatus: document.querySelector("#sensitivity-status"),
+  photoPackStatus: document.querySelector("#photo-pack-status"),
+  photoPackProgress: document.querySelector("#photo-pack-progress"),
+  downloadPhotoPackButton: document.querySelector("#download-photo-pack-button"),
+  photoVarietyToggle: document.querySelector("#photo-variety-toggle"),
   appVersion: document.querySelector("#app-version"),
   checkUpdatesButton: document.querySelector("#check-updates-button"),
   updateFeedback: document.querySelector("#update-feedback"),
@@ -590,6 +665,13 @@ let deferredInstallPrompt = null;
 let offlineStatusKind = "checking";
 let offlineMissingCount = 0;
 let offlineWorker = null;
+let photoPackTotal = 0;
+let photoPackCached = 0;
+let photoPackDownloading = false;
+let featuredGemId = null;
+const recentImageByGem = new Map();
+const selectedImageByGem = new Map();
+let sensitivityRows = [];
 
 function persist() {
   try {
@@ -627,6 +709,9 @@ function applyLanguage() {
   document.querySelectorAll("[data-placeholder]").forEach((element) => {
     element.placeholder = translationsFor(element.dataset.placeholder);
   });
+  document.querySelectorAll("[data-aria-copy]").forEach((element) => {
+    element.setAttribute("aria-label", translationsFor(element.dataset.ariaCopy));
+  });
   ui.checkUpdatesButton.querySelector(".update-label").textContent = translationsFor(updateReady ? "reloadApp" : "checkUpdates");
   ui.checkUpdatesButton.querySelector(".update-short").textContent = translationsFor(updateReady ? "reloadAppShort" : "updateShort");
   ui.checkUpdatesButton.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
@@ -659,7 +744,7 @@ function applyLanguage() {
 function setTheme() {
   document.documentElement.dataset.theme = state.theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor.content = state.theme === "dark" ? "#172626" : "#edf3ef";
+  themeColor.content = state.theme === "dark" ? "#241b16" : "#f5efe5";
   applyLanguage();
 }
 
@@ -767,17 +852,118 @@ function updateGoalControls() {
   renderHomeSpecimen();
 }
 
-function renderHomeSpecimen() {
-  const gem = goalBaseGems()[0];
+function availableImagesFor(gem) {
+  const additional = state.photoVarietyEnabled && photoPackTotal > 0 && photoPackCached === photoPackTotal
+    ? (gem.gallery || []).filter((image) => image.available && image.path).map((image) => image.path)
+    : [];
+  return [...new Set([gem.image, ...additional].filter(Boolean))];
+}
+
+function selectGemImage(gem, advance = false) {
+  if (!gem) return null;
+  const current = selectedImageByGem.get(gem.id);
+  if (current && !advance) return current;
+  const images = availableImagesFor(gem);
+  if (!images.length) return null;
+  const previous = recentImageByGem.get(gem.id);
+  const choices = images.length > 1 ? images.filter((image) => image !== previous) : images;
+  const selected = choices[Math.floor(Math.random() * choices.length)];
+  recentImageByGem.set(gem.id, selected);
+  selectedImageByGem.set(gem.id, selected);
+  return selected;
+}
+
+function renderHomeSpecimen({ advance = false } = {}) {
+  const candidates = goalBaseGems().filter((candidate) => candidate.image);
+  if (!candidates.some((candidate) => candidate.id === featuredGemId) || advance) {
+    const alternatives = candidates.filter((candidate) => candidate.id !== featuredGemId);
+    const pool = alternatives.length ? alternatives : candidates;
+    featuredGemId = pool[Math.floor(Math.random() * pool.length)]?.id || null;
+  }
+  const gem = candidates.find((candidate) => candidate.id === featuredGemId);
   ui.homeSpecimen.hidden = !gem;
   if (!gem) return;
-  const imageSrc = new URL(`./${gem.image}`, document.baseURI).href;
+  const imagePath = selectGemImage(gem, advance);
+  if (!imagePath) return;
+  const imageSrc = new URL(`./${imagePath}`, document.baseURI).href;
+  const changed = ui.homeSpecimenImage.src !== imageSrc;
   ui.homeSpecimenImage.hidden = false;
   if (ui.homeSpecimenImage.src !== imageSrc) ui.homeSpecimenImage.src = imageSrc;
   ui.homeSpecimenName.textContent = capitalizeName(gem.name[state.language]);
   ui.homeSpecimenImage.alt = capitalizeName(gem.name[state.language]);
   ui.homeSpecimenFamily.textContent = gem.family[state.language] || "";
   updateHomeSpecimenImageState();
+  if (changed) replayMotion(ui.homeSpecimen, "is-changing", 440);
+}
+
+function renderSensitivityTable(query = "") {
+  const normalizedQuery = normalizeAnswer(query);
+  ui.sensitivityTableBody.replaceChildren();
+  const visible = sensitivityRows.filter((row) => {
+    if (!normalizedQuery) return true;
+    return normalizeAnswer(`${row.stone.de} ${row.stone.en} ${row.pageRef || ""}`).includes(normalizedQuery);
+  });
+  if (!visible.length) {
+    ui.sensitivityStatus.textContent = translationsFor("sensitivityEmpty");
+    return;
+  }
+  ui.sensitivityStatus.textContent = translate("sensitivityResults", {
+    shown: visible.length,
+    total: sensitivityRows.length,
+  });
+  for (const row of visible) {
+    const tr = document.createElement("tr");
+    const labels = ["acid", "lye", "heat", "ultrasound", "impact"];
+    const fixedValues = [
+      capitalizeName(row.stone[state.language]),
+      row.pageRef || translationsFor("sensitivityReview"),
+    ];
+    fixedValues.forEach((value, index) => {
+      const cell = document.createElement(index === 0 ? "th" : "td");
+      if (index === 0) cell.scope = "row";
+      cell.textContent = String(value || "");
+      tr.append(cell);
+    });
+    labels.forEach((label) => {
+      const cell = row.cells?.[label];
+      const td = document.createElement("td");
+      td.className = cell?.marked ? "is-marked" : "";
+      const marker = document.createElement("span");
+      marker.className = `sensitivity-mark${cell?.marked ? " is-marked" : ""}`;
+      marker.setAttribute("aria-hidden", "true");
+      td.setAttribute("aria-label", cell?.marked
+        ? translationsFor("sensitivityMarked")
+        : translationsFor("sensitivityClear"));
+      td.append(marker);
+      if (cell?.note || cell?.needsReview) {
+        const note = document.createElement("small");
+        note.className = cell.needsReview ? "sensitivity-cell-note is-review" : "sensitivity-cell-note";
+        note.textContent = [
+          cell.note,
+          cell.needsReview ? translationsFor("sensitivityReview") : "",
+        ].filter(Boolean).join(" · ");
+        td.append(note);
+        if (cell.needsReview) td.setAttribute("aria-label", `${td.getAttribute("aria-label")}; ${note.textContent}`);
+      }
+      tr.append(td);
+    });
+    ui.sensitivityTableBody.append(tr);
+  }
+}
+
+async function loadSensitivityTable() {
+  try {
+    const response = await fetch("./data/sensitivity-table.json");
+    if (!response.ok) throw new Error(`Sensitivity table request failed (${response.status})`);
+    const data = await response.json();
+    sensitivityRows = Array.isArray(data.rows) ? data.rows : [];
+  } catch (error) {
+    sensitivityRows = [];
+    ui.sensitivityStatus.textContent = translationsFor("sensitivityLoadError");
+    console.error("Could not load sensitivity table:", error);
+    return;
+  }
+  renderSensitivityTable();
 }
 
 function updateHomeSpecimenImageState() {
@@ -883,11 +1069,12 @@ function setGemImage(gem) {
   const oldImage = ui.figure.querySelector(".gem-image");
   if (oldImage) oldImage.remove();
   ui.figure.classList.remove("has-image");
-  if (!gem?.image) return;
+  const imagePath = selectGemImage(gem, true);
+  if (!imagePath) return;
   const image = createElement("img", "gem-image");
   image.alt = translationsFor("gemAlt");
   image.decoding = "async";
-  image.src = new URL(`./${gem.image}`, document.baseURI).href;
+  image.src = new URL(`./${imagePath}`, document.baseURI).href;
   image.addEventListener("load", () => {
     ui.figure.classList.add("has-image");
     replayMotion(image, "is-entering", 380);
@@ -1373,7 +1560,15 @@ function renderFlashcard() {
   const card = createElement("button", "flashcard");
   card.type = "button";
   card.setAttribute("aria-expanded", String(answerRevealed));
-  const label = createElement("span", "", answerRevealed ? translationsFor("knewIt") : translationsFor("reveal"));
+  const imagePath = selectGemImage(currentGem);
+  if (imagePath) {
+    const image = createElement("img", "flashcard-specimen");
+    image.src = new URL(`./${imagePath}`, document.baseURI).href;
+    image.alt = translationsFor("gemAlt");
+    image.loading = "lazy";
+    card.append(image);
+  }
+  const label = createElement("span", "flashcard-label", answerRevealed ? translationsFor("knewIt") : translationsFor("reveal"));
   if (answerRevealed) {
     const value = createElement("strong", "flashcard-value", displayValue(expectedForCurrent()));
     card.append(value);
@@ -1455,7 +1650,7 @@ function renderMatching() {
       button.textContent = capitalizeName(displayValue(pair.value));
     } else {
       const image = createElement("img", "match-image");
-      image.src = pair.gem.image;
+      image.src = new URL(`./${selectGemImage(pair.gem) || pair.gem.image}`, document.baseURI).href;
       image.alt = `${translationsFor("displayPair")} ${index + 1}`;
       image.loading = "lazy";
       button.append(image);
@@ -2018,6 +2213,45 @@ function setOfflineStatus(kind, detail) {
   ui.offlineButton.setAttribute("aria-label", ui.offlineLabel.textContent);
 }
 
+function updatePhotoPackUI(kind = "status") {
+  const ready = photoPackTotal > 0 && photoPackCached === photoPackTotal;
+  ui.photoVarietyToggle.checked = ready && state.photoVarietyEnabled;
+  ui.photoVarietyToggle.disabled = !ready;
+  ui.downloadPhotoPackButton.disabled = photoPackDownloading || photoPackTotal === 0 || ready;
+  ui.photoPackProgress.max = Math.max(1, photoPackTotal);
+  ui.photoPackProgress.value = Math.min(photoPackCached, photoPackTotal);
+  ui.photoPackProgress.hidden = photoPackTotal === 0 || (photoPackCached === 0 && !photoPackDownloading);
+  if (kind === "loading") {
+    ui.photoPackStatus.textContent = translationsFor("photoPackDownloading");
+    ui.downloadPhotoPackButton.textContent = translationsFor("photoPackDownloading");
+  } else if (kind === "error") {
+    ui.photoPackStatus.textContent = translationsFor("photoPackError");
+    ui.downloadPhotoPackButton.textContent = translationsFor("downloadPhotoPack");
+  } else if (photoPackTotal === 0) {
+    ui.photoPackStatus.textContent = translationsFor("photoPackNone");
+    ui.downloadPhotoPackButton.textContent = translationsFor("downloadPhotoPack");
+  } else if (ready) {
+    ui.photoPackStatus.textContent = translate("photoPackReady", { count: photoPackTotal });
+    ui.downloadPhotoPackButton.textContent = translationsFor("photoPackDownloaded");
+  } else {
+    ui.photoPackStatus.textContent = photoPackCached
+      ? translate("photoPackPartial", { cached: photoPackCached, total: photoPackTotal })
+      : translate("photoPackProgress", { cached: 0, total: photoPackTotal });
+    ui.downloadPhotoPackButton.textContent = translationsFor("downloadPhotoPack");
+  }
+}
+
+function requestPhotoPackDownload() {
+  if (!photoPackTotal || photoPackDownloading) return;
+  if (!navigator.onLine || !offlineWorker) {
+    updatePhotoPackUI("error");
+    return;
+  }
+  photoPackDownloading = true;
+  updatePhotoPackUI("loading");
+  offlineWorker.postMessage({ type: "DOWNLOAD_PHOTO_PACK" });
+}
+
 async function registerOfflineWorker() {
   if (!("serviceWorker" in navigator)) {
     setOfflineStatus("error");
@@ -2033,6 +2267,23 @@ async function registerOfflineWorker() {
   navigator.serviceWorker.addEventListener("message", (event) => {
     if (event.data?.type === "OFFLINE_CACHE_STATUS") {
       setOfflineStatus(event.data.missing ? "partial" : "ready", event.data.missing);
+    } else if (event.data?.type === "PHOTO_PACK_PROGRESS") {
+      photoPackCached = event.data.cachedImages || 0;
+      photoPackTotal = event.data.totalImages || photoPackTotal;
+      photoPackDownloading = true;
+      updatePhotoPackUI("loading");
+      ui.photoPackStatus.textContent = translate("photoPackProgress", {
+        cached: photoPackCached,
+        total: photoPackTotal,
+      });
+    } else if (event.data?.type === "PHOTO_PACK_STATUS") {
+      photoPackCached = event.data.cachedImages || 0;
+      photoPackTotal = event.data.totalImages || 0;
+      photoPackDownloading = false;
+      updatePhotoPackUI();
+    } else if (event.data?.type === "PHOTO_PACK_ERROR") {
+      photoPackDownloading = false;
+      updatePhotoPackUI("error");
     }
   });
   try {
@@ -2040,6 +2291,7 @@ async function registerOfflineWorker() {
     const registration = await navigator.serviceWorker.ready;
     offlineWorker = navigator.serviceWorker.controller || registration.active;
     offlineWorker?.postMessage({ type: "CHECK_CACHE" });
+    offlineWorker?.postMessage({ type: "CHECK_PHOTO_PACK" });
   } catch {
     setOfflineStatus("error");
   }
@@ -2214,17 +2466,15 @@ function wireControls() {
   window.addEventListener("resize", updateLearningTabScrollCue);
   ui.homeSpecimenImage.addEventListener("load", updateHomeSpecimenImageState);
   ui.homeSpecimenImage.addEventListener("error", updateHomeSpecimenImageState);
+  ui.nextFeaturedStone.addEventListener("click", () => renderHomeSpecimen({ advance: true }));
   ui.modes.forEach((button) => {
     button.addEventListener("focus", () => updateModeDescription(button.dataset.mode));
     button.addEventListener("pointerenter", () => updateModeDescription(button.dataset.mode));
     button.addEventListener("click", () => {
       switchMode(button.dataset.mode);
-      ui.homeModeConfig.open = false;
     });
   });
   ui.openLibraryButton.addEventListener("click", () => {
-    ui.moreDetails.open = true;
-    ui.collectionSection.open = true;
     requestAnimationFrame(() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       ui.collectionSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
@@ -2292,6 +2542,19 @@ function wireControls() {
     persist();
   });
   ui.collectionSearch.addEventListener("input", () => renderCollection(ui.collectionSearch.value));
+  ui.sensitivitySearch.addEventListener("input", () => renderSensitivityTable(ui.sensitivitySearch.value));
+  ui.downloadPhotoPackButton.addEventListener("click", requestPhotoPackDownload);
+  ui.photoVarietyToggle.addEventListener("change", () => {
+    if (ui.photoVarietyToggle.checked && photoPackCached !== photoPackTotal) {
+      ui.photoVarietyToggle.checked = false;
+      return;
+    }
+    state.photoVarietyEnabled = ui.photoVarietyToggle.checked;
+    selectedImageByGem.clear();
+    featuredGemId = null;
+    renderHomeSpecimen();
+    persist();
+  });
   ui.gamificationToggle.addEventListener("change", () => {
     state.gamification.enabled = ui.gamificationToggle.checked;
     persist();
@@ -2366,13 +2629,22 @@ async function start() {
     if (!Array.isArray(data) || data.length === 0) throw new Error("Dataset is empty or malformed");
     gemstones = data.filter((gem) => gem.name?.de && gem.name?.en && gem.properties && gem.source?.de && gem.source?.en);
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
+    photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
+    updatePhotoPackUI();
     ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
     ui.collectionCount.textContent = String(gemstones.length);
     updateGoalControls();
     showRoundSetup();
     renderCollection();
     renderProgress();
+    void loadSensitivityTable();
     registerOfflineWorker();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setInterval(() => {
+        if (document.hidden || roundActive || ui.homeSpecimen.matches(":hover") || ui.homeSpecimen.contains(document.activeElement)) return;
+        renderHomeSpecimen({ advance: true });
+      }, 9000);
+    }
   } catch (error) {
     console.error("Could not load local gemstone data:", error);
     ui.answerArea.replaceChildren(createElement("p", "empty-state", translationsFor("loadError")));

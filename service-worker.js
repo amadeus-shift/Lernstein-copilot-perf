@@ -1,6 +1,7 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v10";
+const CACHE_NAME = "lernstein-v13";
+const PHOTO_CACHE_NAME = "lernstein-photo-pack-v1";
 const BASE_URL = self.registration.scope;
 const CRYSTAL_SYSTEM_IMAGES = [
   "assets/crystal-systems/actinolite.gif",
@@ -27,8 +28,6 @@ const CORE_FILES = [
   "./assets/crystal-guide.svg",
   "./assets/expedition-trail.svg",
   "./assets/found-seal.svg",
-  "./assets/mineral-learning-landscape.svg",
-  "./assets/mineral-expedition-route.svg",
   "./assets/mit/tabler/route.svg",
   "./assets/mit/tabler/diamond.svg",
   "./assets/mit/tabler/bookmark.svg",
@@ -37,6 +36,7 @@ const CORE_FILES = [
   "./assets/mit/tabler/LICENSE",
   "./assets/mit/tabler/ATTRIBUTION.txt",
   "./data/gemstones.json",
+  "./data/sensitivity-table.json",
 ];
 
 async function tellClients(message) {
@@ -50,6 +50,14 @@ async function readGemstones() {
   const gems = await response.json();
   if (!Array.isArray(gems)) throw new Error("Gemstone data is not a list");
   return gems;
+}
+
+async function readAdditionalImages() {
+  const gems = await readGemstones();
+  return [...new Set(gems.flatMap((gem) =>
+    (gem.gallery || [])
+      .filter((image) => image.available && image.path)
+      .map((image) => image.path)))];
 }
 
 async function precacheImages() {
@@ -90,6 +98,58 @@ async function precacheImages() {
   return { cachedImages, totalImages: images.length, missing };
 }
 
+async function precachePhotoPack() {
+  const cache = await caches.open(PHOTO_CACHE_NAME);
+  const images = await readAdditionalImages();
+  const missing = [];
+  let cachedImages = 0;
+  const batchSize = 6;
+
+  for (let start = 0; start < images.length; start += batchSize) {
+    const batch = images.slice(start, start + batchSize);
+    const results = await Promise.allSettled(batch.map(async (image) => {
+      const url = new URL(`./${image}`, BASE_URL);
+      if (await cache.match(url)) return;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Image request failed: ${response.status}`);
+      await cache.put(url, response);
+    }));
+    results.forEach((result, index) => {
+      if (result.status === "fulfilled") cachedImages += 1;
+      else missing.push(batch[index]);
+    });
+    await tellClients({
+      type: "PHOTO_PACK_PROGRESS",
+      cachedImages,
+      totalImages: images.length,
+      missing: missing.length,
+    });
+  }
+
+  await tellClients({
+    type: "PHOTO_PACK_STATUS",
+    cachedImages,
+    totalImages: images.length,
+    missing: missing.length,
+  });
+  return { cachedImages, totalImages: images.length, missing };
+}
+
+async function checkPhotoPack() {
+  const cache = await caches.open(PHOTO_CACHE_NAME);
+  const images = await readAdditionalImages();
+  let cachedImages = 0;
+  for (const image of images) {
+    if (await cache.match(new URL(`./${image}`, BASE_URL))) cachedImages += 1;
+  }
+  await tellClients({
+    type: "PHOTO_PACK_STATUS",
+    cachedImages,
+    totalImages: images.length,
+    missing: images.length - cachedImages,
+  });
+}
+
 async function checkCache() {
   const cache = await caches.open(CACHE_NAME);
   const gems = await readGemstones();
@@ -119,7 +179,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
     await Promise.all(names
-      .filter((name) => name.startsWith("lernstein-") && name !== CACHE_NAME)
+      .filter((name) => name.startsWith("lernstein-")
+        && name !== CACHE_NAME
+        && name !== PHOTO_CACHE_NAME)
       .map((name) => caches.delete(name)));
     await self.clients.claim();
     await checkCache();
@@ -131,6 +193,13 @@ self.addEventListener("message", (event) => {
     event.waitUntil(checkCache());
   } else if (event.data?.type === "PRECACHE_IMAGES") {
     event.waitUntil(precacheImages());
+  } else if (event.data?.type === "CHECK_PHOTO_PACK") {
+    event.waitUntil(checkPhotoPack());
+  } else if (event.data?.type === "DOWNLOAD_PHOTO_PACK") {
+    event.waitUntil(precachePhotoPack().catch(async (error) => {
+      console.error("Could not cache the optional gemstone photo pack:", error);
+      await tellClients({ type: "PHOTO_PACK_ERROR" });
+    }));
   }
 });
 
@@ -160,6 +229,10 @@ self.addEventListener("fetch", (event) => {
 
     const cached = await cache.match(request);
     if (cached) return cached;
+
+    const photoCache = await caches.open(PHOTO_CACHE_NAME);
+    const cachedPhoto = await photoCache.match(request);
+    if (cachedPhoto) return cachedPhoto;
 
     try {
       const response = await fetch(request);

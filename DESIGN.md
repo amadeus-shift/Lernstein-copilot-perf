@@ -2,17 +2,17 @@
 name: Lernstein
 description: A mineral field atlas for short, source-led offline practice.
 colors:
-  mineral-paper: "#edf3ef"
-  specimen-surface: "#fafcf9"
-  field-surface: "#e3ece7"
-  deep-ink: "#203433"
-  measured-teal: "#5c9d79"
-  deep-teal: "#176f67"
-  muted-ink: "#526865"
-  measurement-rule: "#a9beb7"
-  dark-paper: "#172626"
-  dark-ink: "#edf5f0"
-  dark-accent: "#89d6c6"
+  mineral-paper: "#f5efe5"
+  specimen-surface: "#fffcf6"
+  field-surface: "#eadfce"
+  deep-ink: "#392f27"
+  measured-copper: "#b4754d"
+  deep-earth: "#79452c"
+  muted-ink: "#6d5c4d"
+  measurement-rule: "#c8b7a3"
+  dark-paper: "#241b16"
+  dark-ink: "#f5ebde"
+  dark-accent: "#e4b487"
 typography:
   display:
     fontFamily: '"Avenir Next", Avenir, "Segoe UI", sans-serif'
@@ -41,7 +41,7 @@ rounded:
   round: "50%"
 components:
   button-primary:
-    backgroundColor: "{colors.deep-teal}"
+    backgroundColor: "{colors.deep-earth}"
     textColor: "#ffffff"
     rounded: "{rounded.action}"
     padding: "10px 17px"
@@ -54,7 +54,7 @@ components:
     height: "49px"
   button-mode-active:
     backgroundColor: "{colors.specimen-surface}"
-    textColor: "{colors.deep-teal}"
+    textColor: "{colors.deep-earth}"
     rounded: "{rounded.pill}"
     padding: "7px 10px"
     height: "40px"
@@ -82,8 +82,8 @@ Lernstein pairs the invitation of a field expedition with the clarity of a miner
 The interface supports short, focused practice on any screen. Photos stay fully visible, study controls retain clear labels, and mobile actions sit within thumb reach without covering the answer. Progress and collection feedback remain local, gentle, and subordinate to learning.
 
 **Key Characteristics:**
-- Cool mineral-paper surfaces, deep green-blue ink, and a restrained teal action color.
-- A locally illustrated expedition map on the home surface; a clean, unillustrated evidence bench during a round.
+- Warm mineral-paper surfaces, umber ink, and restrained copper actions.
+- A subtle animated mineral atmosphere on the home surface; a clean, warm evidence bench during a round.
 - Complete source photography, with no crop; a faceted fallback only when a photo is unavailable.
 - Color swatches and property scales represent source facts instead of decoration.
 - Tabler line icons are bundled locally under the MIT license; every icon that carries meaning retains a text label.
@@ -91,11 +91,11 @@ The interface supports short, focused practice on any screen. Photos stay fully 
 
 ## Colors
 
-The palette pairs cool paper and dark ink with a single teal action color; gemstone hues appear only when they identify a source color.
+The palette pairs warm paper and dark umber ink with a single copper action color; gemstone hues appear only when they identify a source color.
 
 ### Primary
-- **Measured Teal** (`{colors.measured-teal}`): Active learning tabs, progress, and specimen measurement marks.
-- **Deep Teal** (`{colors.deep-teal}`): Primary answer and next-step actions.
+- **Measured Copper** (`{colors.measured-copper}`): Active learning tabs, progress, and specimen measurement marks.
+- **Deep Earth** (`{colors.deep-earth}`): Primary answer and next-step actions.
 
 ### Neutral
 - **Mineral Paper** (`{colors.mineral-paper}`): Main page field in the light theme.
@@ -108,7 +108,7 @@ The palette pairs cool paper and dark ink with a single teal action color; gemst
 - **Dark Accent** (`{colors.dark-accent}`): Dark-theme active control color.
 
 ### Named Rules
-**The Evidence Color Rule.** Gemstone hues identify sourced color facts; teal identifies actions and study structure. Never use a decorative color as an unsupported mineral property.
+**The Evidence Color Rule.** Gemstone hues identify sourced color facts; warm copper identifies actions and study structure. Never use a decorative color as an unsupported mineral property.
 
 ## Typography
 
@@ -130,13 +130,13 @@ The palette pairs cool paper and dark ink with a single teal action color; gemst
 
 ## Layout
 
-The home surface pairs a framed specimen on a locally illustrated field map with a separate goal-and-mode column. The start action follows its configuration; the daily expedition and library shortcut stay close by. The active round switches to a focused workbench: specimen above question and response, never beside them. At 760px and below, the specimen scales with the viewport and the answer remains above thumb-zone actions; at 430px, choices and controls become single-column where needed. Learning tabs remain horizontally reachable, while collection rows preserve a readable name and source fact before lower-priority metadata.
+The home surface pairs a framed specimen over a subtle animated warm mineral atmosphere with a separate goal-and-mode column. The start action follows its configuration; the learning path, library, and settings stay close and persistent. The active round switches to a focused workbench: specimen above question and response, never beside them. At 760px and below, the specimen scales with the viewport and the answer remains above thumb-zone actions; at 430px, choices and controls become single-column where needed. Learning tabs remain horizontally reachable during setup, while collection rows preserve a readable name and source fact before lower-priority metadata.
 
 Use the 1050px, 760px, and 430px breakpoints already defined in `styles.css`. Keep the home photograph in its own framed mount above its caption. In a round, images use `object-fit: contain` and viewport-aware height limits so the complete specimen stays visible without wasting the available area. The round specimen field stays a neutral mineral-paper stage with a fine rule; map artwork remains on the home surface.
 
 ## Elevation & Depth
 
-The surface is flat at rest. Tonal fields and one-pixel rules separate the expedition map, specimen, controls, and evidence; the map illustration stays behind the mounted specimen and never overlays its photo or caption. A soft offset shadow belongs only to the faceted fallback. Feedback uses explicit success, retry, and note colors instead of elevation.
+The surface is flat at rest. Tonal fields and one-pixel rules separate the warm atmosphere, specimen, controls, and evidence; the atmosphere stays behind the mounted specimen and never overlays its photo or caption. A soft offset shadow belongs only to the faceted fallback. Feedback uses explicit success, retry, and note colors instead of elevation.
 
 ## Shapes
 
@@ -145,7 +145,7 @@ Shape communicates role: answer fields and measurement marks stay square; answer
 ## Components
 
 ### Buttons
-- **Primary:** Deep teal, high-contrast actions with a concise verb and right-arrow cue; the home start action is a capsule, while in-round controls use a compact 12px corner.
+- **Primary:** Deep earth, high-contrast actions with a concise verb and right-arrow cue; the home start action is a capsule, while in-round controls use a compact 12px corner.
 - **Mode:** Compact icon-plus-label controls; the home practice selector uses a capsule and a clear active surface.
 - **Focus:** A clearly visible, offset 3px outline in amber.
 - **Disabled:** The control remains legible while its reduced opacity signals that the answer is already recorded.
@@ -160,11 +160,11 @@ Shape communicates role: answer fields and measurement marks stay square; answer
 - **Color samples:** Small circles with accessible names and tooltips, each mapped to an encyclopedia color.
 
 ### Navigation
-- **Learning areas:** Text-labeled tabs with a small outlined glyph and a thin teal active rule. The tab strip scrolls horizontally when needed, shows a directional cue, and keeps the selected tab visible.
+- **Learning areas:** Text-labeled tabs with a small outlined glyph and a thin copper active rule. The tab strip scrolls horizontally when needed, shows a directional cue, and keeps the selected tab visible.
 - **Practice modes:** Keyboard, flashcard, choice, matching, and review remain labeled beside their icons.
 
 ### Signature Components
-- **Home field map:** Locally bundled landscape art establishes the route; the specimen photo sits in a separate, captioned mount with no image crop.
+- **Warm specimen field:** A restrained animated mineral atmosphere establishes the home mood; the specimen photo sits in a separate, captioned mount with no image crop.
 - **Round evidence bench:** The complete specimen leads, followed by its sourced color/property evidence, prompt, answer, and feedback. Keep the primary continuation action near the bottom edge on mobile.
 - **Specimen field:** A locally sourced photo or faceted SVG rests on a neutral mineral-paper field. Its source link stays adjacent to the answer; numeric properties can add a small, labeled range scale.
 

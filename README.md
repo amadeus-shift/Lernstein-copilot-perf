@@ -22,7 +22,10 @@ Die aktuelle App-Version steht in `version.json` und wird in der Kopfzeile angez
 
 - `data/gemstones.sqlite` ist die SQLite-Quelldatenbank.
 - `data/gemstones.json` ist der statische, von der Web-App offline lesbare Export derselben Einträge.
+- `data/sensitivity-table.json` enthält die vom Nutzer bereitgestellte Werkstatttabelle (Seite 42). Dunkle Markierungen werden neutral wiedergegeben, da die Vorlage ihre Bedeutung nicht erklärt; unleserliche Zellnotizen sind zur Prüfung markiert.
 - `assets/gems/` enthält lokale Bilder. Dateinamen basieren auf dem deutschen Eintragsnamen.
+- `assets/gems/*-extra-*.jpg|png|webp` enthält 901 zusätzliche, quellenbelegte Galerieaufnahmen. Die JSON-/SQLite-Metadaten behalten Bildcaption und Patrick-Voillot-Quell-URL je Aufnahme; 251 von 281 Steckbriefen haben mindestens eine zusätzliche Aufnahme.
+- Die Zusatzbilder werden nicht automatisch Teil des Basis-Caches. In **Einstellungen** können sie über „Zusatzbilder laden“ einmalig in einen separaten Offline-Cache geladen werden. Danach lässt sich die Bildvariante optional beim Üben aktivieren; eine Wiederholung desselben Fotos unmittelbar nacheinander wird vermieden.
 - `assets/crystal-systems/` enthält sieben lokal gespeicherte Kristallform-Abbildungen aus den passenden Patrick-Voillot-Steckbriefen. In der Kristallsystem-Übung erscheinen sie mit Beispielstein und verlinkter Quelle; amorphe Stoffe erhalten bewusst keine erfundene Kristallform.
 - `assets/mit/tabler/` enthält lokal gebündelte Tabler-Icons für Navigation und Antwortfeedback. Tabler Icons stehen unter MIT-Lizenz; die Lizenz und Dateiattribution liegen im selben Ordner.
 - Die deutsche und englische Enzyklopädie sowie der direkte Steckbrief sind je Eintrag als Quelle verlinkt; auch die Bildquelle ist in der Datenbank vermerkt.
@@ -45,7 +48,7 @@ Der Ablauf ist in Prüfung/Artefakt und Veröffentlichung getrennt. Veröffentli
 
 GitHub Pages muss im Repository auf **GitHub Actions** als Quelle gesetzt sein.
 
-Die gewünschte Root-Adresse ist `https://lernstein.github.io/`. Dafür müssen diese Dateien in einem Repository `lernstein/lernstein.github.io` veröffentlicht werden. Der aktuelle Checkout gehört zu `wasserfall-matrix/Lernstein`; ein Ziel-Repository `lernstein/lernstein.github.io` ist mit dem aktuellen GitHub-Zugang nicht erreichbar. Ein Deployment aus diesem Repository würde die Projektseite `https://wasserfall-matrix.github.io/Lernstein/` ergeben, nicht die gewünschte Root-Adresse.
+Die veröffentlichte Projektseite dieses Repositorys ist [wasserfall-matrix.github.io/Lernstein](https://wasserfall-matrix.github.io/Lernstein/).
 
 ## Übungsarten
 
@@ -57,4 +60,4 @@ Auf der Startseite wird vor jeder Runde ein Lernpfad gewählt: 20 Basissteine, p
 
 ## Sammlung und Datensicherung
 
-Ein Stein kommt nach drei richtigen Wiederholungen in die eigene Sammlung. Ränge richten sich ausschließlich nach der Zahl dieser sicher gelernten Steine; „Glanz“ bleibt eine Mineraleigenschaft und ist keine Spielwährung. Das Tagesziel zählt richtige Antworten, das Wochenziel führt zu einem konkreten Siegel. Sammlung, Fundserie und Siegel sind optional und bleiben lokal. Sicherungen lassen sich in den eingeklappten Einstellungen als JSON-Datei exportieren oder wiederherstellen; dort lässt sich der lokale Lernstand auch zurücksetzen. Bewahre exportierte Sicherungen selbst auf; sie werden nicht an einen Server übertragen.
+Ein Stein kommt nach drei richtigen Wiederholungen in die eigene Sammlung. Ränge richten sich ausschließlich nach der Zahl dieser sicher gelernten Steine; „Glanz“ bleibt eine Mineraleigenschaft und ist keine Spielwährung. Das Tagesziel zählt richtige Antworten, das Wochenziel führt zu einer konkreten Auszeichnung. Sammlung, Fundserie und Auszeichnungen sind optional und bleiben lokal. Sicherungen lassen sich in den Einstellungen als JSON-Datei exportieren oder wiederherstellen; dort lässt sich der lokale Lernstand auch zurücksetzen. Bewahre exportierte Sicherungen selbst auf; sie werden nicht an einen Server übertragen.

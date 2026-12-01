@@ -21,12 +21,21 @@ test("migrates the existing local state without losing learning progress", () =>
 
   const migrated = normalizeState(previous);
 
-  assert.equal(migrated.schemaVersion, 3);
+  assert.equal(migrated.schemaVersion, 4);
   assert.equal(migrated.language, "en");
   assert.deepEqual(migrated.progress, previous.progress);
   assert.deepEqual(migrated.markedStones, ["gem-001"]);
   assert.equal(migrated.goal.scope, "starter20");
   assert.equal(migrated.gamification.enabled, true);
+  assert.equal(migrated.photoVarietyEnabled, false);
+});
+
+test("keeps optional photo variety disabled unless explicitly enabled", () => {
+  const enabled = normalizeState({ photoVarietyEnabled: true });
+  const invalid = normalizeState({ photoVarietyEnabled: "yes" });
+
+  assert.equal(enabled.photoVarietyEnabled, true);
+  assert.equal(invalid.photoVarietyEnabled, false);
 });
 
 test("migrates Glanz rewards to mastery-based collection progress", () => {
