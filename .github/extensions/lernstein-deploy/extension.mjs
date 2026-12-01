@@ -21,9 +21,12 @@ const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, mil
 
 function ghEnvironment() {
     const env = { ...process.env };
-    delete env.GH_TOKEN;
+    if (!env.GH_TOKEN) {
+        throw new Error("Copilot muss GH_TOKEN für diese Erweiterung freigeben, bevor sie Workflows starten kann.");
+    }
     delete env.GITHUB_TOKEN;
     delete env.GH_ENTERPRISE_TOKEN;
+    env.GH_HOST = "github.com";
     return env;
 }
 
@@ -301,7 +304,7 @@ function renderHtml(csrfToken, nonce) {
       </section>
       <button id="deploy" type="button">Jetzt veröffentlichen</button>
       <a id="actions-link" href="${actionsUrl}" target="_blank" rel="noopener noreferrer">Workflow auf GitHub ansehen</a>
-      <p class="note">Vor dem Deploy prüft GitHub JavaScript, Tests und Datendateien. Anmeldung und Berechtigungen kommen aus deiner lokalen GitHub-CLI-Anmeldung.</p>
+      <p class="note">Vor dem Deploy prüft GitHub JavaScript, Tests und Datendateien. Copilot fragt vorab, ob die Erweiterung GH_TOKEN verwenden darf; es wird nicht gespeichert.</p>
     </main>
     <script nonce="${nonce}">
       const token = "${csrfToken}";
@@ -416,6 +419,7 @@ function startServer() {
 }
 
 const session = await joinSession({
+    requestedEnvironmentVariables: ["GH_TOKEN"],
     canvases: {
         definitions: [
             createCanvas({
