@@ -232,6 +232,7 @@ const translations = {
     reloadAppShort: "Neu laden",
     updateShort: "Update",
     versionLabel: "Version {version}",
+    appVersion: "App-Version",
     resetConfirm: "Alle Lernstände und Einstellungen auf diesem Gerät zurücksetzen? Exportiere vorher eine Sicherung, wenn du sie behalten möchtest.",
     resetDone: "Die App-Daten wurden zurückgesetzt.",
     exportDone: "Sicherung wurde heruntergeladen.",
@@ -510,6 +511,7 @@ const translations = {
     reloadAppShort: "Reload",
     updateShort: "Update",
     versionLabel: "Version {version}",
+    appVersion: "App version",
     resetConfirm: "Reset all learning progress and settings on this device? Export a backup first if you want to keep them.",
     resetDone: "App data has been reset.",
     exportDone: "Backup downloaded.",
@@ -752,6 +754,7 @@ const ui = {
   downloadPhotoPackButton: document.querySelector("#download-photo-pack-button"),
   photoVarietyToggle: document.querySelector("#photo-variety-toggle"),
   appVersion: document.querySelector("#app-version"),
+  settingsAppVersion: document.querySelector("#settings-app-version"),
   checkUpdatesButton: document.querySelector("#check-updates-button"),
   updateFeedback: document.querySelector("#update-feedback"),
 };
@@ -765,7 +768,7 @@ let updateInstalling = false;
 let updateInstallFailed = false;
 let updateProgressTotal = 0;
 let updateFeedbackKey = "";
-let appVersion = "1.0.0";
+let appVersion = "1.3.9";
 let hasActiveServiceWorker = false;
 let feedbackAudioContext = null;
 let lastPointerType = "keyboard";
@@ -900,6 +903,13 @@ function syncTopbarCurrentLink(hash = window.location.hash || "#home-config") {
   });
 }
 
+function renderAppVersion() {
+  [ui.appVersion, ui.settingsAppVersion].forEach((element) => {
+    element.textContent = `v${appVersion}`;
+    element.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
+  });
+}
+
 function applyLanguage() {
   document.documentElement.lang = state.language;
   document.title = state.language === "de" ? "Lernstein — Edelsteine lernen" : "Lernstein — Learn gemstones";
@@ -919,8 +929,7 @@ function applyLanguage() {
   ui.checkUpdatesButton.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
   ui.updatePanelTrigger.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
   if (updateFeedbackKey) ui.updateFeedback.textContent = translationsFor(updateFeedbackKey);
-  ui.appVersion.textContent = `v${appVersion}`;
-  ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
+  renderAppVersion();
   ui.languageButton.textContent = state.language === "de" ? "EN" : "DE";
   ui.languageButton.setAttribute("aria-label", state.language === "de" ? "Switch to English" : "Zu Deutsch wechseln");
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
@@ -3206,8 +3215,7 @@ async function loadAppVersion() {
     versionLoading = false;
     clearUpdateProgressWhenIdle();
   }
-  ui.appVersion.textContent = `v${appVersion}`;
-  ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
+  renderAppVersion();
 }
 
 function markUpdateReady() {
@@ -3257,8 +3265,7 @@ async function checkForUpdates() {
       throw new Error("Version metadata is invalid");
     }
     appVersion = metadata.version;
-    ui.appVersion.textContent = `v${appVersion}`;
-    ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
+    renderAppVersion();
     if (!("serviceWorker" in navigator)) {
       showUpdateFeedback("currentVersion");
       return;

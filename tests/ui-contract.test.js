@@ -30,6 +30,16 @@ test("all static UI selectors used during app startup exist in the page", () => 
   }
 });
 
+test("the current app version is visible in settings and updates with the header version", () => {
+  const settings = html.match(/<section id="settings-section"[\s\S]*?<\/section>/)?.[0];
+
+  assert.ok(settings, "the settings section should be present");
+  assert.match(settings, /<span data-copy="appVersion">App-Version<\/span>:\s*<span id="settings-app-version"/);
+  assert.match(app, /settingsAppVersion:\s*document\.querySelector\("#settings-app-version"\)/);
+  assert.match(app, /function renderAppVersion\(\)\s*\{\s*\[ui\.appVersion,\s*ui\.settingsAppVersion\]\.forEach/);
+  assert.match(app, /function loadAppVersion\(\)[\s\S]*?renderAppVersion\(\)/);
+});
+
 test("mobile feedback keeps heart favorites, start navigation, and collapsed tables", () => {
   assert.match(html, /data-copy="startTab"/);
   assert.match(html, /<details class="sensitivity-details">/);
