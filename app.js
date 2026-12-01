@@ -11,11 +11,15 @@ const translations = {
     hardnessTab: "Mohs-Härte",
     propertiesTab: "Eigenschaften",
     startTab: "Start",
+    primaryNavigation: "Hauptnavigation",
+    openNavigation: "Menü öffnen",
+    closeNavigation: "Menü schließen",
     pageTitle: "Finde deinen nächsten Fund.",
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     modeTitle: "Übungsart",
     homeSpecimenLabel: "Dein nächster Fund",
-    anotherSpecimen: "Anderen Stein ansehen",
+    gemstoneCarousel: "Edelsteinbilder",
+    carouselSlideLabel: "Bild {current} von {total}: {name}",
     learningPathToday: "Dein Lernpfad heute",
     learningPathSteps: "Üben · festigen · wiedererkennen",
     settingsTitle: "Einstellungen",
@@ -23,6 +27,7 @@ const translations = {
     photoPackDescription: "Lade weitere Aufnahmen einmalig herunter. Danach sind sie auch offline verfügbar.",
     downloadPhotoPack: "Zusatzbilder laden",
     photoPackDownloading: "Zusatzbilder werden geladen …",
+    photoPackChecking: "Offline-Zusatzbilder werden geprüft …",
     photoPackReady: "{count} Zusatzbilder sind offline verfügbar.",
     photoPackPartial: "{cached} von {total} Zusatzbildern gespeichert. Fehlende Bilder kannst du erneut laden.",
     photoPackNone: "Für dieses Bildpaket sind keine zusätzlichen Aufnahmen verfügbar.",
@@ -30,6 +35,8 @@ const translations = {
     photoPackDownloaded: "Zusatzbilder geladen",
     usePhotoVariety: "Zusatzbilder beim Üben verwenden",
     photoPackProgress: "{cached} von {total} Zusatzbildern gespeichert",
+    photoPackProgressLabel: "Zusatzbilder: {cached} von {total} gespeichert",
+    photoPackCheckingProgress: "{completed} von {total} Zusatzbildern geprüft",
     streak: "Tage in Folge",
     due: "zur Wiederholung",
     specimen: "Stein",
@@ -47,6 +54,14 @@ const translations = {
     reviewDescription: "Wiederholung: zuerst fällige Lernkarten; ohne Fälligkeit wird ein Stein aus deinem Lernpfad gewählt.",
     openLibrary: "Steinbibliothek öffnen",
     homeImageLoading: "Steinbild wird geladen …",
+    loadingImageProgress: "Steinbild wird geladen",
+    loadingDataProgress: "Steinsammlung wird geladen",
+    loadingSensitivityProgress: "Werkstatttabelle wird geladen",
+    loadingWorkshopProgress: "PDF-Werkstatttabelle wird geladen",
+    offlineProgress: "Offline-Bilder werden gespeichert",
+    updateProgress: "App-Aktualisierung wird geladen",
+    updateProgressCount: "{completed} von {total} Aktualisierungsschritten abgeschlossen",
+    importProgress: "Sicherung wird geladen",
     homeImageUnavailable: "Steinbild gerade nicht verfügbar.",
     next: "Nächster Stein",
     source: "Quelle ansehen",
@@ -104,6 +119,7 @@ const translations = {
     offlineMissing: "Offline-Bibliothek noch nicht vollständig",
     offlineRetry: "Tippen zum erneuten Laden der Bilder",
     offlineError: "Offline-Speicherung nicht verfügbar",
+    offlineProgressCount: "{completed} von {total} Offline-Bildern verarbeitet",
     onlineOnly: "Online verfügbar",
     online: "Online",
     offline: "Offline",
@@ -154,13 +170,7 @@ const translations = {
     noNewSeals: "Noch keine neue Auszeichnung",
     sensitivityTitle: "Werkstatt-Empfindlichkeit",
     sensitivityNavShort: "Werkstatt",
-    sensitivityIntro: "Empfindlichkeitsangaben aus der bereitgestellten Tabelle, Seite 42.",
-    sensitivitySource: "Vom Nutzer bereitgestellte Tabelle · Seite 42",
-    sensitivityMarked: "In der Vorlage markiert",
-    sensitivityClear: "Nicht markiert",
     sensitivityQuarterLabel: "{filled} von 4 Abschnitten in der Vorlage dunkel gefüllt",
-    sensitivityNotice: "Die Markierungen werden neutral dargestellt. Die Bedeutung der dunklen Kennzeichnung konnte nicht aus der Vorlage bestätigt werden.",
-    sensitivityLegend: "Legende der Tabelle",
     sensitivityStone: "Stein",
     sensitivityPage: "Seiten",
     sensitivitySearchPlaceholder: "Stein oder Seitenangabe suchen",
@@ -173,11 +183,7 @@ const translations = {
     sensitivityEmpty: "Keine passenden Tabellenzeilen gefunden.",
     sensitivityLoadError: "Die Empfindlichkeitstabelle konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
     sensitivityResults: "{shown} von {total} Einträgen",
-    workshopPdfTitle: "Chemisches Verhalten der Edel- und Schmucksteine",
-    workshopPdfIntro: "Eine separate Werkstatttabelle aus dem bereitgestellten PDF.",
-    workshopPdfSource: "Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A",
-    workshopPdfPages: "PDF mit 3 Seiten; Seitenzahlen sind nicht angegeben.",
-    workshopPdfNote: "Die PDF erklärt ihre Abkürzungen nicht. Originalformulierungen bleiben erhalten; leere Felder und „-“ sind getrennt übernommen. Eine ausdrückliche Legende ist nicht enthalten.",
+    workshopTableTitle: "Weitere Empfindlichkeitstabelle",
     workshopPdfSearch: "Eintrag oder Feldinhalt suchen",
     workshopPdfLoadError: "Die PDF-Tabelle konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
     workshopPdfEmpty: "Keine passenden PDF-Einträge gefunden.",
@@ -257,11 +263,15 @@ const translations = {
     hardnessTab: "Mohs hardness",
     propertiesTab: "Properties",
     startTab: "Start",
+    primaryNavigation: "Main navigation",
+    openNavigation: "Open menu",
+    closeNavigation: "Close menu",
     pageTitle: "Find your next discovery.",
     pageDescription: "Choose your learning goal and start a round at your own pace.",
     modeTitle: "Practice format",
     homeSpecimenLabel: "Your next discovery",
-    anotherSpecimen: "See another stone",
+    gemstoneCarousel: "Gemstone photos",
+    carouselSlideLabel: "Photo {current} of {total}: {name}",
     learningPathToday: "Your learning path today",
     learningPathSteps: "Practice · strengthen · recognize",
     settingsTitle: "Settings",
@@ -269,6 +279,7 @@ const translations = {
     photoPackDescription: "Download extra photographs once. They will then be available offline.",
     downloadPhotoPack: "Download extra photos",
     photoPackDownloading: "Downloading extra photos …",
+    photoPackChecking: "Checking offline extra photos …",
     photoPackReady: "{count} extra photos are available offline.",
     photoPackPartial: "{cached} of {total} extra photos saved. You can retry missing photos.",
     photoPackNone: "No additional photographs are available in this pack.",
@@ -276,6 +287,8 @@ const translations = {
     photoPackDownloaded: "Extra photos downloaded",
     usePhotoVariety: "Use extra photos while practicing",
     photoPackProgress: "{cached} of {total} extra photos saved",
+    photoPackProgressLabel: "Extra photos: {cached} of {total} saved",
+    photoPackCheckingProgress: "{completed} of {total} extra photos checked",
     streak: "day streak",
     due: "ready to review",
     specimen: "Stone",
@@ -293,6 +306,14 @@ const translations = {
     reviewDescription: "Review: practice due items first; if nothing is due, choose a stone from your learning path.",
     openLibrary: "Open the stone library",
     homeImageLoading: "Loading the stone image …",
+    loadingImageProgress: "Loading gemstone image",
+    loadingDataProgress: "Loading gemstone collection",
+    loadingSensitivityProgress: "Loading workshop table",
+    loadingWorkshopProgress: "Loading PDF workshop table",
+    offlineProgress: "Saving offline images",
+    updateProgress: "Loading app update",
+    updateProgressCount: "{completed} of {total} update steps complete",
+    importProgress: "Loading backup",
     homeImageUnavailable: "The stone image is unavailable right now.",
     next: "Next stone",
     source: "View source",
@@ -350,6 +371,7 @@ const translations = {
     offlineMissing: "Offline library is incomplete",
     offlineRetry: "Tap to retry downloading images",
     offlineError: "Offline storage is unavailable",
+    offlineProgressCount: "{completed} of {total} offline images processed",
     onlineOnly: "Available online",
     online: "Online",
     offline: "Offline",
@@ -400,13 +422,7 @@ const translations = {
     noNewSeals: "No new award this time",
     sensitivityTitle: "Workshop sensitivity",
     sensitivityNavShort: "Workshop",
-    sensitivityIntro: "Sensitivity information from the provided table, page 42.",
-    sensitivitySource: "Table provided by the user · page 42",
-    sensitivityMarked: "Marked in the source",
-    sensitivityClear: "Not marked",
     sensitivityQuarterLabel: "{filled} of 4 segments filled dark in the source",
-    sensitivityNotice: "Marks are shown neutrally. The meaning of the dark source mark could not be confirmed.",
-    sensitivityLegend: "Table legend",
     sensitivityStone: "Stone",
     sensitivityPage: "Pages",
     sensitivitySearchPlaceholder: "Search stone or page",
@@ -419,11 +435,7 @@ const translations = {
     sensitivityEmpty: "No matching table rows found.",
     sensitivityLoadError: "The sensitivity table could not be loaded. Reload the page when a connection is available.",
     sensitivityResults: "{shown} of {total} entries",
-    workshopPdfTitle: "Chemical behaviour of precious and ornamental stones",
-    workshopPdfIntro: "A separate workshop table from the provided PDF.",
-    workshopPdfSource: "Benno Bühlmann · Schule für Gestaltung Zürich · Fasser / Goldschmiede GO 17 A",
-    workshopPdfPages: "Three-page PDF; page numbers are not provided.",
-    workshopPdfNote: "The PDF does not define its abbreviations. Original wording is preserved; blank cells and “-” are transcribed separately. No explicit legend is provided.",
+    workshopTableTitle: "Additional sensitivity table",
     workshopPdfSearch: "Search entries or cell text",
     workshopPdfLoadError: "The PDF table could not be loaded. Reload the page when a connection is available.",
     workshopPdfEmpty: "No matching PDF entries found.",
@@ -557,6 +569,9 @@ const STORAGE_KEY = "lernstein-state-v1";
 const StateStore = window.LernsteinState;
 const translationsFor = (key) => translations[state.language][key] || key;
 const ui = {
+  topbar: document.querySelector(".topbar"),
+  topbarMenuButton: document.querySelector("#topbar-menu-button"),
+  topbarNav: document.querySelector("#topbar-nav"),
   libraryCount: document.querySelector("#library-count"),
   offlineButton: document.querySelector("#offline-status"),
   offlineLabel: document.querySelector("#offline-label"),
@@ -589,13 +604,19 @@ const ui = {
   homeDailyBrief: document.querySelector(".home-daily-brief"),
   homeDailyCopy: document.querySelector("#home-daily-copy"),
   homeDailyFill: document.querySelector("#home-daily-fill"),
-  homeMapPanel: document.querySelector(".home-map-panel"),
   homeSpecimen: document.querySelector("#home-specimen"),
   homeSpecimenImage: document.querySelector("#home-specimen-image"),
   homeSpecimenImageStatus: document.querySelector("#home-specimen-image-status"),
+  homeSpecimenImageProgress: document.querySelector("#home-specimen-image-progress"),
+  homeCarouselPagination: document.querySelector("#home-carousel-pagination"),
+  appLoadingProgress: document.querySelector("#app-loading-progress"),
+  offlineProgress: document.querySelector("#offline-progress"),
+  updateProgress: document.querySelector("#update-progress"),
+  sensitivityProgress: document.querySelector("#sensitivity-loading-progress"),
+  workshopProgress: document.querySelector("#workshop-loading-progress"),
+  importProgress: document.querySelector("#import-progress"),
   homeSpecimenName: document.querySelector("#home-specimen-name"),
   homeSpecimenFamily: document.querySelector("#home-specimen-family"),
-  nextFeaturedStone: document.querySelector("#next-featured-stone"),
   workbench: document.querySelector(".workbench"),
   roundConfig: document.querySelector(".round-config"),
   goalScope: document.querySelector("#goal-scope"),
@@ -669,6 +690,11 @@ const ui = {
 let storageAvailable = true;
 let state = StateStore.freshState();
 let updateReady = false;
+let versionLoading = false;
+let updateCheckInProgress = false;
+let updateInstalling = false;
+let updateInstallFailed = false;
+let updateProgressTotal = 0;
 let updateFeedbackKey = "";
 let appVersion = "1.0.0";
 let hasActiveServiceWorker = false;
@@ -716,7 +742,11 @@ let offlineWorker = null;
 let photoPackTotal = 0;
 let photoPackCached = 0;
 let photoPackDownloading = false;
+let photoPackChecking = false;
+let photoPackCheckCompleted = 0;
 let featuredGemId = null;
+let homeCarouselGemIds = [];
+let homeCarouselIndex = 0;
 const recentImageByGem = new Map();
 const selectedImageByGem = new Map();
 let sensitivityRows = [];
@@ -749,6 +779,24 @@ function translate(key, values = {}) {
   return text;
 }
 
+function setTopbarMenuOpen(open, { restoreFocus = false } = {}) {
+  const isOpen = Boolean(open && window.matchMedia("(max-width: 760px)").matches);
+  ui.topbar.classList.toggle("is-menu-open", isOpen);
+  ui.topbarMenuButton.setAttribute("aria-expanded", String(isOpen));
+  ui.topbarMenuButton.setAttribute("aria-label", translationsFor(isOpen ? "closeNavigation" : "openNavigation"));
+  if (restoreFocus) ui.topbarMenuButton.focus();
+}
+
+function syncTopbarCurrentLink(hash = window.location.hash || "#home-config") {
+  ui.topbarNav.querySelectorAll(".topbar-link").forEach((link) => {
+    if (link.hash === hash) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
 function applyLanguage() {
   document.documentElement.lang = state.language;
   document.title = state.language === "de" ? "Lernstein — Edelsteine lernen" : "Lernstein — Learn gemstones";
@@ -762,6 +810,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-aria-copy]").forEach((element) => {
     element.setAttribute("aria-label", translationsFor(element.dataset.ariaCopy));
   });
+  setTopbarMenuOpen(ui.topbarMenuButton.getAttribute("aria-expanded") === "true");
   ui.checkUpdatesButton.querySelector(".update-label").textContent = translationsFor(updateReady ? "reloadApp" : "checkUpdates");
   ui.checkUpdatesButton.querySelector(".update-short").textContent = translationsFor(updateReady ? "reloadAppShort" : "updateShort");
   ui.checkUpdatesButton.setAttribute("aria-label", translationsFor(updateReady ? "reloadApp" : "checkUpdates"));
@@ -788,6 +837,20 @@ function applyLanguage() {
   ui.progressTrack.setAttribute("aria-label", translationsFor("ariaDailyProgress"));
   document.querySelector("#gem-fallback").setAttribute("aria-label", translationsFor("gemAlt"));
   ui.colorSwatches.setAttribute("aria-label", translationsFor("knownColors"));
+  document.querySelectorAll(".image-loading-progress").forEach((progress) => {
+    progress.setAttribute("aria-label", translationsFor("loadingImageProgress"));
+  });
+  if (!ui.updateProgress.hidden) {
+    if (ui.updateProgress.hasAttribute("value")) {
+      setUpdateProgress(Number(ui.updateProgress.value), Number(ui.updateProgress.max));
+    } else {
+      setUpdateProgress();
+    }
+  }
+  if (photoPackTotal > 0) {
+    updatePhotoPackUI(photoPackDownloading ? "loading" : photoPackChecking ? "checking" : "status");
+  }
+  updateHomeSpecimenImageState();
   setOfflineStatus(offlineStatusKind);
 }
 
@@ -931,17 +994,61 @@ function selectGemImage(gem, advance = false) {
   return selected;
 }
 
-function renderHomeSpecimen({ advance = false } = {}) {
+const HOME_CAROUSEL_SIZE = 5;
+
+function getHomeCarouselGems() {
   const candidates = goalBaseGems().filter((candidate) => candidate.image);
-  if (!candidates.some((candidate) => candidate.id === featuredGemId) || advance) {
-    const alternatives = candidates.filter((candidate) => candidate.id !== featuredGemId);
-    const pool = alternatives.length ? alternatives : candidates;
-    featuredGemId = pool[Math.floor(Math.random() * pool.length)]?.id || null;
+  const candidateIds = new Set(candidates.map((candidate) => candidate.id));
+  if (!homeCarouselGemIds.length || homeCarouselGemIds.some((id) => !candidateIds.has(id))) {
+    const preferred = candidates.find((candidate) => candidate.id === featuredGemId)
+      || candidates[Math.floor(Math.random() * candidates.length)];
+    const remaining = candidates.filter((candidate) => candidate.id !== preferred?.id);
+    homeCarouselGemIds = [
+      ...(preferred ? [preferred] : []),
+      ...shuffled(remaining).slice(0, HOME_CAROUSEL_SIZE - 1),
+    ].map((candidate) => candidate.id);
+    homeCarouselIndex = 0;
   }
-  const gem = candidates.find((candidate) => candidate.id === featuredGemId);
+  return homeCarouselGemIds
+    .map((id) => candidates.find((candidate) => candidate.id === id))
+    .filter(Boolean);
+}
+
+function renderHomeCarouselPagination(gems) {
+  const currentDots = [...ui.homeCarouselPagination.querySelectorAll("button")];
+  const canReuseDots = currentDots.length === gems.length
+    && currentDots.every((button, index) => button.dataset.gemId === gems[index].id);
+  if (!canReuseDots) ui.homeCarouselPagination.replaceChildren();
+  ui.homeCarouselPagination.hidden = gems.length <= 1;
+  gems.forEach((gem, index) => {
+    const name = capitalizeName(gem.name[state.language]);
+    const button = canReuseDots ? currentDots[index] : createElement("button", "home-carousel-dot");
+    if (!canReuseDots) {
+      button.type = "button";
+      button.dataset.gemId = gem.id;
+      button.addEventListener("click", () => renderHomeSpecimen({ slideIndex: index }));
+      ui.homeCarouselPagination.append(button);
+    }
+    button.setAttribute("aria-label", translate("carouselSlideLabel", {
+      current: index + 1,
+      total: gems.length,
+      name,
+    }));
+    button.setAttribute("aria-current", String(index === homeCarouselIndex));
+  });
+}
+
+function renderHomeSpecimen({ slideIndex = homeCarouselIndex } = {}) {
+  const candidates = getHomeCarouselGems();
+  homeCarouselIndex = candidates.length
+    ? (slideIndex + candidates.length) % candidates.length
+    : 0;
+  const gem = candidates[homeCarouselIndex];
+  renderHomeCarouselPagination(candidates);
+  featuredGemId = gem?.id || null;
   ui.homeSpecimen.hidden = !gem;
   if (!gem) return;
-  const imagePath = selectGemImage(gem, advance);
+  const imagePath = selectGemImage(gem);
   if (!imagePath) return;
   const imageSrc = new URL(`./${imagePath}`, document.baseURI).href;
   const changed = ui.homeSpecimenImage.src !== imageSrc;
@@ -1012,6 +1119,7 @@ function renderSensitivityTable(query = "") {
 }
 
 async function loadSensitivityTable() {
+  ui.sensitivityProgress.hidden = false;
   try {
     const response = await fetch("./data/sensitivity-table.json");
     if (!response.ok) throw new Error(`Sensitivity table request failed (${response.status})`);
@@ -1022,6 +1130,8 @@ async function loadSensitivityTable() {
     ui.sensitivityStatus.textContent = translationsFor("sensitivityLoadError");
     console.error("Could not load sensitivity table:", error);
     return;
+  } finally {
+    ui.sensitivityProgress.hidden = true;
   }
   renderSensitivityTable();
 }
@@ -1057,6 +1167,7 @@ function renderWorkshopSensitivityTable(query = "") {
 }
 
 async function loadWorkshopSensitivityTable() {
+  ui.workshopProgress.hidden = false;
   try {
     const response = await fetch("./data/workshop-sensitivity-pdf.json");
     if (!response.ok) throw new Error(`Workshop PDF table request failed (${response.status})`);
@@ -1072,30 +1183,36 @@ async function loadWorkshopSensitivityTable() {
     workshopSensitivityColumns = [];
     ui.workshopSensitivityStatus.textContent = translationsFor("workshopPdfLoadError");
     console.error("Could not load workshop PDF sensitivity table:", error);
+  } finally {
+    ui.workshopProgress.hidden = true;
   }
 }
 
 function updateHomeSpecimenImageState() {
+  const statusText = ui.homeSpecimenImageStatus.querySelector("[data-copy]");
   const imageLoaded = ui.homeSpecimenImage.complete && ui.homeSpecimenImage.naturalWidth > 0;
   if (imageLoaded) {
     ui.homeSpecimenImage.hidden = false;
     ui.homeSpecimenImageStatus.hidden = true;
+    ui.homeSpecimenImageProgress.hidden = true;
     ui.homeSpecimen.classList.remove("is-image-loading", "has-image-error");
     return;
   }
 
   if (ui.homeSpecimenImage.complete) {
     ui.homeSpecimenImage.hidden = true;
-    ui.homeSpecimenImageStatus.textContent = translationsFor("homeImageUnavailable");
+    statusText.textContent = translationsFor("homeImageUnavailable");
     ui.homeSpecimenImageStatus.hidden = false;
+    ui.homeSpecimenImageProgress.hidden = true;
     ui.homeSpecimen.classList.remove("is-image-loading");
     ui.homeSpecimen.classList.add("has-image-error");
     return;
   }
 
   ui.homeSpecimenImage.hidden = false;
-  ui.homeSpecimenImageStatus.textContent = translationsFor("homeImageLoading");
+  statusText.textContent = translationsFor("homeImageLoading");
   ui.homeSpecimenImageStatus.hidden = false;
+  ui.homeSpecimenImageProgress.hidden = false;
   ui.homeSpecimen.classList.add("is-image-loading");
   ui.homeSpecimen.classList.remove("has-image-error");
 }
@@ -1174,6 +1291,21 @@ function createElement(tag, className, text) {
   return element;
 }
 
+function trackImageLoading(image, parent = image.parentElement) {
+  if (!parent || image.complete) return;
+  const progress = createElement("progress", "loading-progress image-loading-progress");
+  progress.max = 1;
+  progress.setAttribute("aria-label", translationsFor("loadingImageProgress"));
+  parent.classList.add("has-image-loading-progress");
+  parent.append(progress);
+  const finish = () => {
+    progress.remove();
+    parent.classList.remove("has-image-loading-progress");
+  };
+  image.addEventListener("load", finish, { once: true });
+  image.addEventListener("error", finish, { once: true });
+}
+
 function setGemImage(gem) {
   const oldImage = ui.figure.querySelector(".gem-image");
   if (oldImage) oldImage.remove();
@@ -1193,6 +1325,7 @@ function setGemImage(gem) {
     ui.figure.classList.remove("has-image");
   }, { once: true });
   ui.figure.insertBefore(image, document.querySelector("#gem-fallback"));
+  trackImageLoading(image, ui.figure);
 }
 
 function splitColors(value) {
@@ -1305,6 +1438,7 @@ function renderCrystalSystem(gem) {
     source.rel = "noreferrer";
     const item = createElement("figure", "crystal-diagram");
     item.append(image, caption, source);
+    trackImageLoading(image, item);
     diagrams.append(item);
   }
   ui.crystalSystemVisual.append(title, diagrams);
@@ -1680,6 +1814,7 @@ function renderFlashcard() {
     image.alt = translationsFor("gemAlt");
     image.loading = "lazy";
     card.append(image);
+    trackImageLoading(image, card);
   }
   const label = createElement("span", "flashcard-label", answerRevealed ? translationsFor("knewIt") : translationsFor("reveal"));
   if (answerRevealed) {
@@ -1771,6 +1906,7 @@ function renderMatching() {
       image.alt = `${translationsFor("displayPair")} ${index + 1}`;
       image.loading = "lazy";
       button.append(image);
+      trackImageLoading(image, button);
     }
     button.addEventListener("click", () => selectMatch("right", pair.gem.id));
     right.append(button);
@@ -1933,6 +2069,7 @@ function setRoundControlsVisible(active) {
 }
 
 function showRoundSetup() {
+  setTopbarMenuOpen(false);
   document.body.classList.remove("round-active");
   document.body.classList.remove("round-result-active");
   ui.learningTabs.hidden = false;
@@ -1985,6 +2122,7 @@ function startRound() {
     updateGoalControls();
     return;
   }
+  setTopbarMenuOpen(false);
   roundLength = state.goal.scope === "favorites"
     ? state.mode === "matching" ? Math.ceil(candidates.length / 4) : candidates.length
     : Math.min(ROUND_LENGTH, candidates.length);
@@ -2346,10 +2484,14 @@ function renderCollection(query = "") {
       galleryImage.src = `./${path}`;
       galleryImage.alt = `${capitalizeName(gem.name[state.language])} – ${translationsFor("gemAlt")}`;
       galleryImage.loading = "lazy";
-      gallery.append(galleryImage);
+      const imageFrame = createElement("span", "collection-gallery-item");
+      imageFrame.append(galleryImage);
+      trackImageLoading(galleryImage, imageFrame);
+      gallery.append(imageFrame);
     });
     detailsPanel.append(detailGrid, gallery);
     row.append(image, name, info, ownership, favorite, source, detailsPanel);
+    trackImageLoading(image, row);
     fragment.append(row);
   }
   ui.collectionList.append(fragment);
@@ -2387,6 +2529,11 @@ function switchMode(mode) {
 
 function setOfflineStatus(kind, detail) {
   offlineStatusKind = kind;
+  ui.offlineProgress.hidden = kind !== "checking";
+  if (kind === "checking") {
+    ui.offlineProgress.max = 1;
+    ui.offlineProgress.removeAttribute("value");
+  }
   if (kind === "partial" && Number.isFinite(Number(detail))) offlineMissingCount = Number(detail);
   ui.offlineButton.classList.remove("is-ready", "is-error");
   if (kind === "ready") {
@@ -2418,13 +2565,22 @@ function updatePhotoPackUI(kind = "status") {
   const ready = photoPackTotal > 0 && photoPackCached === photoPackTotal;
   ui.photoVarietyToggle.checked = ready && state.photoVarietyEnabled;
   ui.photoVarietyToggle.disabled = !ready;
-  ui.downloadPhotoPackButton.disabled = photoPackDownloading || photoPackTotal === 0 || ready;
+  ui.downloadPhotoPackButton.disabled = photoPackDownloading || photoPackChecking || photoPackTotal === 0 || ready;
   ui.photoPackProgress.max = Math.max(1, photoPackTotal);
-  ui.photoPackProgress.value = Math.min(photoPackCached, photoPackTotal);
-  ui.photoPackProgress.hidden = photoPackTotal === 0 || (photoPackCached === 0 && !photoPackDownloading);
+  ui.photoPackProgress.value = photoPackChecking
+    ? Math.min(photoPackCheckCompleted, photoPackTotal)
+    : Math.min(photoPackCached, photoPackTotal);
+  ui.photoPackProgress.hidden = photoPackTotal === 0
+    || (photoPackCached === 0 && !photoPackDownloading && !photoPackChecking);
+  ui.photoPackProgress.setAttribute("aria-valuetext", photoPackChecking
+    ? translate("photoPackCheckingProgress", { completed: photoPackCheckCompleted, total: photoPackTotal })
+    : translate("photoPackProgressLabel", { cached: photoPackCached, total: photoPackTotal }));
   if (kind === "loading") {
     ui.photoPackStatus.textContent = translationsFor("photoPackDownloading");
     ui.downloadPhotoPackButton.textContent = translationsFor("photoPackDownloading");
+  } else if (kind === "checking") {
+    ui.photoPackStatus.textContent = translationsFor("photoPackChecking");
+    ui.downloadPhotoPackButton.textContent = translationsFor("photoPackChecking");
   } else if (kind === "error") {
     ui.photoPackStatus.textContent = translationsFor("photoPackError");
     ui.downloadPhotoPackButton.textContent = translationsFor("downloadPhotoPack");
@@ -2466,12 +2622,30 @@ async function registerOfflineWorker() {
     offlineWorker = controller || offlineWorker;
   });
   navigator.serviceWorker.addEventListener("message", (event) => {
-    if (event.data?.type === "OFFLINE_CACHE_STATUS") {
+    if (event.data?.type === "APP_UPDATE_PROGRESS") {
+      if (updateCheckInProgress || updateInstalling) {
+        updateInstalling = true;
+        setUpdateProgress(event.data.completed, event.data.total);
+      }
+    } else if (event.data?.type === "OFFLINE_CACHE_PROGRESS" && offlineStatusKind === "checking") {
+      const { cachedImages, completedImages, totalImages } = event.data;
+      if (Number.isFinite(totalImages) && totalImages > 0) {
+        ui.offlineProgress.max = totalImages;
+        const completed = Number.isFinite(completedImages) ? completedImages : cachedImages || 0;
+        ui.offlineProgress.value = Math.min(completed, totalImages);
+        ui.offlineProgress.hidden = false;
+        ui.offlineProgress.setAttribute("aria-valuetext", translate("offlineProgressCount", {
+          completed,
+          total: totalImages,
+        }));
+      }
+    } else if (event.data?.type === "OFFLINE_CACHE_STATUS") {
       setOfflineStatus(event.data.missing ? "partial" : "ready", event.data.missing);
     } else if (event.data?.type === "PHOTO_PACK_PROGRESS") {
       photoPackCached = event.data.cachedImages || 0;
       photoPackTotal = event.data.totalImages || photoPackTotal;
       photoPackDownloading = true;
+      photoPackChecking = false;
       updatePhotoPackUI("loading");
       ui.photoPackStatus.textContent = translate("photoPackProgress", {
         cached: photoPackCached,
@@ -2481,9 +2655,17 @@ async function registerOfflineWorker() {
       photoPackCached = event.data.cachedImages || 0;
       photoPackTotal = event.data.totalImages || 0;
       photoPackDownloading = false;
+      photoPackChecking = false;
       updatePhotoPackUI();
+    } else if (event.data?.type === "PHOTO_PACK_CHECK_PROGRESS") {
+      photoPackCached = event.data.cachedImages || 0;
+      photoPackTotal = event.data.totalImages || photoPackTotal;
+      photoPackCheckCompleted = event.data.completedImages || 0;
+      photoPackChecking = true;
+      updatePhotoPackUI("checking");
     } else if (event.data?.type === "PHOTO_PACK_ERROR") {
       photoPackDownloading = false;
+      photoPackChecking = false;
       updatePhotoPackUI("error");
     }
   });
@@ -2530,6 +2712,9 @@ function exportData() {
 }
 
 async function importData(file) {
+  ui.importProgress.hidden = false;
+  ui.importProgress.max = 1;
+  ui.importProgress.removeAttribute("value");
   try {
     const restored = StateStore.parseBackup(await file.text());
     const knownIds = new Set(gemstones.map((gem) => gem.id));
@@ -2549,6 +2734,8 @@ async function importData(file) {
   } catch (error) {
     console.error("Could not restore Lernstein data:", error);
     showDataFeedback(translationsFor("importError"), true);
+  } finally {
+    ui.importProgress.hidden = true;
   }
 }
 
@@ -2600,7 +2787,34 @@ function showUpdateFeedback(key) {
   ui.updateFeedback.hidden = false;
 }
 
+function setUpdateProgress(completed, total) {
+  ui.updateProgress.hidden = false;
+  if (Number.isFinite(total) && total > 0 && Number.isFinite(completed)) {
+    updateProgressTotal = total;
+    ui.updateProgress.max = total;
+    ui.updateProgress.value = Math.min(Math.max(completed, 0), total);
+    ui.updateProgress.setAttribute("aria-valuetext", translate("updateProgressCount", {
+      completed: ui.updateProgress.value,
+      total,
+    }));
+    return;
+  }
+  ui.updateProgress.max = 1;
+  ui.updateProgress.removeAttribute("value");
+  ui.updateProgress.removeAttribute("aria-valuetext");
+}
+
+function clearUpdateProgressWhenIdle() {
+  if (!versionLoading && !updateCheckInProgress && !updateInstalling && !updateReady) {
+    ui.updateProgress.hidden = true;
+    ui.updateProgress.removeAttribute("value");
+    ui.updateProgress.removeAttribute("aria-valuetext");
+  }
+}
+
 async function loadAppVersion() {
+  versionLoading = true;
+  setUpdateProgress();
   try {
     const response = await fetch("./version.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Version request failed (${response.status})`);
@@ -2611,6 +2825,9 @@ async function loadAppVersion() {
     appVersion = metadata.version;
   } catch (error) {
     console.error("Could not load app version:", error);
+  } finally {
+    versionLoading = false;
+    clearUpdateProgressWhenIdle();
   }
   ui.appVersion.textContent = `v${appVersion}`;
   ui.appVersion.setAttribute("aria-label", translate("versionLabel", { version: appVersion }));
@@ -2618,6 +2835,13 @@ async function loadAppVersion() {
 
 function markUpdateReady() {
   updateReady = true;
+  updateInstalling = false;
+  updateInstallFailed = false;
+  if (updateProgressTotal > 0) {
+    setUpdateProgress(updateProgressTotal, updateProgressTotal);
+  } else {
+    ui.updateProgress.hidden = true;
+  }
   ui.checkUpdatesButton.querySelector(".update-label").textContent = translate("reloadApp");
   ui.checkUpdatesButton.querySelector(".update-short").textContent = translate("reloadAppShort");
   ui.checkUpdatesButton.setAttribute("aria-label", translate("reloadApp"));
@@ -2630,12 +2854,23 @@ function watchInstallingWorker(registration) {
   if (!worker) return;
   worker.addEventListener("statechange", () => {
     if (worker.state === "installed" && navigator.serviceWorker.controller) markUpdateReady();
+    else if (worker.state === "redundant") {
+      updateInstalling = false;
+      updateInstallFailed = true;
+      showUpdateFeedback("updateError");
+      clearUpdateProgressWhenIdle();
+    }
   });
 }
 
 async function checkForUpdates() {
+  updateCheckInProgress = true;
+  updateInstalling = false;
+  updateInstallFailed = false;
+  setUpdateProgress();
   ui.checkUpdatesButton.disabled = true;
   showUpdateFeedback("checkingUpdates");
+  let updateFound = false;
   try {
     const versionResponse = await fetch("./version.json", { cache: "no-store" });
     if (!versionResponse.ok) throw new Error(`Version request failed (${versionResponse.status})`);
@@ -2655,9 +2890,12 @@ async function checkForUpdates() {
       showUpdateFeedback("currentVersion");
       return;
     }
-    let updateFound = Boolean(registration.installing || registration.waiting);
+    updateFound = Boolean(registration.installing || registration.waiting);
     const onUpdateFound = () => {
       updateFound = true;
+      updateInstalling = true;
+      updateInstallFailed = false;
+      setUpdateProgress();
       watchInstallingWorker(registration);
       showUpdateFeedback("updateFound");
     };
@@ -2669,6 +2907,8 @@ async function checkForUpdates() {
       markUpdateReady();
     } else if (registration.installing) {
       updateFound = true;
+      updateInstalling = true;
+      setUpdateProgress();
       showUpdateFeedback("updateFound");
     } else if (!updateFound) {
       showUpdateFeedback("currentVersion");
@@ -2677,24 +2917,65 @@ async function checkForUpdates() {
     console.error("Could not check for app updates:", error);
     showUpdateFeedback("updateError");
   } finally {
+    updateCheckInProgress = false;
+    if (updateFound && !updateReady && !updateInstallFailed) updateInstalling = true;
+    clearUpdateProgressWhenIdle();
     ui.checkUpdatesButton.disabled = false;
   }
 }
 
 function wireControls() {
+  syncTopbarCurrentLink();
+  ui.topbarMenuButton.addEventListener("click", () => {
+    setTopbarMenuOpen(ui.topbarMenuButton.getAttribute("aria-expanded") !== "true");
+  });
+  ui.topbarNav.addEventListener("click", (event) => {
+    const link = event.target.closest?.(".topbar-link");
+    if (!link) return;
+    syncTopbarCurrentLink(link.hash);
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    setTopbarMenuOpen(false);
+    document.querySelector(link.hash)?.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || ui.topbarMenuButton.getAttribute("aria-expanded") !== "true") return;
+    event.preventDefault();
+    setTopbarMenuOpen(false, { restoreFocus: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (!window.matchMedia("(max-width: 760px)").matches
+      || ui.topbarMenuButton.getAttribute("aria-expanded") !== "true"
+      || ui.topbarMenuButton.contains(event.target)
+      || ui.topbarNav.contains(event.target)) return;
+    setTopbarMenuOpen(false);
+  });
+  window.addEventListener("hashchange", () => {
+    syncTopbarCurrentLink();
+    setTopbarMenuOpen(false);
+  });
+  window.addEventListener("resize", () => setTopbarMenuOpen(false));
   ui.learningTabs.addEventListener("scroll", updateLearningTabScrollCue, { passive: true });
   window.addEventListener("resize", updateLearningTabScrollCue);
   ui.homeSpecimenImage.addEventListener("load", updateHomeSpecimenImageState);
   ui.homeSpecimenImage.addEventListener("error", updateHomeSpecimenImageState);
-  ui.nextFeaturedStone.addEventListener("click", () => renderHomeSpecimen({ advance: true }));
-  let homeWheelLocked = false;
-  ui.homeMapPanel?.addEventListener("wheel", (event) => {
-    if (homeWheelLocked || Math.abs(event.deltaY) < 16) return;
-    event.preventDefault();
-    homeWheelLocked = true;
-    renderHomeSpecimen({ advance: true });
-    window.setTimeout(() => { homeWheelLocked = false; }, 420);
-  }, { passive: false });
+  let homeSwipeStart = null;
+  ui.homeSpecimen.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || homeSwipeStart || event.target.closest("button, a")) return;
+    homeSwipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+  });
+  window.addEventListener("pointerup", (event) => {
+    if (!homeSwipeStart || homeSwipeStart.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - homeSwipeStart.x;
+    const deltaY = event.clientY - homeSwipeStart.y;
+    homeSwipeStart = null;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    const direction = deltaX < 0 ? 1 : -1;
+    renderHomeSpecimen({ slideIndex: homeCarouselIndex + direction });
+  });
+  window.addEventListener("pointercancel", (event) => {
+    if (homeSwipeStart?.pointerId !== event.pointerId) return;
+    homeSwipeStart = null;
+  });
   ui.modes.forEach((button) => {
     button.addEventListener("focus", () => updateModeDescription(button.dataset.mode));
     button.addEventListener("pointerenter", () => updateModeDescription(button.dataset.mode));
@@ -2805,7 +3086,11 @@ function wireControls() {
     checkForUpdates();
   });
   ui.offlineButton.addEventListener("click", () => {
-    offlineWorker?.postMessage({ type: "PRECACHE_IMAGES" });
+    if (!offlineWorker) {
+      setOfflineStatus("error");
+      return;
+    }
+    offlineWorker.postMessage({ type: "PRECACHE_IMAGES" });
     setOfflineStatus("checking");
   });
   window.addEventListener("offline", () => setOfflineStatus("offline"));
@@ -2860,6 +3145,7 @@ async function start() {
     if (!Array.isArray(data) || data.length === 0) throw new Error("Dataset is empty or malformed");
     gemstones = data.filter((gem) => gem.name?.de && gem.name?.en && gem.properties && gem.source?.de && gem.source?.en);
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
+    ui.appLoadingProgress.hidden = true;
     photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
     updatePhotoPackUI();
     ui.libraryCount.textContent = translate("sourceCount", { count: gemstones.length });
@@ -2871,14 +3157,9 @@ async function start() {
     void loadSensitivityTable();
     void loadWorkshopSensitivityTable();
     registerOfflineWorker();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.setInterval(() => {
-        if (document.hidden || roundActive || ui.homeSpecimen.matches(":hover") || ui.homeSpecimen.contains(document.activeElement)) return;
-        renderHomeSpecimen({ advance: true });
-      }, 9000);
-    }
   } catch (error) {
     console.error("Could not load local gemstone data:", error);
+    ui.appLoadingProgress.hidden = true;
     ui.answerArea.replaceChildren(createElement("p", "empty-state", translationsFor("loadError")));
     ui.collectionStatus.textContent = translationsFor("loadError");
     setOfflineStatus("error");
