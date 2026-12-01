@@ -46,15 +46,32 @@ test("top navigation is a localized keyboard-operable mobile disclosure", () => 
     assert.match(html, new RegExp(`id="${id}"[^>]*tabindex="-1"`));
   }
   assert.match(app, /function setTopbarMenuOpen/);
+  assert.match(app, /max-width: 1016px/);
   assert.match(app, /event\.key !== "Escape"/);
   assert.match(app, /document\.querySelector\(link\.hash\)\?\.focus/);
   assert.match(app, /addEventListener\("hashchange"/);
   assert.match(app, /openNavigation: "Menü öffnen"/);
   assert.match(app, /closeNavigation: "Close menu"/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.topbar \{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto minmax\(0, 1fr\)/s);
+  assert.match(css, /\.topbar-nav \{[^}]*justify-content:\s*center/s);
+  assert.match(css, /\.topbar-tools \{[^}]*justify-self:\s*end/s);
   assert.match(css, /@media \(max-width: 1400px\)\s*\{\s*\.topbar\s*\{/);
-  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.topbar\.is-menu-open \.topbar-menu-panel/);
+  assert.match(css, /@media \(max-width: 1016px\)[\s\S]*?\.topbar\.is-menu-open \.topbar-menu-panel/);
   assert.match(css, /\.topbar-link\[aria-current="location"\]/);
+});
+
+test("streak and review stats sit in the start-screen heading with compact mobile spacing", () => {
+  const headingStart = html.indexOf('<section class="study-heading"');
+  const statsStart = html.indexOf('<div class="study-stats"');
+  const homeConfigStart = html.indexOf('<section id="home-config"');
+
+  assert.ok(headingStart >= 0 && headingStart < statsStart && statsStart < homeConfigStart);
+  assert.equal([...html.matchAll(/id="streak-value"/g)].length, 1);
+  assert.equal([...html.matchAll(/id="due-value"/g)].length, 1);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.study-heading\s*\{[^}]*flex-direction:\s*column/s);
+  assert.match(css, /@media \(max-width: 430px\)[\s\S]*?\.study-stats\s*\{[^}]*gap:\s*10px/s);
 });
 
 test("top status actions are icon-first exclusive panels inside the mobile menu", () => {
@@ -139,4 +156,9 @@ test("round mode sticks only the typed answer form and keeps keyboard-aware posi
   assert.doesNotMatch(css, /\.round-active \.specimen-side\s*\{[^}]*position:\s*sticky/s);
   assert.match(app, /form\.append\(input, submit\)/);
   assert.match(css, /body\.keyboard-open/);
+});
+
+test("the color sample is hidden only while a learning round is active", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.round-active \.color-reading\s*\{\s*display:\s*none\s*!important;\s*\}/);
 });
