@@ -1950,6 +1950,7 @@ function showRoundSetup() {
   document.querySelector(".progress-section").hidden = false;
   document.querySelector(".collection-section").hidden = false;
   roundActive = false;
+  updateViewportInsets();
   roundAnswered = 0;
   roundCorrect = 0;
   roundQueue = [];
@@ -2016,6 +2017,7 @@ function startRound() {
   replayMotion(ui.workbench, "is-entering", 360);
   replayMotion(document.querySelector(".specimen-side"), "is-entering", 380);
   replayMotion(document.querySelector(".exercise-side"), "is-entering", 440);
+  updateViewportInsets();
   document.querySelector(".workbench").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2580,6 +2582,25 @@ function updateViewportInsets() {
     ? Math.max(0, window.innerHeight - visual.height - visual.offsetTop)
     : 0;
   document.documentElement.style.setProperty("--keyboard-inset", `${keyboardInset}px`);
+  const keyboardOpen = roundActive && keyboardInset > 80;
+  document.body.classList.toggle("keyboard-open", keyboardOpen);
+  const specimenSide = document.querySelector(".round-active .specimen-side");
+  const specimenFigure = document.querySelector(".round-active .specimen-figure");
+  const specimenCaption = document.querySelector(".round-active .specimen-caption");
+  const colorReading = document.querySelector(".round-active .color-reading");
+  const gemImage = document.querySelector(".round-active .gem-image");
+  if (specimenSide) {
+    specimenSide.style.minHeight = keyboardOpen ? "92px" : "";
+    specimenSide.style.maxHeight = keyboardOpen ? "112px" : "";
+  }
+  if (specimenFigure) {
+    specimenFigure.style.height = keyboardOpen ? "82px" : "";
+    specimenFigure.style.minHeight = keyboardOpen ? "82px" : "";
+    specimenFigure.style.maxHeight = keyboardOpen ? "82px" : "";
+  }
+  if (gemImage) gemImage.style.maxHeight = keyboardOpen ? "72px" : "";
+  if (specimenCaption) specimenCaption.style.display = keyboardOpen ? "none" : "";
+  if (colorReading) colorReading.style.display = keyboardOpen ? "none" : "";
 }
 
 function showUpdateFeedback(key) {
