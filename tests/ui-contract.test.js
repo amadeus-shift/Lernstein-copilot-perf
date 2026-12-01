@@ -29,3 +29,22 @@ test("all static UI selectors used during app startup exist in the page", () => 
     }
   }
 });
+
+test("mobile feedback keeps heart favorites, start navigation, and collapsed tables", () => {
+  assert.match(html, /data-copy="startTab"/);
+  assert.match(html, /<details class="sensitivity-details">/);
+  assert.match(html, /<details class="workshop-pdf-section">/);
+  assert.match(app, /"♥"/);
+  assert.match(app, /normalizeHardnessDisplay/);
+  assert.doesNotMatch(html, />Präparat</);
+});
+
+test("round mode includes sticky specimen and keyboard-aware answer positioning", () => {
+  assert.match(app, /keyboard-open/);
+  assert.match(app, /keyboardInset/);
+  assert.match(app, /--keyboard-inset/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /top: env\(safe-area-inset-top\)/);
+  assert.match(css, /bottom: calc\(var\(--keyboard-inset\)/);
+  assert.match(css, /body\.keyboard-open/);
+});

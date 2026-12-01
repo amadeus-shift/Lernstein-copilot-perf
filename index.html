@@ -40,12 +40,13 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           <span class="brand-name">Lernstein</span>
         </a>
         <nav class="topbar-nav" aria-label="App-Bereiche">
-          <a class="topbar-link" href="#collection-section" data-copy="collectionTitle">Steinbibliothek</a>
+          <a class="topbar-link" href="#home-config" data-copy="startTab"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
+          <a class="topbar-link" href="#collection-section"><span aria-hidden="true">◈</span><span data-copy="collectionTitle">Steinbibliothek</span></a>
           <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
-            <span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
+            <span aria-hidden="true">⚒</span><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
             <span class="topbar-link-short" data-copy="sensitivityNavShort">Werkstatt</span>
           </a>
-          <a class="topbar-link" href="#settings-section" data-copy="settingsTitle">Einstellungen</a>
+          <a class="topbar-link" href="#settings-section"><span aria-hidden="true">⚙</span><span data-copy="settingsTitle">Einstellungen</span></a>
         </nav>
         <div class="topbar-tools">
           <span id="library-count" class="library-count"></span>
@@ -53,7 +54,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             <span class="status-dot" aria-hidden="true"></span>
             <span id="offline-label">Offline-Daten werden geprüft …</span>
           </button>
-          <span id="app-version" class="app-version" aria-label="App-Version">v1.3.4</span>
+          <span id="app-version" class="app-version" aria-label="App-Version">v1.3.6</span>
           <div class="update-control">
             <button id="check-updates-button" class="tool-button update-button" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
@@ -173,10 +174,10 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         </section>
 
         <div class="workbench" hidden>
-          <section class="specimen-side" aria-label="Edelstein-Präparat">
+          <section class="specimen-side" aria-label="Edelstein">
             <div class="specimen-label">
               <span class="specimen-index" id="specimen-index">— / —</span>
-              <span class="specimen-kind" data-copy="specimen">Präparat</span>
+              <span class="specimen-kind" data-copy="specimen">Stein</span>
             </div>
             <figure class="specimen-figure" id="specimen-figure">
               <svg id="gem-fallback" class="gem-fallback" viewBox="0 0 300 300" role="img" aria-label="Facettierte Edelsteinzeichnung">
@@ -334,6 +335,9 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             <span><span class="sensitivity-mark" aria-hidden="true"></span><span data-copy="sensitivityClear">Nicht markiert</span></span>
           </div>
           <p class="sensitivity-notice" data-copy="sensitivityNotice">Die Markierungen werden neutral dargestellt. Die Bedeutung der dunklen Kennzeichnung konnte nicht aus der Vorlage bestätigt werden.</p>
+          <details class="sensitivity-details">
+            <summary><span data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span><span aria-hidden="true">＋</span></summary>
+            <div class="sensitivity-details-content">
           <label class="sensitivity-search-label" for="sensitivity-search">
             <span data-copy="searchLabel">Steine durchsuchen</span>
             <input id="sensitivity-search" type="search" data-placeholder="sensitivitySearchPlaceholder" placeholder="Stein oder Seitenangabe suchen">
@@ -355,7 +359,11 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             </table>
           </div>
           <p id="sensitivity-status" class="sensitivity-status" role="status"></p>
-          <div class="workshop-pdf-section">
+            </div>
+          </details>
+          <details class="workshop-pdf-section">
+            <summary><span data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</span><span aria-hidden="true">＋</span></summary>
+            <div class="workshop-pdf-content">
             <div class="workshop-pdf-heading">
               <div>
                 <h3 id="workshop-pdf-title" data-copy="workshopPdfTitle">Chemisches Verhalten der Edel- und Schmucksteine</h3>
@@ -389,7 +397,8 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               </table>
             </div>
             <p id="workshop-sensitivity-status" class="sensitivity-status" role="status"></p>
-          </div>
+            </div>
+          </details>
         </section>
 
         <section id="settings-section" class="data-tools" aria-labelledby="settings-title">
