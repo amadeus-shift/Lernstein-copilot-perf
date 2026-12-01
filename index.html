@@ -9,7 +9,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
 <html lang="de">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f5efe5">
     <meta name="description" content="Lerne Edelsteine und ihre Eigenschaften mit Lernstein — zweisprachig, kostenlos und offline.">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,10 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         </a>
         <nav class="topbar-nav" aria-label="App-Bereiche">
           <a class="topbar-link" href="#collection-section" data-copy="collectionTitle">Steinbibliothek</a>
-          <a class="topbar-link" href="#sensitivity-section" data-copy="sensitivityTitle">Werkstatt-Tabelle</a>
+          <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
+            <span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
+            <span class="topbar-link-short" data-copy="sensitivityNavShort">Werkstatt</span>
+          </a>
           <a class="topbar-link" href="#settings-section" data-copy="settingsTitle">Einstellungen</a>
         </nav>
         <div class="topbar-tools">
@@ -50,7 +53,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             <span class="status-dot" aria-hidden="true"></span>
             <span id="offline-label">Offline-Daten werden geprüft …</span>
           </button>
-          <span id="app-version" class="app-version" aria-label="App-Version">v1.3.3</span>
+          <span id="app-version" class="app-version" aria-label="App-Version">v1.3.4</span>
           <div class="update-control">
             <button id="check-updates-button" class="tool-button update-button" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>

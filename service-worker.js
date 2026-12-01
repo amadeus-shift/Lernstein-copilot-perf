@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v14";
+const CACHE_NAME = "lernstein-v15";
 const PHOTO_CACHE_NAME = "lernstein-photo-pack-v1";
 const BASE_URL = self.registration.scope;
 const CRYSTAL_SYSTEM_IMAGES = [
