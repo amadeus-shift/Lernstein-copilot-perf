@@ -244,10 +244,6 @@ const translations = {
     importError: "Sicherung konnte nicht gelesen werden. Deine vorhandenen Daten sind unverändert.",
     noOwnedStones: "Deine sicher gelernten Steine erscheinen hier.",
     modeUnavailable: "Für dieses Lernziel sind nicht genügend unterschiedliche Antworten verfügbar.",
-    themePreferenceLabel: "Erscheinungsbild",
-    themeAutomatic: "Automatisch · dunkel von 21:00 bis 07:30",
-    themeLight: "Hell",
-    themeDark: "Dunkel",
     moreDetails: "Sammlung & mehr",
     crystalDiagram: "Kristallform aus dem Quellen-Steckbrief",
     crystalImageAlt: "Kristallform von {stone} ({system})",
@@ -532,10 +528,6 @@ const translations = {
     importError: "Could not read the backup. Your existing data is unchanged.",
     noOwnedStones: "Stones you have confidently learned will appear here.",
     modeUnavailable: "This learning goal does not have enough distinct answers for this format.",
-    themePreferenceLabel: "Appearance",
-    themeAutomatic: "Automatic · dark from 21:00 to 07:30",
-    themeLight: "Light",
-    themeDark: "Dark",
     moreDetails: "Collection & more",
     crystalDiagram: "Crystal form from the source profile",
     crystalImageAlt: "Crystal form of {stone} ({system})",
@@ -660,8 +652,6 @@ const ui = {
   installDialogClose: document.querySelector("#install-dialog-close"),
   languageButton: document.querySelector("#language-button"),
   themeButton: document.querySelector("#theme-button"),
-  themePreference: document.querySelector("#theme-preference"),
-  homeGreeting: document.querySelector("#home-greeting"),
   learningTabsShell: document.querySelector(".learning-tabs-shell"),
   learningAreaSelector: document.querySelector("#learning-area-selector"),
   learningAreaSummary: document.querySelector("#learning-area-summary"),
@@ -963,7 +953,6 @@ function applyLanguage() {
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
   ui.installPanelTrigger.setAttribute("aria-label", translationsFor("install"));
   ui.soundToggle.checked = state.soundEnabled;
-  ui.themePreference.value = state.theme;
   refreshOfflineStatusCopy();
   ui.installDialogCopy.textContent = /Firefox\//i.test(navigator.userAgent)
     ? translationsFor("installFirefoxHint")
@@ -1000,6 +989,10 @@ function applyLanguage() {
 }
 
 function setTheme() {
+  if (state.themeOverride && state.themeOverrideDate !== todayKey()) {
+    state.themeOverride = null;
+    state.themeOverrideDate = null;
+  }
   const theme = getEffectiveTheme();
   document.documentElement.dataset.theme = theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -1009,18 +1002,18 @@ function setTheme() {
 }
 
 function getEffectiveTheme(date = new Date()) {
-  return state.theme === "auto"
-    ? StateStore.isAutomaticDarkTime(date) ? "dark" : "light"
-    : state.theme;
+  return StateStore.effectiveTheme(state.theme, state.themeOverride, state.themeOverrideDate, date);
 }
 
 function scheduleAppearanceChange() {
   clearTimeout(appearanceTimer);
-  if (state.theme !== "auto") return;
   const now = new Date();
   const minutes = now.getHours() * 60 + now.getMinutes();
   const next = new Date(now);
-  if (minutes < 7 * 60 + 30) {
+  if (state.themeOverride && state.themeOverrideDate === todayKey(now)) {
+    next.setDate(next.getDate() + 1);
+    next.setHours(0, 0, 0, 0);
+  } else if (minutes < 7 * 60 + 30) {
     next.setHours(7, 30, 0, 0);
   } else if (minutes < 21 * 60) {
     next.setHours(21, 0, 0, 0);
@@ -1028,7 +1021,14 @@ function scheduleAppearanceChange() {
     next.setDate(next.getDate() + 1);
     next.setHours(7, 30, 0, 0);
   }
-  appearanceTimer = setTimeout(setTheme, Math.max(1000, next.getTime() - now.getTime() + 100));
+  appearanceTimer = setTimeout(() => {
+    if (state.themeOverrideDate && state.themeOverrideDate !== todayKey()) {
+      state.themeOverride = null;
+      state.themeOverrideDate = null;
+      persist();
+    }
+    setTheme();
+  }, Math.max(1000, next.getTime() - now.getTime() + 100));
 }
 
 function updateGreeting() {
@@ -1036,8 +1036,7 @@ function updateGreeting() {
   if (roundActive || ui.homeConfig.hidden) return;
   const now = new Date();
   const period = StateStore.greetingPeriod(now);
-  ui.homeGreeting.textContent = translationsFor(`greeting${period[0].toUpperCase()}${period.slice(1)}`);
-  ui.homeGreeting.hidden = false;
+  ui.pageTitle.textContent = translationsFor(`greeting${period[0].toUpperCase()}${period.slice(1)}`);
   const minutes = now.getHours() * 60 + now.getMinutes();
   const next = new Date(now);
   if (minutes < 11 * 60) {
@@ -1738,17 +1737,12 @@ function renderHeadings() {
     button.setAttribute("aria-pressed", String(active));
     button.disabled = !isModeAvailable("matching", state.category, button.dataset.matchingVariant);
   });
+  ui.pageDescription.textContent = translationsFor("pageDescription");
   if (state.category === "names") {
-    ui.pageTitle.textContent = translationsFor("names");
-    ui.pageDescription.textContent = translationsFor("pageDescription");
     ui.question.textContent = translationsFor("questionName");
   } else if (state.category === "hardness") {
-    ui.pageTitle.textContent = translationsFor("hardnessTab");
-    ui.pageDescription.textContent = translationsFor("questionHardness");
     ui.question.textContent = translationsFor("questionHardness");
   } else {
-    ui.pageTitle.textContent = translationsFor("propertiesTab");
-    ui.pageDescription.textContent = getPropertyLabel();
     const propertyLabel = getPropertyLabel();
     ui.question.textContent = translate("questionProperty", {
       property: state.language === "de" ? propertyLabel : propertyLabel.toLowerCase(),
@@ -3624,14 +3618,17 @@ function wireControls() {
     updateGreeting();
   });
   ui.themeButton.addEventListener("click", () => {
-    state.theme = getEffectiveTheme() === "light" ? "dark" : "light";
+    const nextTheme = getEffectiveTheme() === "light" ? "dark" : "light";
+    state.theme = "auto";
+    state.themeOverride = nextTheme;
+    state.themeOverrideDate = todayKey();
     setTheme();
     persist();
   });
-  ui.themePreference.addEventListener("change", () => {
-    state.theme = ui.themePreference.value;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
     setTheme();
-    persist();
+    updateGreeting();
   });
   ui.collectionSearch.addEventListener("input", () => renderCollection(ui.collectionSearch.value));
   ui.sensitivitySearch.addEventListener("input", () => renderSensitivityTable(ui.sensitivitySearch.value));

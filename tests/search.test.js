@@ -63,4 +63,9 @@ test("local time helpers use the required greeting and dark-theme boundaries", (
   assert.equal(StateStore.isAutomaticDarkTime(at(7, 30)), false);
   assert.equal(StateStore.isAutomaticDarkTime(at(20, 59)), false);
   assert.equal(StateStore.isAutomaticDarkTime(at(21, 0)), true);
+  assert.equal(StateStore.effectiveTheme("auto", null, null, at(7, 29)), "dark");
+  assert.equal(StateStore.effectiveTheme("auto", null, null, at(7, 30)), "light");
+  assert.equal(StateStore.effectiveTheme("auto", null, null, at(21, 0)), "dark");
+  assert.equal(StateStore.effectiveTheme("auto", "light", "2026-12-02", at(23, 59)), "light");
+  assert.equal(StateStore.effectiveTheme("auto", "light", "2026-12-02", new Date(2026, 11, 3, 0, 0)), "dark");
 });
