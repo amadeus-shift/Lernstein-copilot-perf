@@ -18,7 +18,6 @@ const translations = {
     closeNavigation: "Menü schließen",
     retryOfflineImages: "Offline-Bilder laden",
     soundEnabled: "Töne bei Antworten, Menüs und Rundenenden",
-    pageTitle: "Finde deinen nächsten Fund.",
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
     greetingMorning: "Guten Morgen",
     greetingDay: "Guten Tag",
@@ -302,7 +301,6 @@ const translations = {
     closeNavigation: "Close menu",
     retryOfflineImages: "Load offline images",
     soundEnabled: "Sounds for answers, menus, and round endings",
-    pageTitle: "Find your next discovery.",
     pageDescription: "Choose your learning goal and start a round at your own pace.",
     greetingMorning: "Good morning",
     greetingDay: "Good afternoon",
@@ -1045,7 +1043,7 @@ function updateGreeting() {
     next.setHours(18, 0, 0, 0);
   } else {
     next.setDate(next.getDate() + 1);
-    next.setHours(0, 0, 0, 0);
+    next.setHours(11, 0, 0, 0);
   }
   greetingTimer = setTimeout(updateGreeting, Math.max(1000, next.getTime() - now.getTime() + 100));
 }

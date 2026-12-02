@@ -41,6 +41,27 @@ test("the current app version is visible in settings and updates with the header
   assert.match(app, /function loadAppVersion\(\)[\s\S]*?renderAppVersion\(\)/);
 });
 
+test("the homepage heading is a localized time-of-day greeting, not a learning category", () => {
+  const greetings = ["Morning", "Day", "Evening"];
+
+  assert.match(html, /<h1 id="page-title">Guten Morgen<\/h1>/);
+  assert.doesNotMatch(html, /<h1 id="page-title"[^>]*data-copy=/);
+  assert.doesNotMatch(app, /pageTitle:\s*"/);
+  for (const language of ["de", "en"]) {
+    const values = greetings.map((period) => {
+      const matches = [...app.matchAll(new RegExp(`greeting${period}:\\s*"([^"]+)"`, "g"))];
+      assert.equal(matches.length, 2, `both languages should define greeting${period}`);
+      return matches[language === "de" ? 0 : 1][1];
+    });
+    assert.deepEqual(values, language === "de"
+      ? ["Guten Morgen", "Guten Tag", "Guten Abend"]
+      : ["Good morning", "Good afternoon", "Good evening"]);
+  }
+  assert.match(app, /function updateGreeting\(\)[\s\S]*?StateStore\.greetingPeriod\(now\)[\s\S]*?translationsFor\(`greeting\$\{period/);
+  assert.match(app, /function updateGreeting\(\)[\s\S]*?if \(roundActive \|\| ui\.homeConfig\.hidden\) return/);
+  assert.match(app, /function updateGreeting\(\)[\s\S]*?next\.setHours\(11, 0, 0, 0\)/);
+});
+
 test("mobile feedback keeps heart favorites, start navigation, and collapsed tables", () => {
   assert.match(html, /data-copy="startTab"/);
   assert.match(html, /<details class="sensitivity-details">/);
@@ -157,7 +178,8 @@ test("the image-led flip card and immediate self-rating transition are flashcard
 });
 
 test("the start heading uses a localized greeting without a category title or theme selector", () => {
-  assert.match(html, /<h1 id="page-title"[^>]*>Finde deinen nächsten Fund\.<\/h1>/);
+  assert.match(html, /<h1 id="page-title">Guten Morgen<\/h1>/);
+  assert.doesNotMatch(html, /<h1 id="page-title"[^>]*data-copy=/);
   assert.doesNotMatch(html, /id="home-greeting"|id="theme-preference"/);
   assert.doesNotMatch(app, /ui\.pageTitle\.textContent = translationsFor\("(?:names|hardnessTab|propertiesTab)"\)/);
   assert.match(app, /ui\.pageTitle\.textContent = translationsFor\(`greeting/);
