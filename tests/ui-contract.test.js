@@ -123,9 +123,10 @@ test("the image-led flip card and immediate self-rating transition are flashcard
   assert.match(renderer, /const actions = appendFlashcardRatingActions\(wrapper\);\s*if \(hasAnswered\) actions\.querySelectorAll\("button"\)/);
   assert.match(rating, /ui\.next\.hidden = false/);
   assert.match(app, /document\.body\.classList\.toggle\("round-flashcard", active && state\.mode === "flashcard"\)/);
+  assert.match(app, /const leaveButtonTarget = active && state\.mode === "flashcard"[\s\S]*?\.exercise-topline[\s\S]*?prepend\(ui\.leaveRoundButton\)/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.round-active\.round-flashcard \.specimen-side\s*\{\s*display:\s*none/);
-  assert.match(css, /\.round-active\.round-flashcard \.question-block\s*\{\s*order:\s*-1/);
+  assert.doesNotMatch(css, /\.round-active\.round-flashcard \.question-block\s*\{\s*order:\s*-1/);
   assert.match(css, /\.flashcard-front\[aria-hidden="true"\][\s\S]*?\.flashcard-back\[aria-hidden="true"\]\s*\{\s*visibility:\s*hidden/);
   assert.match(css, /\.flashcard-flip\s*\{[^}]*height:\s*clamp\(300px, 44svh, 480px\)/s);
   assert.match(css, /\.flashcard-flip\.is-revealed\s*\{\s*transform:\s*rotateY\(180deg\)/);
@@ -233,14 +234,18 @@ test("sensitivity tables retain their data without the removed source notes and 
   assert.match(html, /data-copy="workshopTableTitle"/);
 });
 
-test("mobile soft keyboard preserves specimen size and sticks only the answer form", () => {
+test("mobile typed rounds keep the specimen sticky and dock the answer above the keyboard", () => {
   assert.match(app, /keyboardInset/);
   assert.match(app, /--keyboard-inset/);
   assert.doesNotMatch(app, /keyboardOpen|keyboard-open/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-  assert.match(css, /\.round-active \.answer-form\s*\{[^}]*position:\s*sticky/s);
+  assert.match(css, /\.round-active\.round-typed-answer \.answer-form\s*\{[^}]*position:\s*fixed;[^}]*bottom:\s*calc\(var\(--keyboard-inset\)/s);
   assert.doesNotMatch(css, /\.round-active \.next-row\s*\{[^}]*position:\s*sticky/s);
-  assert.doesNotMatch(css, /\.round-active \.specimen-side\s*\{[^}]*position:\s*sticky/s);
+  const specimenSideRules = [
+    ...css.matchAll(/\.round-active \.specimen-side\s*\{[^}]*\}/g),
+  ].map(([rule]) => rule);
+  assert.ok(specimenSideRules.some((rule) => /position:\s*sticky;/.test(rule)
+    && /top:\s*env\(safe-area-inset-top\)/.test(rule)));
   assert.match(app, /form\.append\(input, submit\)/);
   assert.doesNotMatch(css, /body\.keyboard-open/);
   const specimenRules = [
@@ -248,6 +253,35 @@ test("mobile soft keyboard preserves specimen size and sticks only the answer fo
   ].map(([rule]) => rule).join("\n");
   assert.match(specimenRules, /\d+svh/);
   assert.doesNotMatch(specimenRules, /\d+d?vh\b/);
+});
+
+test("mobile rounds keep secondary actions compact and accessible", () => {
+  assert.match(html, /id="bookmark-button"[^>]*data-aria-copy="difficult"/);
+  assert.match(html, /id="source-link"[^>]*data-aria-copy="source"/);
+  assert.match(app, /state\.category === "hardness"[\s\S]*?: "";/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.round-active \.bookmark-button\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(css, /\.round-active \.bookmark-button > span\[data-copy="difficult"\],[\s\S]*?#source-link > span\[data-copy="source"\]\s*\{\s*display:\s*none/);
+  assert.match(css, /\.round-active \.next-row\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 44px;[^}]*grid-template-rows:\s*48px/);
+  assert.match(css, /\.round-active \.next-row \.source-link\s*\{[^}]*width:\s*44px;[^}]*justify-content:\s*center/s);
+  assert.match(css, /@media \(max-width: 760px\) and \(orientation: landscape\) and \(max-height: 500px\)/);
+});
+
+test("the leave-round action reuses the specimen or exercise header without adding a row", () => {
+  const specimenStart = html.indexOf('<section class="specimen-side"');
+  const leaveButton = html.indexOf('id="leave-round-button"');
+  const specimenImage = html.indexOf('<figure class="specimen-figure"', specimenStart);
+  const nextRow = html.slice(html.indexOf('<div class="next-row">'), html.indexOf("</div>", html.indexOf('<div class="next-row">')));
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+
+  assert.ok(specimenStart < leaveButton && leaveButton < specimenImage);
+  assert.doesNotMatch(nextRow, /leave-round-button/);
+  assert.match(html, /id="leave-round-button"[^>]*data-aria-copy="leaveRound"/);
+  assert.match(app, /const leaveButtonTarget = active && state\.mode === "flashcard"[\s\S]*?\.exercise-topline[\s\S]*?\.specimen-label[\s\S]*?prepend\(ui\.leaveRoundButton\)/);
+  assert.match(css, /\.round-active\.round-flashcard \.specimen-side\s*\{\s*display:\s*none/);
+  assert.match(css, /\.round-active:not\(\.round-flashcard\) \.specimen-label \.round-back-button\s*\{[^}]*position:\s*absolute/s);
+  assert.match(css, /\.round-active\.round-flashcard \.exercise-topline \.round-back-button\s*\{[^}]*position:\s*absolute/s);
+  assert.match(css, /\.round-active \.round-back-button \[data-copy="leaveRound"\]\s*\{\s*display:\s*none/);
 });
 
 test("incorrect answer feedback separates the solution as prominent semantic text", () => {

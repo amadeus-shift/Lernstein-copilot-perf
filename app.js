@@ -1639,7 +1639,7 @@ function renderHeadings() {
     ? (state.language === "de" ? "Betrachte Form und Farbe des Steins." : "Study the stone's shape and color.")
     : state.category === "hardness"
       ? (state.language === "de" ? "Gib den Mohs-Wert so an, wie er in der Quelle steht." : "Enter the Mohs value as it appears in the source.")
-      : (state.language === "de" ? "Jede Antwort führt zurück zum belegten Steckbrief." : "Every answer is tied back to its sourced profile.");
+      : "";
   if (state.mode === "review" && reviewFallback) ui.hint.textContent = translationsFor("noDue");
 }
 
@@ -2333,6 +2333,10 @@ function setRoundControlsVisible(active) {
   document.body.classList.toggle("round-active", active);
   document.body.classList.toggle("round-flashcard", active && state.mode === "flashcard");
   document.body.classList.toggle("round-typed-answer", active && state.mode === "type");
+  const leaveButtonTarget = active && state.mode === "flashcard"
+    ? document.querySelector(".exercise-topline")
+    : document.querySelector(".specimen-label");
+  leaveButtonTarget.prepend(ui.leaveRoundButton);
   ui.learningTabsShell.hidden = active;
   if (active) ui.learningAreaSelector.open = false;
   document.querySelector(".study-heading").hidden = active;
@@ -2413,6 +2417,7 @@ function showRoundSetup() {
   document.querySelector(".progress-section").hidden = false;
   document.querySelector(".collection-section").hidden = false;
   roundActive = false;
+  document.querySelector(".specimen-label").prepend(ui.leaveRoundButton);
   updateViewportInsets();
   roundAnswered = 0;
   roundCorrect = 0;
