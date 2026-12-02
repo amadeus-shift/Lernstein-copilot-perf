@@ -45,14 +45,14 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         </button>
         <div id="topbar-menu-panel" class="topbar-menu-panel">
           <nav id="topbar-nav" class="topbar-nav" aria-label="Hauptnavigation" data-aria-copy="primaryNavigation">
-            <a class="topbar-link" href="#home-config"><span aria-hidden="true">⌂</span><span data-copy="startTab">Start</span></a>
-            <a class="topbar-link" href="#quiz-section" data-mode="timed"><span aria-hidden="true">◴</span><span data-copy="quizTab">Quiz</span></a>
-            <a class="topbar-link" href="#collection-section"><span aria-hidden="true">◈</span><span data-copy="collectionTitle">Steinbibliothek</span></a>
+            <a class="topbar-link" href="#home-config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-copy="startTab">Start</span></a>
+            <a class="topbar-link" href="#quiz-section" data-mode="timed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3"/></svg><span data-copy="quizTab">Quiz</span></a>
+            <a class="topbar-link" href="#collection-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span data-copy="collectionTitle">Steinbibliothek</span></a>
             <a class="topbar-link" href="#sensitivity-section" aria-label="Werkstatt-Empfindlichkeit" data-aria-copy="sensitivityTitle">
-              <span aria-hidden="true">⚒</span><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64 13.36 2 9 6.36l4 4"/><path d="m14 7 3-3"/></svg><span class="topbar-link-full" data-copy="sensitivityTitle">Werkstatt-Empfindlichkeit</span>
               <span class="topbar-link-short" data-copy="sensitivityNavShort">Werkstatt</span>
             </a>
-            <a class="topbar-link" href="#settings-section"><span aria-hidden="true">⚙</span><span data-copy="settingsTitle">Einstellungen</span></a>
+            <a class="topbar-link" href="#settings-section"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.08a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5a2 2 0 1 1 0-4h.08a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82L6.2 7.3a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.08a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H22a2 2 0 1 1 0 4h-.08a1.65 1.65 0 0 0-1.51 1Z"/></svg><span data-copy="settingsTitle">Einstellungen</span></a>
           </nav>
           <div class="topbar-tools" role="group" data-aria-copy="quickControls" aria-label="Schnelleinstellungen">
             <div class="topbar-panel offline-control">
@@ -90,7 +90,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               </button>
               <div id="install-panel" class="topbar-popover" aria-hidden="true">
                 <div class="topbar-popover-content">
-                  <span id="app-version" class="app-version" aria-label="Version 1.3.9">v1.3.9</span>
+                  <span id="app-version" class="app-version" aria-label="Version 1.4.3">v1.4.3</span>
                   <button id="install-button" class="topbar-panel-action" type="button" data-copy="install">Installieren</button>
                 </div>
               </div>
@@ -106,7 +106,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
       <main>
         <section class="study-heading" aria-labelledby="page-title">
           <div>
-            <h1 id="page-title" data-copy="pageTitle">Finde deinen nächsten Fund.</h1>
+            <h1 id="page-title">Guten Morgen</h1>
             <p id="page-description" data-copy="pageDescription">Wähle dein Lernziel und starte eine Runde in deinem Tempo.</p>
           </div>
           <div class="study-stats" aria-label="Dein Lernfortschritt">
@@ -142,7 +142,10 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
           <div class="home-config-controls">
             <section class="round-config" aria-labelledby="round-config-title">
               <div class="round-config-heading">
-                <h2 id="round-config-title" data-copy="roundTitle">Dein Lernziel</h2>
+                <div class="round-config-intro">
+                  <h2 id="round-config-title" data-copy="roundTitle">Dein Lernziel</h2>
+                  <p data-copy="roundDescription">Was möchtest du heute lernen?</p>
+                </div>
                 <div class="learning-tabs-shell">
                   <details id="learning-area-selector" class="learning-area-selector">
                     <summary id="learning-area-summary" class="learning-area-summary" aria-controls="learning-tabs">
@@ -156,7 +159,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                   </details>
                 </div>
               </div>
-              <p data-copy="roundDescription">Was möchtest du heute lernen?</p>
               <div class="goal-controls">
                 <label for="goal-scope" data-copy="goalScopeLabel">Welche Steine?</label>
                 <select id="goal-scope">
@@ -192,10 +194,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                   <button class="mode-button" data-mode="matching" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h3m8-14h3v14h-3M8 9h8m-8 6h8"/></svg>
                     <span data-copy="matching">Zuordnen</span>
-                  </button>
-                  <button class="mode-button" data-mode="timed" type="button">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3"/></svg>
-                    <span data-copy="timed">60-Sekunden-Quiz</span>
                   </button>
                 </div>
                 <p id="mode-description" class="mode-description" role="status" aria-live="polite"></p>
@@ -296,7 +294,7 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
                 <span data-copy="next">Nächster Stein</span><span aria-hidden="true">→</span>
               </button>
               <a id="source-link" class="source-link" href="#" target="_blank" rel="noreferrer" data-aria-copy="source">
-                <span data-copy="source">Quelle ansehen</span><span aria-hidden="true">↗</span>
+                <span data-copy="source">Quelle ansehen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
               </a>
             </div>
           </section>
@@ -315,10 +313,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
             </div>
             <span id="progress-count" class="progress-count">0 / 10</span>
           </div>
-          <div class="difficult-list-wrap">
-            <span class="reading-label" data-copy="difficultList">Noch üben</span>
-            <div id="difficult-list" class="difficult-list"></div>
-          </div>
         </section>
 
         <section id="collection-progress" class="collector-section" aria-labelledby="collector-title">
@@ -330,12 +324,15 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               <p id="streak-feedback" class="streak-feedback" role="status" hidden></p>
             </div>
             <div class="rank-block">
+              <span class="rank-block-label" data-copy="currentRankLabel">Aktueller Rang</span>
               <span id="rank-name" class="rank-name"></span>
               <span id="owned-count" class="owned-count"></span>
               <div id="facet-track" class="facet-track" role="meter" aria-label="Sicher gelernte Steine bis zum nächsten Rang"></div>
             </div>
           </div>
+          <h3 class="rank-ladder-label" data-copy="rankProgressLabel">Rangstufen</h3>
           <ol id="rank-ladder" class="rank-ladder" aria-label="Alle Rangstufen"></ol>
+          <h3 class="owned-stones-label" data-copy="ownedStonesLabel">Sicher gelernte Steine</h3>
           <div id="owned-stone-list" class="owned-stone-list"></div>
           <div class="expedition-grid">
             <div class="expedition">
@@ -387,7 +384,6 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
               <thead>
                 <tr>
                   <th scope="col" data-copy="sensitivityStone">Stein</th>
-                  <th scope="col" data-copy="sensitivityPage">Seiten</th>
                   <th scope="col" data-copy="sensitivityAcid">Säure</th>
                   <th scope="col" data-copy="sensitivityLye">Lauge</th>
                   <th scope="col" data-copy="sensitivityHeat">Hitze</th>
@@ -436,13 +432,13 @@ FORM: Warm Mineral Field Atlas synthesis joined to the Mineral Study Station's e
         <section id="settings-section" class="data-tools" aria-labelledby="settings-title" tabindex="-1">
           <h2 id="settings-title" data-copy="settingsTitle">Einstellungen</h2>
           <div class="data-tools-content">
-            <p class="app-version settings-version"><span data-copy="appVersion">App-Version</span>: <span id="settings-app-version" aria-label="Version 1.3.9">v1.3.9</span></p>
+            <p class="app-version settings-version"><span data-copy="appVersion">App-Version</span>: <span id="settings-app-version" aria-label="Version 1.4.3">v1.4.3</span></p>
             <label class="toggle-row">
               <input id="sound-toggle" type="checkbox" checked>
               <span data-copy="soundEnabled">Töne bei Antworten, Menüs und Rundenenden</span>
             </label>
             <label class="toggle-row">
-              <input id="gamification-toggle" type="checkbox" checked>
+              <input id="gamification-toggle" type="checkbox">
               <span data-copy="showCollectionProgress">Sammler-Fortschritt auf der Startseite anzeigen</span>
             </label>
             <div class="image-pack-settings">
