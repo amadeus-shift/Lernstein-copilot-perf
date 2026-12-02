@@ -1,6 +1,6 @@
 {
   "source": "Vom Nutzer bereitgestellte Tabelle, Seite 42",
-  "status": "transcribed_with_review_notes",
+  "status": "transcribed",
   "legend": {
     "marked": "In der Vorlage markiert",
     "meaning": "Die Bedeutung der dunklen Kennzeichnung ist in der Vorlage nicht erläutert."
@@ -39,11 +39,11 @@
     {"stone":{"de":"Saphir","en":"Sapphire"},"pageRef":"2","cells":{"acid":{"marked":false,"quarters":0},"lye":{"marked":true,"quarters":1},"heat":{"marked":false,"quarters":0},"ultrasound":{"marked":false,"quarters":0},"impact":{"marked":false,"quarters":0}}},
     {"stone":{"de":"Smaragd","en":"Emerald"},"pageRef":"3a","cells":{"acid":{"marked":true,"note":"HF","quarters":1},"lye":{"marked":true,"quarters":2},"heat":{"marked":true,"quarters":4},"ultrasound":{"marked":true,"quarters":4},"impact":{"marked":true,"quarters":4}}},
     {"stone":{"de":"Sodalith","en":"Sodalite"},"pageRef":"19+20","cells":{"acid":{"marked":true,"quarters":3},"lye":{"marked":true,"quarters":3},"heat":{"marked":true,"quarters":3},"ultrasound":{"marked":true,"quarters":3},"impact":{"marked":true,"quarters":3}}},
-    {"stone":{"de":"Spinell","en":"Spinel"},"pageRef":"6","cells":{"acid":{"marked":true,"needsReview":true,"quarters":1},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":2},"ultrasound":{"marked":false,"quarters":0},"impact":{"marked":true,"quarters":2}}},
+    {"stone":{"de":"Spinell","en":"Spinel"},"pageRef":"6","cells":{"acid":{"marked":true,"note":"Borax","quarters":1},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":2},"ultrasound":{"marked":false,"quarters":0},"impact":{"marked":true,"quarters":2}}},
     {"stone":{"de":"Spodumen","en":"Spodumene"},"pageRef":"11","cells":{"acid":{"marked":false,"quarters":0},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":4},"ultrasound":{"marked":true,"quarters":4},"impact":{"marked":true,"quarters":4}}},
     {"stone":{"de":"Tansanit","en":"Tanzanite"},"pageRef":"16","cells":{"acid":{"marked":true,"quarters":3},"lye":{"marked":true,"quarters":2},"heat":{"marked":true,"quarters":3},"ultrasound":{"marked":true,"quarters":3},"impact":{"marked":true,"quarters":2}}},
-    {"stone":{"de":"Topas","en":"Topaz"},"pageRef":"7","cells":{"acid":{"marked":true,"needsReview":true,"quarters":3},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":3},"ultrasound":{"marked":true,"quarters":4},"impact":{"marked":true,"quarters":4}}},
-    {"stone":{"de":"Türkis","en":"Turquoise"},"pageRef":"21","cells":{"acid":{"marked":true,"needsReview":true,"quarters":4},"lye":{"marked":true,"quarters":4},"heat":{"marked":true,"quarters":4},"ultrasound":{"marked":true,"quarters":4},"impact":{"marked":true,"quarters":4}}},
+    {"stone":{"de":"Topas","en":"Topaz"},"pageRef":"7","cells":{"acid":{"marked":true,"note":"H2SO4","quarters":3},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":3},"ultrasound":{"marked":true,"quarters":4},"impact":{"marked":true,"quarters":4}}},
+    {"stone":{"de":"Türkis","en":"Turquoise"},"pageRef":"21","cells":{"acid":{"marked":true,"note":"Rhod.","quarters":4},"lye":{"marked":true,"quarters":4},"heat":{"marked":true,"quarters":4},"ultrasound":{"marked":true,"quarters":4},"impact":{"marked":true,"quarters":4}}},
     {"stone":{"de":"Turmalin","en":"Tourmaline"},"pageRef":"5","cells":{"acid":{"marked":true,"quarters":1},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":3},"ultrasound":{"marked":true,"quarters":2},"impact":{"marked":true,"quarters":3}}},
     {"stone":{"de":"Zirkon","en":"Zircon"},"pageRef":"8","cells":{"acid":{"marked":true,"quarters":2},"lye":{"marked":false,"quarters":0},"heat":{"marked":true,"quarters":1},"ultrasound":{"marked":true,"quarters":1},"impact":{"marked":true,"quarters":4}}}
   ]

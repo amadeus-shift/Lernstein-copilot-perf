@@ -208,7 +208,6 @@ const translations = {
     sensitivityHeat: "Hitze",
     sensitivityUltrasound: "Ultraschall",
     sensitivityImpact: "Druck/Schlag",
-    sensitivityReview: "Bitte prüfen",
     sensitivityEmpty: "Keine passenden Tabellenzeilen gefunden.",
     sensitivityLoadError: "Die Empfindlichkeitstabelle konnte nicht geladen werden. Lade die Seite neu, sobald eine Verbindung besteht.",
     sensitivityResults: "{shown} von {total} Einträgen",
@@ -491,7 +490,6 @@ const translations = {
     sensitivityHeat: "Heat",
     sensitivityUltrasound: "Ultrasound",
     sensitivityImpact: "Pressure/impact",
-    sensitivityReview: "Please review",
     sensitivityEmpty: "No matching table rows found.",
     sensitivityLoadError: "The sensitivity table could not be loaded. Reload the page when a connection is available.",
     sensitivityResults: "{shown} of {total} entries",
@@ -1338,15 +1336,11 @@ function renderSensitivityTable(query = "") {
         bar.append(part);
       }
       td.append(bar);
-      if (cell?.note || cell?.needsReview) {
+      if (cell?.note) {
         const note = document.createElement("small");
-        note.className = cell.needsReview ? "sensitivity-cell-note is-review" : "sensitivity-cell-note";
-        note.textContent = [
-          cell.note,
-          cell.needsReview ? translationsFor("sensitivityReview") : "",
-        ].filter(Boolean).join(" · ");
+        note.className = "sensitivity-cell-note";
+        note.textContent = cell.note;
         td.append(note);
-        if (cell.needsReview) td.setAttribute("aria-label", `${td.getAttribute("aria-label")}; ${note.textContent}`);
       }
       tr.append(td);
     });
