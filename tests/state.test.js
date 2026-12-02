@@ -2,9 +2,12 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
 const {
   createBackup,
+  effectiveTheme,
   freshState,
+  localDateKey,
   normalizeState,
   parseBackup,
 } = require("../state.js");
@@ -21,7 +24,7 @@ test("migrates the existing local state without losing learning progress", () =>
 
   const migrated = normalizeState(previous);
 
-  assert.equal(migrated.schemaVersion, 5);
+  assert.equal(migrated.schemaVersion, 6);
   assert.equal(migrated.language, "en");
   assert.deepEqual(migrated.progress["gem-001:crystal_system"], {
     repetitions: 2,
@@ -30,8 +33,14 @@ test("migrates the existing local state without losing learning progress", () =>
   });
   assert.deepEqual(migrated.markedStones, ["gem-001"]);
   assert.equal(migrated.goal.scope, "starter20");
-  assert.equal(migrated.gamification.enabled, true);
+  assert.equal(migrated.gamification.enabled, false);
   assert.equal(migrated.photoVarietyEnabled, false);
+});
+
+test("disables collector progress for fresh installs while preserving saved preferences", () => {
+  assert.equal(freshState().gamification.enabled, false);
+  assert.equal(normalizeState({ gamification: { enabled: true } }).gamification.enabled, true);
+  assert.equal(normalizeState({ gamification: { enabled: false } }).gamification.enabled, false);
 });
 
 test("keeps optional photo variety disabled unless explicitly enabled", () => {
@@ -112,7 +121,9 @@ test("round-trips the full learning state through a backup", () => {
   const state = freshState();
   Object.assign(state, {
     language: "en",
-    theme: "dark",
+    theme: "auto",
+    themeOverride: "dark",
+    themeOverrideDate: localDateKey(),
     category: "properties",
     mode: "matching",
     property: "fracture",
@@ -147,11 +158,53 @@ test("round-trips the full learning state through a backup", () => {
   assert.equal(propertyState.matchingVariant, "image");
 });
 
-test("keeps an explicit legacy theme manual and defaults new state to automatic", () => {
+test("keeps legacy manual themes for today and resumes the schedule the next local day", () => {
+  const today = new Date(2026, 11, 2, 12);
+  const tomorrow = new Date(2026, 11, 3, 12);
   assert.equal(freshState().theme, "auto");
-  assert.equal(normalizeState({ theme: "light" }).theme, "light");
-  assert.equal(normalizeState({ theme: "dark" }).theme, "dark");
-  assert.equal(normalizeState({ theme: "automatic-ish" }).theme, "auto");
+  assert.deepEqual(
+    [normalizeState({ theme: "dark" }, today).theme, normalizeState({ theme: "dark" }, today).themeOverride],
+    ["auto", "dark"],
+  );
+  assert.equal(normalizeState({ theme: "dark" }, tomorrow).themeOverride, "dark");
+  assert.equal(
+    normalizeState({ theme: "auto", themeOverride: "light", themeOverrideDate: "2026-12-02" }, tomorrow).themeOverride,
+    null,
+  );
+  assert.equal(normalizeState({ theme: "automatic-ish" }, today).theme, "auto");
+});
+
+test("theme override follows the local date across the daylight-saving transition", () => {
+  const script = `
+    const { effectiveTheme, localDateKey, normalizeState } = require(${JSON.stringify(require.resolve("../state.js"))});
+    const beforeClockChange = new Date(2026, 2, 29, 1, 30);
+    const afterClockChange = new Date(beforeClockChange.getTime() + 60 * 60 * 1000);
+    const nextLocalDay = new Date(2026, 2, 30, 0, 30);
+    const state = normalizeState(
+      { themeOverride: "light", themeOverrideDate: "2026-03-29" },
+      beforeClockChange,
+    );
+    process.stdout.write(JSON.stringify({
+      before: localDateKey(beforeClockChange),
+      after: localDateKey(afterClockChange),
+      afterHour: afterClockChange.getHours(),
+      override: effectiveTheme(state.theme, state.themeOverride, state.themeOverrideDate, afterClockChange),
+      nextDay: effectiveTheme(state.theme, state.themeOverride, state.themeOverrideDate, nextLocalDay),
+    }));
+  `;
+  const result = spawnSync(process.execPath, ["-e", script], {
+    encoding: "utf8",
+    env: { ...process.env, TZ: "Europe/Zurich" },
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), {
+    before: "2026-03-29",
+    after: "2026-03-29",
+    afterHour: 3,
+    override: "light",
+    nextDay: "dark",
+  });
 });
 
 test("rejects unsupported backup files without normalizing them", () => {

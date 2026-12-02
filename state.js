@@ -1,7 +1,7 @@
 "use strict";
 
 (function exposeLernsteinState(root) {
-  const VERSION = 5;
+  const VERSION = 6;
   const categories = ["names", "hardness", "properties"];
   const modes = ["type", "flashcard", "choice", "matching", "review", "timed"];
   const properties = [
@@ -15,6 +15,8 @@
       schemaVersion: VERSION,
       language: "de",
       theme: "auto",
+      themeOverride: null,
+      themeOverrideDate: null,
       category: "names",
       mode: "type",
       property: "hardness",
@@ -26,7 +28,7 @@
       daily: {},
       goal: { scope: "starter20", group: "", size: 20 },
       gamification: {
-        enabled: true,
+        enabled: false,
         fundserie: { days: 0, lastDay: null, lastGraceWeek: null },
         dailyExpedition: { day: "", correct: 0 },
         weeklyExpedition: { week: "", masteredStones: [] },
@@ -55,6 +57,19 @@
     return Number.isFinite(number) && number >= 0 ? number : 0;
   }
 
+  function localDateKey(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function effectiveTheme(theme, override, overrideDate, date = new Date()) {
+    if (overrideDate === localDateKey(date) && ["light", "dark"].includes(override)) return override;
+    if (theme === "light" || theme === "dark") return theme;
+    return isAutomaticDarkTime(date) ? "dark" : "light";
+  }
+
   function normalizeProgress(value) {
     const progress = {};
     for (const [key, entry] of Object.entries(objectOrEmpty(value))) {
@@ -81,7 +96,7 @@
     return daily;
   }
 
-  function normalizeState(saved) {
+  function normalizeState(saved, date = new Date()) {
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
       throw new TypeError("Lernstein-Daten müssen ein JSON-Objekt sein.");
     }
@@ -89,7 +104,23 @@
     const defaults = freshState();
     const state = { ...defaults, ...saved, schemaVersion: VERSION };
     if (!["de", "en"].includes(state.language)) state.language = defaults.language;
-    if (!["auto", "light", "dark"].includes(state.theme)) state.theme = defaults.theme;
+    const legacyTheme = saved.theme;
+    const hasThemeOverride = saved.themeOverride !== undefined || saved.themeOverrideDate !== undefined;
+    state.theme = "auto";
+    if (!hasThemeOverride && ["light", "dark"].includes(legacyTheme)) {
+      state.themeOverride = legacyTheme;
+      state.themeOverrideDate = localDateKey(date);
+    } else {
+      state.themeOverride = ["light", "dark"].includes(saved.themeOverride) ? saved.themeOverride : null;
+      state.themeOverrideDate = typeof saved.themeOverrideDate === "string"
+        && /^\d{4}-\d{2}-\d{2}$/.test(saved.themeOverrideDate)
+        ? saved.themeOverrideDate
+        : null;
+    }
+    if (state.themeOverrideDate !== localDateKey(date)) {
+      state.themeOverride = null;
+      state.themeOverrideDate = null;
+    }
     if (!categories.includes(state.category)) state.category = defaults.category;
     if (!modes.includes(state.mode)) state.mode = defaults.mode;
     if (state.mode === "timed") state.category = "names";
@@ -108,7 +139,9 @@
     state.goal = goal;
 
     const gamification = { ...defaults.gamification, ...objectOrEmpty(saved.gamification) };
-    gamification.enabled = gamification.enabled !== false;
+    gamification.enabled = typeof saved.gamification?.enabled === "boolean"
+      ? saved.gamification.enabled
+      : defaults.gamification.enabled;
     gamification.fundserie = { ...defaults.gamification.fundserie, ...objectOrEmpty(gamification.fundserie) };
     gamification.dailyExpedition = { ...defaults.gamification.dailyExpedition, ...objectOrEmpty(gamification.dailyExpedition) };
     gamification.weeklyExpedition = { ...defaults.gamification.weeklyExpedition, ...objectOrEmpty(gamification.weeklyExpedition) };
@@ -241,6 +274,8 @@
     searchGemstones,
     greetingPeriod,
     isAutomaticDarkTime,
+    localDateKey,
+    effectiveTheme,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = root.LernsteinState;
 })(globalThis);

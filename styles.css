@@ -529,9 +529,10 @@ a {
 .learning-tabs {
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
+  right: 0;
   z-index: 4;
   width: min(480px, calc(100vw - 32px));
+  box-sizing: border-box;
   max-height: min(45vh, 360px);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
@@ -791,22 +792,6 @@ a {
   border-radius: 50%;
   color: var(--accent-strong);
   position: relative;
-}
-
-.home-greeting {
-  margin: 0 0 3px;
-  color: var(--accent-strong);
-  font-size: 13px;
-  font-weight: 720;
-}
-
-.theme-preference-row {
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.theme-preference-row select {
-  width: min(100%, 310px);
 }
 
 .tab-glyph::before {
@@ -1450,7 +1435,8 @@ h1 {
   min-width: 0;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 680;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
 .goal-controls select {
@@ -2428,6 +2414,17 @@ h1 {
   text-underline-offset: 3px;
 }
 
+.source-link svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
 .source-link:hover {
   color: var(--accent-strong);
 }
@@ -3208,13 +3205,14 @@ h1 {
 }
 
 .collection-favorite {
-  min-width: 34px;
-  min-height: 38px;
-  padding: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--amber);
-  font-size: 20px;
+  font-size: 26px;
+  line-height: 1;
 }
 
 .collection-favorite[aria-pressed="true"] {
@@ -4484,6 +4482,10 @@ html[data-theme="dark"] .soft-button.is-retry {
 
   .flashcard-flip,
   .flashcard-flip.is-revealed {
+    transform: none;
+  }
+
+  .flashcard-back {
     transform: none;
   }
 

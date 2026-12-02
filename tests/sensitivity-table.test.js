@@ -46,6 +46,22 @@ test("transcribes each source cell as zero to four filled quarters", () => {
   assert.equal(table.rows.find((row) => row.stone.de === "Peridot").cells.acid.quarters, 3);
 });
 
+test("corrects visible quarter counts against the supplied page 42 photo", () => {
+  const quarters = (stone, column) => table.rows.find((row) => row.stone.de === stone).cells[column].quarters;
+  assert.deepEqual([
+    quarters("Lapislazuli", "acid"),
+    quarters("Malachit", "acid"),
+    quarters("Sodalith", "ultrasound"),
+    quarters("Tansanit", "heat"),
+    quarters("Tansanit", "ultrasound"),
+    quarters("Topas", "heat"),
+    quarters("Turmalin", "heat"),
+    quarters("Turmalin", "ultrasound"),
+    quarters("Zirkon", "heat"),
+    quarters("Zirkon", "ultrasound"),
+  ], [3, 3, 3, 3, 3, 3, 3, 2, 1, 1]);
+});
+
 test("renders every cell as a continuous bar with four equal segments", () => {
   assert.match(app, /const quarters = cell\?\.quarters;/);
   assert.match(app, /segment <= 4/);

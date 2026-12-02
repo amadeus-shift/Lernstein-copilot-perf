@@ -8,6 +8,7 @@ const assert = require("node:assert/strict");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const uiBlock = app.match(/const ui = \{([\s\S]*?)\n\};/);
 
 test("all static UI selectors used during app startup exist in the page", () => {
@@ -151,7 +152,29 @@ test("the image-led flip card and immediate self-rating transition are flashcard
   assert.match(css, /\.flashcard-flip\.is-revealed\s*\{\s*transform:\s*rotateY\(180deg\)/);
   assert.match(css, /\.flashcard-flip \.flashcard-specimen\s*\{[^}]*object-fit:\s*contain/s);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.flashcard-front\[aria-hidden="true"\][\s\S]*?display:\s*none/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.flashcard-back\s*\{\s*transform:\s*none/);
   assert.match(css, /@media \(max-width: 430px\)[\s\S]*?\.flashcard-flip\s*\{[^}]*grid-template-columns:\s*none/);
+});
+
+test("the start heading uses a localized greeting without a category title or theme selector", () => {
+  assert.match(html, /<h1 id="page-title"[^>]*>Finde deinen nächsten Fund\.<\/h1>/);
+  assert.doesNotMatch(html, /id="home-greeting"|id="theme-preference"/);
+  assert.doesNotMatch(app, /ui\.pageTitle\.textContent = translationsFor\("(?:names|hardnessTab|propertiesTab)"\)/);
+  assert.match(app, /ui\.pageTitle\.textContent = translationsFor\(`greeting/);
+  assert.match(app, /state\.themeOverrideDate = todayKey\(\)/);
+  assert.match(app, /effectiveTheme\(state\.theme, state\.themeOverride, state\.themeOverrideDate, date\)/);
+  assert.match(app, /state\.themeOverrideDate === todayKey\(now\)/);
+  assert.match(html, /id="gamification-toggle" type="checkbox"/);
+  assert.doesNotMatch(html, /id="gamification-toggle" type="checkbox" checked/);
+  assert.match(css, /\.learning-tabs\s*\{[^}]*right:\s*0;[^}]*box-sizing:\s*border-box/s);
+  assert.match(css, /\.collection-favorite\s*\{[^}]*font-size:\s*26px/s);
+});
+
+test("navigation and source actions use consistent, valid line-icon geometry", () => {
+  assert.match(html, /href="#sensitivity-section"[\s\S]*?m15 12-8\.5 8\.5/);
+  assert.match(html, /href="#settings-section"[\s\S]*?M19\.4 15a1\.65 1\.65/);
+  assert.match(html, /id="source-link"[\s\S]*?M14 3h7v7/);
+  assert.match(css, /\.source-link svg\s*\{[^}]*stroke:\s*currentColor/s);
 });
 
 test("streak and review stats sit in the start-screen heading with compact mobile spacing", () => {
