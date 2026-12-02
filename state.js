@@ -1,7 +1,7 @@
 "use strict";
 
 (function exposeLernsteinState(root) {
-  const VERSION = 4;
+  const VERSION = 5;
   const categories = ["names", "hardness", "properties"];
   const modes = ["type", "flashcard", "choice", "matching", "review", "timed"];
   const properties = [
@@ -14,7 +14,7 @@
     return {
       schemaVersion: VERSION,
       language: "de",
-      theme: "light",
+      theme: "auto",
       category: "names",
       mode: "type",
       property: "hardness",
@@ -45,6 +45,42 @@
     return [...new Set(Array.isArray(value) ? value.filter((item) => typeof item === "string") : [])];
   }
 
+  function nonNegativeInteger(value, fallback = 0) {
+    const number = Number(value);
+    return Number.isFinite(number) ? Math.max(0, Math.floor(number)) : fallback;
+  }
+
+  function finiteTimestamp(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : 0;
+  }
+
+  function normalizeProgress(value) {
+    const progress = {};
+    for (const [key, entry] of Object.entries(objectOrEmpty(value))) {
+      if (!key.includes(":") || !entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+      progress[key] = {
+        repetitions: nonNegativeInteger(entry.repetitions),
+        lapses: nonNegativeInteger(entry.lapses),
+        due: finiteTimestamp(entry.due),
+        ...(entry.lastResult === "correct" || entry.lastResult === "incorrect" ? { lastResult: entry.lastResult } : {}),
+        ...(Number.isFinite(Number(entry.lastSeen)) && Number(entry.lastSeen) >= 0
+          ? { lastSeen: Number(entry.lastSeen) }
+          : {}),
+      };
+    }
+    return progress;
+  }
+
+  function normalizeDaily(value) {
+    const daily = {};
+    for (const [day, entry] of Object.entries(objectOrEmpty(value))) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+      daily[day] = { completed: nonNegativeInteger(entry.completed) };
+    }
+    return daily;
+  }
+
   function normalizeState(saved) {
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
       throw new TypeError("Lernstein-Daten müssen ein JSON-Objekt sein.");
@@ -53,7 +89,7 @@
     const defaults = freshState();
     const state = { ...defaults, ...saved, schemaVersion: VERSION };
     if (!["de", "en"].includes(state.language)) state.language = defaults.language;
-    if (!["light", "dark"].includes(state.theme)) state.theme = defaults.theme;
+    if (!["auto", "light", "dark"].includes(state.theme)) state.theme = defaults.theme;
     if (!categories.includes(state.category)) state.category = defaults.category;
     if (!modes.includes(state.mode)) state.mode = defaults.mode;
     if (state.mode === "timed") state.category = "names";
@@ -61,8 +97,8 @@
     state.soundEnabled = saved.soundEnabled === undefined ? defaults.soundEnabled : saved.soundEnabled === true;
     state.photoVarietyEnabled = state.photoVarietyEnabled === true;
     if (!properties.includes(state.property)) state.property = defaults.property;
-    state.progress = objectOrEmpty(state.progress);
-    state.daily = objectOrEmpty(state.daily);
+    state.progress = normalizeProgress(state.progress);
+    state.daily = normalizeDaily(state.daily);
     state.markedStones = uniqueStrings(state.markedStones);
 
     const goal = { ...defaults.goal, ...objectOrEmpty(saved.goal) };
@@ -138,12 +174,73 @@
 
   function parseBackup(text) {
     const backup = JSON.parse(text);
-    if (!backup || backup.format !== "lernstein-backup" || !Number.isInteger(backup.version) || backup.version > VERSION) {
+    if (!backup || backup.format !== "lernstein-backup" || !Number.isInteger(backup.version)
+      || backup.version < 1 || backup.version > VERSION) {
       throw new TypeError("Diese Sicherungsdatei wird nicht unterstützt.");
     }
     return normalizeState(backup.state);
   }
 
-  root.LernsteinState = { VERSION, freshState, normalizeState, createBackup, parseBackup };
+  function normalizeSearchText(value) {
+    return String(value || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[’']/g, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim()
+      .replace(/\s+/g, " ");
+  }
+
+  function buildGemSearchIndex(gemstones) {
+    return gemstones.map((gem) => ({
+      gem,
+      text: normalizeSearchText([
+        gem.name?.de,
+        gem.name?.en,
+        gem.family?.de,
+        gem.family?.en,
+        ...(Array.isArray(gem.locations?.de) ? gem.locations.de : []),
+        ...(Array.isArray(gem.locations?.en) ? gem.locations.en : []),
+        gem.properties?.color?.de,
+        gem.properties?.color?.en,
+        gem.properties?.crystal_system?.de,
+        gem.properties?.chemical_formula?.de,
+        gem.properties?.hardness?.de,
+      ].filter(Boolean).join(" ")),
+    }));
+  }
+
+  function searchGemstones(gemstones, index, query) {
+    const term = normalizeSearchText(query);
+    if (!term) return gemstones;
+    const matches = [];
+    for (const entry of index) {
+      if (entry.text.includes(term)) matches.push(entry.gem);
+    }
+    return matches;
+  }
+
+  function greetingPeriod(date = new Date()) {
+    const minutes = date.getHours() * 60 + date.getMinutes();
+    return minutes < 11 * 60 ? "morning" : minutes < 18 * 60 ? "day" : "evening";
+  }
+
+  function isAutomaticDarkTime(date = new Date()) {
+    const minutes = date.getHours() * 60 + date.getMinutes();
+    return minutes >= 21 * 60 || minutes < 7 * 60 + 30;
+  }
+
+  root.LernsteinState = {
+    VERSION,
+    freshState,
+    normalizeState,
+    createBackup,
+    parseBackup,
+    buildGemSearchIndex,
+    searchGemstones,
+    greetingPeriod,
+    isAutomaticDarkTime,
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = root.LernsteinState;
 })(globalThis);

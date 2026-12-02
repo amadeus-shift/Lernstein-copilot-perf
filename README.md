@@ -2,7 +2,12 @@
 
 Lernstein ist eine kostenlose Lern-App für Edelsteine. Übe Namen, Eigenschaften und Erkennungsmerkmale in kurzen Runden – auf Deutsch oder Englisch und auch ohne dauerhafte Internetverbindung.
 
-[Lernstein öffnen](https://wasserfall-matrix.github.io/Lernstein/)
+<p>
+  <a href="https://wasserfall-matrix.github.io/Lernstein/">
+    <img src="./assets/icon.png" width="40" height="40" alt="Lernstein">
+    <strong>Lernstein öffnen ↗</strong>
+  </a>
+</p>
 
 ## Auf dem Handy oder Computer nutzen
 
@@ -31,14 +36,14 @@ Deine Fundserie und die Zahl der zur Wiederholung vorgemerkten Steine stehen obe
 
 ## Einstellungen und Aktualisierungen
 
-Unter **Einstellungen** kannst du unter anderem den Rückmeldeton nach richtigen Antworten ein- oder ausschalten, das Erscheinungsbild ändern und deinen Lernstand sichern oder wiederherstellen.
+Unter **Einstellungen** kannst du unter anderem den Rückmeldeton nach richtigen Antworten ein- oder ausschalten, das Erscheinungsbild ändern und deinen Lernstand sichern oder wiederherstellen. Das Erscheinungsbild steht standardmäßig auf **Automatisch**: dunkel von 21:00 bis 07:30 Uhr nach der lokalen Gerätezeit, sonst hell. Eine manuelle Hell- oder Dunkel-Auswahl bleibt aktiv, bis du wieder **Automatisch** wählst. Ältere gespeicherte Hell-/Dunkel-Auswahlen werden als manuelle Präferenz übernommen.
 
-Für Aktualisierungen öffnest du das Symbol mit den kreisenden Pfeilen. Auf dem Handy findest du es im Menü ☰. Wenn ein Update bereit ist, lade die App wie angezeigt neu.
+Für Aktualisierungen öffnest du das Symbol mit den kreisenden Pfeilen. Auf dem Handy findest du es im Menü ☰. Das Symbol prüft sofort; sobald die neue Version tatsächlich übernommen wurde, lädt sich die App automatisch neu.
 
 ## Wenn etwas nicht klappt
 
 - **Die Offline-Bibliothek ist unvollständig:** Verbinde dich mit dem Internet, öffne das Offline-Symbol und wähle **Offline-Bilder laden**. Warte, bis der Status bereit ist.
-- **Die App wirkt veraltet:** Öffne **Aktualisierungen prüfen**. Wenn ein Update bereit ist, lade die Seite neu.
+- **Die App wirkt veraltet:** Öffne **Aktualisierungen prüfen**. Die App meldet, ob sie aktuell ist, lädt ein verfügbares Update und startet danach neu.
 - **Dein Lernstand fehlt:** Prüfe, ob du denselben Browser auf demselben Gerät verwendest. Einen zuvor exportierten Lernstand kannst du in den Einstellungen wiederherstellen.
 - **Du kannst Lernstein nicht installieren:** Die Installationsfunktion hängt von Browser und Gerät ab. Nutze Lernstein direkt im Browser oder speichere die Seite als Lesezeichen.
 

@@ -73,16 +73,33 @@ test("top navigation is a localized keyboard-operable mobile disclosure", () => 
 
 test("timed quiz has a dedicated top-level link and the crossed-out library shortcut is gone", () => {
   assert.match(html, /href="#quiz-section" data-mode="timed"[^>]*>[\s\S]*data-copy="quizTab"/);
-  assert.match(app, /if \(link\.dataset\.mode\) switchMode\(link\.dataset\.mode\)/);
+  const modePicker = html.match(/<div class="mode-picker"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(modePicker);
+  assert.doesNotMatch(modePicker, /data-mode="timed"/);
+  assert.equal([...modePicker.matchAll(/class="mode-button(?: is-active)?"/g)].length, 4);
+  assert.match(app, /if \(link\.dataset\.mode\) switchMode\(link\.dataset\.mode, \{ forceTimedNames: startsTimedQuiz \}\)/);
+  assert.match(app, /if \(mode === "timed"\) return category === "names" && goalCandidates\("names"\)\.length > 0/);
   assert.match(app, /if \(startsTimedQuiz\) startRound\(\)/);
   assert.match(app, /button\.dataset\.mode === "timed"\) \{\s*startRound\(\);[\s\S]*?\.focus/);
   assert.match(app, /if \(startsTimedQuiz\) \{\s*event\.preventDefault\(\);[\s\S]*?window\.history\.pushState/);
   assert.match(app, /if \(startsTimedQuiz && roundActive\) \{\s*ui\.answerArea\.querySelector\("input, button:not\(\[disabled\]\)"\)\?\.focus/);
   assert.match(app, /ui\.startRoundButton\.hidden = state\.mode === "timed"/);
-  assert.match(app, /const startsTimedQuiz = window\.location\.hash === "#quiz-section";\s*if \(startsTimedQuiz\) switchMode\("timed"\)/);
+  assert.match(app, /const startsTimedQuiz = window\.location\.hash === "#quiz-section";\s*if \(startsTimedQuiz\) switchMode\("timed", \{ forceTimedNames: true \}\)/);
   assert.match(app, /if \(startsTimedQuiz\) startRound\(\);/);
   assert.doesNotMatch(html, /open-library-button|library-shortcut|data-copy="openLibrary"/);
   assert.doesNotMatch(app, /openLibraryButton/);
+});
+
+test("learning-goal controls align as a two-column form and stack at mobile widths", () => {
+  assert.match(html, /class="round-config-intro"[\s\S]*?data-copy="roundTitle"[\s\S]*?data-copy="roundDescription"[\s\S]*?class="learning-tabs-shell"/);
+  assert.match(html, /<label for="goal-scope"[\s\S]*?<select id="goal-scope"/);
+  assert.match(html, /<label id="goal-group-label" for="goal-group"[\s\S]*?<select id="goal-group"/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.round-config-heading\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0, 0\.85fr\)\s+minmax\(0, 1\.15fr\)/s);
+  assert.match(css, /\.goal-controls\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0, 0\.85fr\)\s+minmax\(0, 1\.15fr\)/s);
+  assert.match(css, /\.round-config-heading \.learning-area-selector\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.round-config-heading\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.goal-controls\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
 });
 
 test("due-review is a localized start-page action instead of a generic mode", () => {
@@ -118,13 +135,16 @@ test("the image-led flip card and immediate self-rating transition are flashcard
   assert.match(revealHandler, /back\.setAttribute\("aria-hidden", "false"\)/);
   assert.doesNotMatch(revealHandler, /renderAnswerArea/);
   assert.match(revealHandler, /appendFlashcardRatingActions\(wrapper\)[\s\S]*\.focus\(\{ preventScroll: true \}\)/);
-  assert.match(rating, /if \(state\.mode === "flashcard"\) \{\s*renderProgress\(\);\s*nextQuestion\(\);\s*return;/);
-  assert.match(rating, /if \(state\.mode === "flashcard"\)[\s\S]*?nextQuestion\(\);[\s\S]*?return;[\s\S]*?ui\.next\.hidden = false/);
+  assert.match(rating, /if \(state\.mode === "flashcard" \|\| state\.mode === "review"\) \{\s*renderProgress\(\);\s*nextQuestion\(\);\s*return;/);
+  assert.match(rating, /if \(state\.mode === "flashcard" \|\| state\.mode === "review"\)[\s\S]*?nextQuestion\(\);[\s\S]*?return;[\s\S]*?ui\.next\.hidden = false/);
   assert.match(renderer, /const actions = appendFlashcardRatingActions\(wrapper\);\s*if \(hasAnswered\) actions\.querySelectorAll\("button"\)/);
   assert.match(rating, /ui\.next\.hidden = false/);
   assert.match(app, /document\.body\.classList\.toggle\("round-flashcard", active && state\.mode === "flashcard"\)/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.round-active\.round-flashcard \.specimen-side\s*\{\s*display:\s*none/);
+  assert.match(css, /\.round-active\.round-flashcard \.question-hint\s*\{\s*display:\s*none !important;/);
+  assert.match(renderer, /const answerLabel = getFlashcardAnswerLabel\(\)/);
+  assert.match(renderer, /createElement\("span", "flashcard-label", answerLabel\)/);
   assert.match(css, /\.round-active\.round-flashcard \.question-block\s*\{\s*order:\s*-1/);
   assert.match(css, /\.flashcard-front\[aria-hidden="true"\][\s\S]*?\.flashcard-back\[aria-hidden="true"\]\s*\{\s*visibility:\s*hidden/);
   assert.match(css, /\.flashcard-flip\s*\{[^}]*height:\s*clamp\(300px, 44svh, 480px\)/s);
@@ -262,4 +282,39 @@ test("incorrect answer feedback separates the solution as prominent semantic tex
 test("the color sample is hidden only while a learning round is active", () => {
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.round-active \.color-reading\s*\{\s*display:\s*none\s*!important;\s*\}/);
+});
+
+test("update-icon clicks start a check and only applied service-worker changes reload", () => {
+  assert.match(app, /if \(panel === ui\.updateControl\) \{\s*setTopbarPanelOpen\(panel, true\);\s*handleUpdateAction\(\);/);
+  assert.match(app, /if \(hasActiveServiceWorker && controller\) \{\s*markUpdateReady\(\);\s*reloadAfterAppliedUpdate\(\);/);
+  assert.match(app, /if \(updateReloadScheduled\) return/);
+  assert.match(app, /Date\.now\(\) - previousReload < 30_000/);
+  assert.match(app, /if \(updateCheckInProgress \|\| updateReady\) return/);
+  assert.match(app, /showUpdateFeedback\("currentVersion"\)/);
+  assert.match(app, /showUpdateFeedback\("updateError"\)/);
+});
+
+test("the collection has a prominent app link, clear rank hierarchy, and no practice-again section", () => {
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  assert.match(readme, /<a href="https:\/\/wasserfall-matrix\.github\.io\/Lernstein\/">[\s\S]*assets\/icon\.png[\s\S]*Lernstein öffnen/);
+  assert.match(html, /data-copy="currentRankLabel"/);
+  assert.match(html, /data-copy="rankProgressLabel"/);
+  assert.match(html, /data-copy="ownedStonesLabel"/);
+  assert.doesNotMatch(html, /difficult-list|difficult-list-wrap|data-copy="difficultList"/);
+  assert.doesNotMatch(app, /function renderDifficultList/);
+});
+
+test("sensitivity rows omit page references while page-reference search remains available", () => {
+  const sensitivityTable = html.match(/<table class="sensitivity-table">([\s\S]*?)<\/table>/)?.[1];
+  assert.ok(sensitivityTable);
+  assert.doesNotMatch(sensitivityTable, /data-copy="sensitivityPage"/);
+  assert.match(app, /row\.pageRef \|\| ""/);
+  assert.match(app, /const fixedValues = \[capitalizeName\(row\.stone\[state\.language\]\)\]/);
+});
+
+test("gallery thumbnails remain fully visible in compact, touch-sized carousel pagination", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.collection-gallery-image\s*\{[^}]*object-fit:\s*contain;/s);
+  assert.match(css, /\.home-carousel-pagination\s*\{[^}]*gap:\s*0;/s);
+  assert.match(css, /\.home-carousel-dot\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s);
 });
