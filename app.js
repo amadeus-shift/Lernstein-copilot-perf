@@ -803,6 +803,8 @@ try {
 }
 
 let gemstones = [];
+let collectionSearchIndex = new Map();
+let collectionSearchTimer = null;
 let currentGem = null;
 let hasAnswered = false;
 let answerRevealed = false;
@@ -2776,10 +2778,8 @@ function renderDifficultList() {
   });
 }
 
-function renderCollection(query = "") {
-  const search = normalizeAnswer(query);
-  const results = gemstones.filter((gem) => {
-    if (!search) return true;
+function buildCollectionSearchIndex() {
+  collectionSearchIndex = new Map(gemstones.map((gem) => {
     const haystack = [
       gem.name.de,
       gem.name.en,
@@ -2787,13 +2787,21 @@ function renderCollection(query = "") {
       gem.family.en,
       ...(gem.locations.de || []),
       ...(gem.locations.en || []),
-      gem.properties.color.de,
-      gem.properties.color.en,
+      gem.properties.color?.de,
+      gem.properties.color?.en,
       gem.properties.crystal_system?.de,
       gem.properties.chemical_formula?.de,
       gem.properties.hardness?.de,
     ].filter(Boolean).map(normalizeAnswer).join(" ");
-    return haystack.includes(search);
+    return [gem.id, haystack];
+  }));
+}
+
+function renderCollection(query = "") {
+  const search = normalizeAnswer(query);
+  const results = gemstones.filter((gem) => {
+    if (!search) return true;
+    return collectionSearchIndex.get(gem.id)?.includes(search) ?? false;
   });
   ui.collectionList.replaceChildren();
   const fragment = document.createDocumentFragment();
@@ -3504,7 +3512,12 @@ function wireControls() {
     setTheme();
     persist();
   });
-  ui.collectionSearch.addEventListener("input", () => renderCollection(ui.collectionSearch.value));
+  ui.collectionSearch.addEventListener("input", () => {
+    window.clearTimeout(collectionSearchTimer);
+    collectionSearchTimer = window.setTimeout(() => {
+      renderCollection(ui.collectionSearch.value);
+    }, 120);
+  });
   ui.sensitivitySearch.addEventListener("input", () => renderSensitivityTable(ui.sensitivitySearch.value));
   ui.workshopSensitivitySearch.addEventListener("input", () => renderWorkshopSensitivityTable(ui.workshopSensitivitySearch.value));
   ui.downloadPhotoPackButton.addEventListener("click", requestPhotoPackDownload);
@@ -3602,6 +3615,7 @@ async function start() {
     if (!Array.isArray(data) || data.length === 0) throw new Error("Dataset is empty or malformed");
     gemstones = data.filter((gem) => gem.name?.de && gem.name?.en && gem.properties && gem.source?.de && gem.source?.en);
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
+    buildCollectionSearchIndex();
     ui.appLoadingProgress.hidden = true;
     photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
     updatePhotoPackUI();
