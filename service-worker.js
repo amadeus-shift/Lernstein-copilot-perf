@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "lernstein-v23";
+const CACHE_NAME = "lernstein-v24";
 const PHOTO_CACHE_NAME = "lernstein-photo-pack-v1";
 const BASE_URL = self.registration.scope;
 const CRYSTAL_SYSTEM_IMAGES = [
@@ -251,7 +251,8 @@ self.addEventListener("fetch", (event) => {
           : await fetch(request);
         if (response.ok) await cache.put(request, response.clone());
         return response;
-      } catch {
+      } catch (error) {
+        if (url.pathname.endsWith("/version.json")) throw error;
         const cached = await cache.match(request);
         if (cached) return cached;
       }

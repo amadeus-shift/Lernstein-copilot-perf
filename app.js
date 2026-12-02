@@ -20,6 +20,9 @@ const translations = {
     soundEnabled: "Töne bei Antworten, Menüs und Rundenenden",
     pageTitle: "Finde deinen nächsten Fund.",
     pageDescription: "Wähle dein Lernziel und starte eine Runde in deinem Tempo.",
+    greetingMorning: "Guten Morgen",
+    greetingDay: "Guten Tag",
+    greetingEvening: "Guten Abend",
     modeTitle: "Übungsart",
     homeSpecimenLabel: "Dein nächster Fund",
     gemstoneCarousel: "Edelsteinbilder",
@@ -51,10 +54,10 @@ const translations = {
     typeDescription: "Antworte selbst – ohne vorgegebene Auswahl.",
     flashcard: "Karteikarte",
     flashcardDescription: "Rufe die Antwort aus dem Gedächtnis ab, decke sie auf und bewerte dich.",
-    flashcardRevealPrompt: "Karte antippen, um den Namen aufzudecken",
-    flashcardAnswerSide: "Name des Edelsteins",
+    flashcardRevealPrompt: "Karte antippen, um die Antwort aufzudecken",
+    flashcardAnswerSide: "Antwort",
     choice: "Auswahl",
-    choiceDescription: "Wähle die passende Antwort aus mehreren Möglichkeiten.",
+    choiceDescription: "Erkenne die passende Antwort.",
     matching: "Zuordnen",
     matchingDescription: "Ordne Steine den passenden Namen, Bildern oder Angaben zu.",
     review: "Wiederholen",
@@ -95,7 +98,6 @@ const translations = {
     progressTitle: "Stein um Stein",
     progressEmpty: "Dein Fortschritt bleibt auf diesem Gerät gespeichert.",
     progressDone: "Heute bearbeitet",
-    difficultList: "Noch üben",
     collectionTitle: "Steinbibliothek",
     searchLabel: "Steine durchsuchen",
     searchPlaceholder: "Name, Farbe oder Fundort suchen",
@@ -139,7 +141,6 @@ const translations = {
     missingSource: "Keine Angabe in der Quelle",
     unavailableFormation: "Die Enzyklopädie nennt keine geologische Entstehung für diesen Eintrag.",
     noDue: "Nichts ist gerade fällig. Wir wiederholen einen Stein aus deinem Lernpfad.",
-    noDifficult: "Noch keine schwierigen Steine markiert.",
     offlineChecking: "Offline-Daten werden geprüft …",
     offlineReady: "Offline-Bibliothek bereit",
     offlinePartial: "Offline-Bibliothek unvollständig: {count} Bilder fehlen",
@@ -162,6 +163,9 @@ const translations = {
     ownedCount: "{count} sicher gelernte Steine",
     rankMeter: "Sicher gelernte Steine bis zum nächsten Rang",
     rankLadderLabel: "Alle Rangstufen",
+    currentRankLabel: "Aktueller Rang",
+    rankProgressLabel: "Rangstufen",
+    ownedStonesLabel: "Sicher gelernte Steine",
     rankCurrent: "Aktuell",
     rankReached: "Erreicht",
     rankLocked: "Gesperrt",
@@ -225,7 +229,7 @@ const translations = {
     checkUpdates: "Auf Aktualisierungen prüfen",
     checkingUpdates: "Suche nach Aktualisierungen …",
     updateFound: "Ein Update wurde gefunden und wird geladen.",
-    updateReady: "Aktualisierung bereit. Lade die App neu.",
+    updateReady: "Aktualisierung installiert. Die App startet neu.",
     currentVersion: "Du verwendest die aktuelle Version.",
     updateError: "Aktualisierung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.",
     reloadApp: "App neu laden",
@@ -239,6 +243,11 @@ const translations = {
     importDone: "Sicherung wurde wiederhergestellt.",
     importError: "Sicherung konnte nicht gelesen werden. Deine vorhandenen Daten sind unverändert.",
     noOwnedStones: "Deine sicher gelernten Steine erscheinen hier.",
+    modeUnavailable: "Für dieses Lernziel sind nicht genügend unterschiedliche Antworten verfügbar.",
+    themePreferenceLabel: "Erscheinungsbild",
+    themeAutomatic: "Automatisch · dunkel von 21:00 bis 07:30",
+    themeLight: "Hell",
+    themeDark: "Dunkel",
     moreDetails: "Sammlung & mehr",
     crystalDiagram: "Kristallform aus dem Quellen-Steckbrief",
     crystalImageAlt: "Kristallform von {stone} ({system})",
@@ -299,6 +308,9 @@ const translations = {
     soundEnabled: "Sounds for answers, menus, and round endings",
     pageTitle: "Find your next discovery.",
     pageDescription: "Choose your learning goal and start a round at your own pace.",
+    greetingMorning: "Good morning",
+    greetingDay: "Good afternoon",
+    greetingEvening: "Good evening",
     modeTitle: "Practice format",
     homeSpecimenLabel: "Your next discovery",
     gemstoneCarousel: "Gemstone photos",
@@ -330,10 +342,10 @@ const translations = {
     typeDescription: "Recall the answer yourself without multiple-choice prompts.",
     flashcard: "Flashcard",
     flashcardDescription: "Recall the answer, reveal it, then rate how well you knew it.",
-    flashcardRevealPrompt: "Activate the card to reveal its name",
-    flashcardAnswerSide: "Gemstone name",
+    flashcardRevealPrompt: "Activate the card to reveal the answer",
+    flashcardAnswerSide: "Answer",
     choice: "Choose",
-    choiceDescription: "Choose the best answer from several options.",
+    choiceDescription: "Recognize the matching answer.",
     matching: "Match",
     matchingDescription: "Match stones with their names, pictures, or properties.",
     review: "Review",
@@ -374,7 +386,6 @@ const translations = {
     progressTitle: "Stone by stone",
     progressEmpty: "Your progress stays on this device.",
     progressDone: "Practiced today",
-    difficultList: "Practice again",
     collectionTitle: "Stone library",
     searchLabel: "Search gemstones",
     searchPlaceholder: "Search name, color, or location",
@@ -418,7 +429,6 @@ const translations = {
     missingSource: "Not specified in the source",
     unavailableFormation: "The encyclopedia does not specify a geological formation for this entry.",
     noDue: "Nothing is due right now. Here is a stone from your learning path.",
-    noDifficult: "No difficult stones marked yet.",
     offlineChecking: "Checking offline library …",
     offlineReady: "Offline library ready",
     offlinePartial: "Offline library incomplete: {count} images missing",
@@ -441,6 +451,9 @@ const translations = {
     ownedCount: "{count} confidently learned stones",
     rankMeter: "Confidently learned stones until the next rank",
     rankLadderLabel: "All rank levels",
+    currentRankLabel: "Current rank",
+    rankProgressLabel: "Rank levels",
+    ownedStonesLabel: "Confidently learned stones",
     rankCurrent: "Current",
     rankReached: "Reached",
     rankLocked: "Locked",
@@ -504,7 +517,7 @@ const translations = {
     checkUpdates: "Check for updates",
     checkingUpdates: "Checking for updates …",
     updateFound: "An update was found and is loading.",
-    updateReady: "Update ready. Reload the app.",
+    updateReady: "Update installed. The app is restarting.",
     currentVersion: "You’re using the latest version.",
     updateError: "Update check failed. Check your internet connection and try again.",
     reloadApp: "Reload app",
@@ -518,6 +531,11 @@ const translations = {
     importDone: "Backup restored.",
     importError: "Could not read the backup. Your existing data is unchanged.",
     noOwnedStones: "Stones you have confidently learned will appear here.",
+    modeUnavailable: "This learning goal does not have enough distinct answers for this format.",
+    themePreferenceLabel: "Appearance",
+    themeAutomatic: "Automatic · dark from 21:00 to 07:30",
+    themeLight: "Light",
+    themeDark: "Dark",
     moreDetails: "Collection & more",
     crystalDiagram: "Crystal form from the source profile",
     crystalImageAlt: "Crystal form of {stone} ({system})",
@@ -642,6 +660,8 @@ const ui = {
   installDialogClose: document.querySelector("#install-dialog-close"),
   languageButton: document.querySelector("#language-button"),
   themeButton: document.querySelector("#theme-button"),
+  themePreference: document.querySelector("#theme-preference"),
+  homeGreeting: document.querySelector("#home-greeting"),
   learningTabsShell: document.querySelector(".learning-tabs-shell"),
   learningAreaSelector: document.querySelector("#learning-area-selector"),
   learningAreaSummary: document.querySelector("#learning-area-summary"),
@@ -716,7 +736,6 @@ const ui = {
   progressTrack: document.querySelector(".progress-track"),
   progressFill: document.querySelector("#progress-track-fill"),
   progressCount: document.querySelector("#progress-count"),
-  difficult: document.querySelector("#difficult-list"),
   collectionCount: document.querySelector("#collection-count"),
   moreDetails: document.querySelector(".more-details"),
   collectionSection: document.querySelector("#collection-section"),
@@ -768,8 +787,12 @@ let updateInstalling = false;
 let updateInstallFailed = false;
 let updateProgressTotal = 0;
 let updateFeedbackKey = "";
-let appVersion = "1.3.9";
+let appVersion = "1.4.0";
 let hasActiveServiceWorker = false;
+let collectionSearchIndex = [];
+let greetingTimer = null;
+let appearanceTimer = null;
+let updateReloadScheduled = false;
 let feedbackAudioContext = null;
 let lastPointerType = "keyboard";
 const FEEDBACK_SOUND_CUES = {
@@ -789,7 +812,7 @@ try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   if (saved) {
     state = StateStore.normalizeState(saved);
-    if (saved.schemaVersion !== StateStore.VERSION) {
+    if (JSON.stringify(saved) !== JSON.stringify(state)) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {
@@ -800,6 +823,11 @@ try {
 } catch {
   storageAvailable = false;
   state = StateStore.freshState();
+}
+
+function getFlashcardAnswerLabel() {
+  if (state.category === "names") return translationsFor("flashcardAnswerSide");
+  return getPropertyLabel(state.category === "hardness" ? "hardness" : state.property);
 }
 
 let gemstones = [];
@@ -935,13 +963,14 @@ function applyLanguage() {
   ui.installButton.setAttribute("aria-label", translationsFor("install"));
   ui.installPanelTrigger.setAttribute("aria-label", translationsFor("install"));
   ui.soundToggle.checked = state.soundEnabled;
+  ui.themePreference.value = state.theme;
   refreshOfflineStatusCopy();
   ui.installDialogCopy.textContent = /Firefox\//i.test(navigator.userAgent)
     ? translationsFor("installFirefoxHint")
     : translationsFor("installOtherHint");
   ui.themeButton.setAttribute(
     "aria-label",
-    state.theme === "dark"
+    getEffectiveTheme() === "dark"
       ? (state.language === "de" ? "Hellmodus aktivieren" : "Switch to light mode")
       : (state.language === "de" ? "Dunkelmodus aktivieren" : "Switch to dark mode"),
   );
@@ -971,10 +1000,55 @@ function applyLanguage() {
 }
 
 function setTheme() {
-  document.documentElement.dataset.theme = state.theme;
+  const theme = getEffectiveTheme();
+  document.documentElement.dataset.theme = theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor.content = state.theme === "dark" ? "#241b16" : "#f5efe5";
+  themeColor.content = theme === "dark" ? "#241b16" : "#f5efe5";
   applyLanguage();
+  scheduleAppearanceChange();
+}
+
+function getEffectiveTheme(date = new Date()) {
+  return state.theme === "auto"
+    ? StateStore.isAutomaticDarkTime(date) ? "dark" : "light"
+    : state.theme;
+}
+
+function scheduleAppearanceChange() {
+  clearTimeout(appearanceTimer);
+  if (state.theme !== "auto") return;
+  const now = new Date();
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const next = new Date(now);
+  if (minutes < 7 * 60 + 30) {
+    next.setHours(7, 30, 0, 0);
+  } else if (minutes < 21 * 60) {
+    next.setHours(21, 0, 0, 0);
+  } else {
+    next.setDate(next.getDate() + 1);
+    next.setHours(7, 30, 0, 0);
+  }
+  appearanceTimer = setTimeout(setTheme, Math.max(1000, next.getTime() - now.getTime() + 100));
+}
+
+function updateGreeting() {
+  clearTimeout(greetingTimer);
+  if (roundActive || ui.homeConfig.hidden) return;
+  const now = new Date();
+  const period = StateStore.greetingPeriod(now);
+  ui.homeGreeting.textContent = translationsFor(`greeting${period[0].toUpperCase()}${period.slice(1)}`);
+  ui.homeGreeting.hidden = false;
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const next = new Date(now);
+  if (minutes < 11 * 60) {
+    next.setHours(11, 0, 0, 0);
+  } else if (minutes < 18 * 60) {
+    next.setHours(18, 0, 0, 0);
+  } else {
+    next.setDate(next.getDate() + 1);
+    next.setHours(0, 0, 0, 0);
+  }
+  greetingTimer = setTimeout(updateGreeting, Math.max(1000, next.getTime() - now.getTime() + 100));
 }
 
 function normalizeAnswer(value) {
@@ -1063,6 +1137,56 @@ function goalCandidates(category = state.category, property = state.property) {
   return candidatesFor(category, property).filter((gem) => baseIds.has(gem.id));
 }
 
+function candidatesForLearningCategory(category) {
+  return category === "names" || category === "hardness"
+    ? goalCandidates(category)
+    : goalCandidates("properties", category);
+}
+
+function answerKey(value, category = state.category) {
+  if (value === null || value === undefined) return "";
+  const text = Array.isArray(value) ? value.join(", ") : String(value);
+  return normalizeAnswer(category === "hardness" ? normalizeHardnessDisplay(text) : text);
+}
+
+function distinctMatchingCandidates(candidates, category = state.category, variant = state.matchingVariant, count = 4) {
+  const selected = [];
+  const names = new Set();
+  const answers = new Set();
+  for (const gem of candidates) {
+    const name = normalizeAnswer(gem.name?.[state.language]);
+    if (!name || names.has(name)) continue;
+    let answer;
+    if (category === "names" && variant === "language") {
+      answer = answerKey(gem.name[state.language === "de" ? "en" : "de"], "names");
+    } else if (category === "names") {
+      if (!gem.image) continue;
+      answer = gem.image;
+    } else {
+      answer = answerKey(getExpectedValue(gem, category), category);
+    }
+    if (!answer || answers.has(answer)) continue;
+    names.add(name);
+    answers.add(answer);
+    selected.push(gem);
+    if (selected.length === count) break;
+  }
+  return selected;
+}
+
+function isModeAvailable(mode, category = state.category, variant = state.matchingVariant) {
+  if (mode === "timed") return category === "names" && goalCandidates("names").length > 0;
+  const candidates = goalCandidates(category);
+  if (!candidates.length) return false;
+  if (mode === "choice") {
+    return new Set(candidates.map((gem) => answerKey(getExpectedValue(gem, category), category)).filter(Boolean)).size >= 2;
+  }
+  if (mode === "matching") {
+    return distinctMatchingCandidates(candidates, category, variant).length >= 4;
+  }
+  return ["type", "flashcard", "review"].includes(mode);
+}
+
 function updateGoalControls() {
   ui.goalScope.value = state.goal.scope;
   ui.goalGroup.replaceChildren();
@@ -1085,9 +1209,10 @@ function updateGoalControls() {
     : pool.length
       ? translate("goalSummary", { count: pool.length })
       : translationsFor("goalEmptyGroup");
-  ui.startRoundButton.disabled = !pool.length || (state.mode === "matching" && pool.length < 4);
+  ui.startRoundButton.disabled = !pool.length || !isModeAvailable(state.mode);
   ui.startRoundButton.hidden = state.mode === "timed";
   renderHomeSpecimen();
+  renderHeadings();
 }
 
 function availableImagesFor(gem) {
@@ -1196,10 +1321,7 @@ function renderSensitivityTable(query = "") {
   for (const row of visible) {
     const tr = document.createElement("tr");
     const labels = ["acid", "lye", "heat", "ultrasound", "impact"];
-    const fixedValues = [
-      capitalizeName(row.stone[state.language]),
-      row.pageRef || translationsFor("sensitivityReview"),
-    ];
+    const fixedValues = [capitalizeName(row.stone[state.language])];
     fixedValues.forEach((value, index) => {
       const cell = document.createElement(index === 0 ? "th" : "td");
       if (index === 0) cell.scope = "row";
@@ -1335,7 +1457,10 @@ function updateHomeSpecimenImageState() {
 }
 
 function updateModeDescription(mode = state.mode) {
-  ui.modeDescription.textContent = translationsFor(`${mode}Description`);
+  const description = translationsFor(`${mode}Description`);
+  ui.modeDescription.textContent = isModeAvailable(mode)
+    ? description
+    : `${description} ${translationsFor("modeUnavailable")}`;
 }
 
 function shuffled(values) {
@@ -1555,7 +1680,6 @@ function buildLearningTabs() {
     const glyph = document.createElement("span");
     glyph.className = "tab-glyph";
     glyph.setAttribute("aria-hidden", "true");
-    glyph.textContent = learningIcon(category);
     const label = document.createElement("span");
     label.className = "learning-tab-label";
     label.textContent = translationsFor(labelKey);
@@ -1572,18 +1696,13 @@ function buildLearningTabs() {
 }
 
 function learningIcon(category) {
-  return category === "names" ? "Aa"
-    : category === "hardness" ? "7"
-    : category === "chemical_formula" ? "⚗"
-    : category === "locations" ? "⌖"
-    : category === "formation" ? "◒"
-    : "•";
+  return category;
 }
 
 function renderHeadings() {
   const activeCategory = state.category === "properties" ? state.property : state.category;
   const activeOption = learningOptions.find(([category]) => category === activeCategory) || learningOptions[0];
-  ui.learningAreaSummaryIcon.textContent = learningIcon(activeOption[0]);
+  ui.learningAreaSummaryIcon.dataset.category = learningIcon(activeOption[0]);
   ui.learningAreaSummaryLabel.textContent = translationsFor(activeOption[1]);
   ui.learningAreaSummary.setAttribute("aria-label", translate("learningAreaPickerLabel", {
     area: translationsFor(activeOption[1]),
@@ -1593,12 +1712,13 @@ function renderHeadings() {
     tab.classList.toggle("is-active", active);
     if (active) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
-    tab.disabled = state.mode === "timed";
+    tab.disabled = state.mode === "timed" || !candidatesForLearningCategory(tab.dataset.category).length;
   });
   ui.modes.forEach((mode) => {
     const active = mode.dataset.mode === state.mode;
     mode.classList.toggle("is-active", active);
     mode.setAttribute("aria-pressed", String(active));
+    mode.disabled = roundActive || !isModeAvailable(mode.dataset.mode);
   });
   updateModeDescription();
   ui.sequence.hidden = state.mode === "timed";
@@ -1616,6 +1736,7 @@ function renderHeadings() {
     const active = button.dataset.matchingVariant === state.matchingVariant;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
+    button.disabled = !isModeAvailable("matching", state.category, button.dataset.matchingVariant);
   });
   if (state.category === "names") {
     ui.pageTitle.textContent = translationsFor("names");
@@ -1639,6 +1760,7 @@ function renderHeadings() {
       ? (state.language === "de" ? "Gib den Mohs-Wert so an, wie er in der Quelle steht." : "Enter the Mohs value as it appears in the source.")
       : (state.language === "de" ? "Jede Antwort führt zurück zum belegten Steckbrief." : "Every answer is tied back to its sourced profile.");
   if (state.mode === "review" && reviewFallback) ui.hint.textContent = translationsFor("noDue");
+  ui.hint.hidden = state.mode === "flashcard";
 }
 
 function renderSpecimen() {
@@ -2031,6 +2153,7 @@ function appendFlashcardRatingActions(wrapper) {
 
 function renderFlashcard() {
   const isFlipCard = state.mode === "flashcard";
+  const answerLabel = getFlashcardAnswerLabel();
   const wrapper = createElement("div", `flashcard-wrap${isFlipCard ? " is-flip-card" : ""}`);
   const card = createElement("button", `flashcard${isFlipCard ? " flashcard-flip" : ""}`);
   card.type = "button";
@@ -2041,7 +2164,7 @@ function renderFlashcard() {
     card.setAttribute(
       "aria-label",
       answerRevealed
-        ? `${translationsFor("flashcardAnswerSide")}: ${displayValue(expectedForCurrent())}`
+        ? `${answerLabel}: ${displayValue(expectedForCurrent())}`
         : translationsFor("flashcardRevealPrompt"),
     );
     const front = createElement("span", "flashcard-face flashcard-front");
@@ -2058,7 +2181,7 @@ function renderFlashcard() {
     const back = createElement("span", "flashcard-face flashcard-back");
     back.setAttribute("aria-hidden", String(!answerRevealed));
     back.append(
-      createElement("span", "flashcard-label", translationsFor("flashcardAnswerSide")),
+      createElement("span", "flashcard-label", answerLabel),
       createElement("strong", "flashcard-value", displayValue(expectedForCurrent())),
     );
     card.append(front, back);
@@ -2069,7 +2192,7 @@ function renderFlashcard() {
       answerRevealed = true;
       card.classList.add("is-revealed");
       card.setAttribute("aria-expanded", "true");
-      card.setAttribute("aria-label", `${translationsFor("flashcardAnswerSide")}: ${displayValue(expectedForCurrent())}`);
+      card.setAttribute("aria-label", `${answerLabel}: ${displayValue(expectedForCurrent())}`);
       card.disabled = true;
       front.setAttribute("aria-hidden", "true");
       back.setAttribute("aria-hidden", "false");
@@ -2092,7 +2215,7 @@ function renderFlashcard() {
   const label = createElement("span", "flashcard-label", answerRevealed ? translationsFor("knewIt") : translationsFor("reveal"));
   if (answerRevealed) {
     const value = createElement("strong", "flashcard-value", displayValue(expectedForCurrent()));
-    card.append(value);
+    card.append(createElement("span", "flashcard-label", answerLabel), value);
   } else {
     card.append(label);
   }
@@ -2117,7 +2240,7 @@ function rateFlashcard(correct) {
   recordResult(currentGem, correct);
   playFeedbackSound(correct ? "correct" : "incorrect");
   vibrateForOutcome(correct ? "correct" : "incorrect");
-  if (state.mode === "flashcard") {
+  if (state.mode === "flashcard" || state.mode === "review") {
     renderProgress();
     nextQuestion();
     return;
@@ -2174,7 +2297,7 @@ function renderMatching() {
       button.textContent = capitalizeName(displayValue(pair.value));
     } else {
       const image = createElement("img", "match-image");
-      image.src = new URL(`./${selectGemImage(pair.gem) || pair.gem.image}`, document.baseURI).href;
+      image.src = new URL(`./${pair.gem.image}`, document.baseURI).href;
       image.alt = `${translationsFor("displayPair")} ${index + 1}`;
       image.loading = "lazy";
       button.append(image);
@@ -2189,19 +2312,21 @@ function renderMatching() {
 
 function createMatchData() {
   const eligible = goalCandidates();
-  if (eligible.length < 4) {
+  if (distinctMatchingCandidates(eligible).length < 4) {
     matchData = null;
     return;
   }
-  let pool;
+  let candidates;
   if (roundActive && state.goal.scope === "favorites") {
-    pool = roundQueue.slice(roundAnswered * 4, roundAnswered * 4 + 4);
-    if (pool.length < 4) {
-      const alreadySelected = new Set(pool.map((gem) => gem.id));
-      pool.push(...shuffled(eligible.filter((gem) => !alreadySelected.has(gem.id))).slice(0, 4 - pool.length));
-    }
+    candidates = roundQueue.slice(roundAnswered * 4);
   } else {
-    pool = shuffled(eligible).slice(0, 4);
+    candidates = shuffled(eligible);
+  }
+  let pool = distinctMatchingCandidates(candidates);
+  if (pool.length < 4) pool = distinctMatchingCandidates(shuffled(eligible));
+  if (pool.length < 4) {
+    matchData = null;
+    return;
   }
   matchData = {
     pairs: pool.map((gem) => ({
@@ -2433,10 +2558,8 @@ function showRoundSetup() {
   document.querySelector(".question-block").hidden = true;
   ui.answerArea.hidden = true;
   ui.feedback.hidden = true;
-  ui.modes.forEach((button) => {
-    button.disabled = false;
-  });
   updateGoalControls();
+  updateGreeting();
 }
 
 function leaveRound() {
@@ -2454,7 +2577,7 @@ function startRound() {
     if (due.length) candidates = due;
     else reviewFallback = true;
   }
-  if (!candidates.length || (state.mode === "matching" && candidates.length < 4)) {
+  if (!candidates.length || !isModeAvailable(state.mode)) {
     updateGoalControls();
     return;
   }
@@ -2741,60 +2864,59 @@ function renderProgress() {
     ? `${translationsFor("progressDone")}: ${count} / 10`
     : translationsFor("progressEmpty");
   renderDueAndStreak();
-  renderDifficultList();
   renderCollectorProgress();
 }
 
-function renderDifficultList() {
-  ui.difficult.replaceChildren();
-  const marked = new Set(state.markedStones);
-  const lapseByGem = new Map();
-  for (const [key, entry] of Object.entries(state.progress)) {
-    if (entry.lapses > 0) {
-      const id = key.slice(0, key.lastIndexOf(":"));
-      lapseByGem.set(id, (lapseByGem.get(id) || 0) + entry.lapses);
-    }
-  }
-  const ids = new Set([...marked, ...lapseByGem.keys()]);
-  const choices = [...ids]
-    .map((id) => gemstones.find((gem) => gem.id === id))
-    .filter(Boolean)
-    .sort((a, b) => (lapseByGem.get(b.id) || 0) - (lapseByGem.get(a.id) || 0))
-    .slice(0, 4);
-  if (!choices.length) {
-    ui.difficult.append(createElement("span", "collection-status", translationsFor("noDifficult")));
-    return;
-  }
-  choices.forEach((gem) => {
-    const button = createElement("button", "difficult-chip", capitalizeName(gem.name[state.language]));
-    button.type = "button";
-    button.addEventListener("click", () => {
-      currentGem = gem;
-      renderQuestion();
-    });
-    ui.difficult.append(button);
+function buildCollectionDetails(gem, detailsPanel) {
+  const fieldRows = [
+    gem.properties.chemical_formula?.[state.language],
+    gem.properties.color?.[state.language],
+    gem.properties.luster?.[state.language],
+    gem.properties.cleavage?.[state.language],
+    gem.properties.density?.[state.language],
+    gem.properties.refractive_index?.[state.language],
+    gem.properties.crystal_system?.[state.language],
+    (gem.locations?.[state.language] || []).join(", "),
+    gem.properties.formation?.[state.language],
+  ];
+  const detailGrid = createElement("dl", "collection-detail-grid");
+  const detailLabels = [
+    "propertyFormula", "propertyColor", "propertyLuster", "propertyCleavage", "propertyDensity",
+    "propertyRefractiveIndex", "propertyCrystalSystem", "locations", "formation",
+  ];
+  detailLabels.forEach((key, index) => {
+    if (!fieldRows[index]) return;
+    const wrapper = createElement("div", "");
+    const translatedLabel = key === "locations"
+      ? translationsFor("propertyLocations")
+      : key === "formation"
+        ? translationsFor("propertyFormation")
+        : translationsFor(key);
+    wrapper.append(
+      createElement("dt", "", translatedLabel || key),
+      createElement("dd", "", displayValue(fieldRows[index])),
+    );
+    detailGrid.append(wrapper);
   });
+  const gallery = createElement("div", "collection-gallery");
+  const imagePaths = [...new Set([gem.image, ...(gem.gallery || [])
+    .filter((item) => item.available && item.path)
+    .map((item) => item.path)])];
+  imagePaths.forEach((path) => {
+    const galleryImage = createElement("img", "collection-gallery-image");
+    galleryImage.src = `./${path}`;
+    galleryImage.alt = `${capitalizeName(gem.name[state.language])} – ${translationsFor("gemAlt")}`;
+    galleryImage.loading = "lazy";
+    const imageFrame = createElement("span", "collection-gallery-item");
+    imageFrame.append(galleryImage);
+    trackImageLoading(galleryImage, imageFrame);
+    gallery.append(imageFrame);
+  });
+  detailsPanel.append(detailGrid, gallery);
 }
 
 function renderCollection(query = "") {
-  const search = normalizeAnswer(query);
-  const results = gemstones.filter((gem) => {
-    if (!search) return true;
-    const haystack = [
-      gem.name.de,
-      gem.name.en,
-      gem.family.de,
-      gem.family.en,
-      ...(gem.locations.de || []),
-      ...(gem.locations.en || []),
-      gem.properties.color.de,
-      gem.properties.color.en,
-      gem.properties.crystal_system?.de,
-      gem.properties.chemical_formula?.de,
-      gem.properties.hardness?.de,
-    ].filter(Boolean).map(normalizeAnswer).join(" ");
-    return haystack.includes(search);
-  });
+  const results = StateStore.searchGemstones(gemstones, collectionSearchIndex, query);
   ui.collectionList.replaceChildren();
   const fragment = document.createDocumentFragment();
   const owned = new Set(state.gamification.ownedStones);
@@ -2809,8 +2931,13 @@ function renderCollection(query = "") {
     const name = createElement("button", "", capitalizeName(gem.name[state.language]));
     name.type = "button";
     name.setAttribute("aria-expanded", "false");
+    let detailsBuilt = false;
     name.addEventListener("click", () => {
       const expanded = row.classList.toggle("is-expanded");
+      if (expanded && !detailsBuilt) {
+        buildCollectionDetails(gem, detailsPanel);
+        detailsBuilt = true;
+      }
       name.setAttribute("aria-expanded", String(expanded));
       detailsPanel.hidden = !expanded;
     });
@@ -2845,53 +2972,16 @@ function renderCollection(query = "") {
       updateGoalControls();
       renderCollection(ui.collectionSearch.value);
     });
-    const source = createElement("a", "source-link", "↗");
+    const source = createElement("a", "source-link");
+    const sourceIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    sourceIcon.setAttribute("viewBox", "0 0 24 24");
+    sourceIcon.setAttribute("aria-hidden", "true");
+    sourceIcon.innerHTML = '<path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>';
+    source.append(sourceIcon);
     source.href = gem.source[state.language];
     source.target = "_blank";
     source.rel = "noreferrer";
     source.setAttribute("aria-label", `${translationsFor("source")}: ${capitalizeName(gem.name[state.language])}`);
-    const fieldRows = [
-      gem.properties.chemical_formula?.[state.language],
-      gem.properties.color?.[state.language],
-      gem.properties.luster?.[state.language],
-      gem.properties.cleavage?.[state.language],
-      gem.properties.density?.[state.language],
-      gem.properties.refractive_index?.[state.language],
-      gem.properties.crystal_system?.[state.language],
-      (gem.locations?.[state.language] || []).join(", "),
-      gem.properties.formation?.[state.language],
-    ];
-    const detailGrid = createElement("dl", "collection-detail-grid");
-    const detailLabels = [
-      "propertyFormula", "propertyColor", "propertyLuster", "propertyCleavage", "propertyDensity",
-      "propertyRefractiveIndex", "propertyCrystalSystem", "locations", "formation",
-    ];
-    detailLabels.forEach((key, index) => {
-      if (!fieldRows[index]) return;
-      const wrapper = createElement("div", "");
-      const translatedLabel = key === "locations"
-        ? translationsFor("propertyLocations")
-        : key === "formation"
-          ? translationsFor("propertyFormation")
-          : translationsFor(key);
-      const term = createElement("dt", "", translatedLabel || key);
-      const value = createElement("dd", "", displayValue(fieldRows[index]));
-      wrapper.append(term, value);
-      detailGrid.append(wrapper);
-    });
-    const gallery = createElement("div", "collection-gallery");
-    const imagePaths = [...new Set([gem.image, ...(gem.gallery || []).filter((item) => item.available && item.path).map((item) => item.path)])];
-    imagePaths.forEach((path) => {
-      const galleryImage = createElement("img", "collection-gallery-image");
-      galleryImage.src = `./${path}`;
-      galleryImage.alt = `${capitalizeName(gem.name[state.language])} – ${translationsFor("gemAlt")}`;
-      galleryImage.loading = "lazy";
-      const imageFrame = createElement("span", "collection-gallery-item");
-      imageFrame.append(galleryImage);
-      trackImageLoading(galleryImage, imageFrame);
-      gallery.append(imageFrame);
-    });
-    detailsPanel.append(detailGrid, gallery);
     row.append(image, name, info, ownership, favorite, source, detailsPanel);
     trackImageLoading(image, row);
     fragment.append(row);
@@ -2921,8 +3011,10 @@ function switchCategory(category) {
   renderQuestion();
 }
 
-function switchMode(mode) {
+function switchMode(mode, { forceTimedNames = false } = {}) {
   if (roundActive) return;
+  if (mode === "timed" && forceTimedNames) state.category = "names";
+  if (!isModeAvailable(mode) && !forceTimedNames) return;
   state.mode = mode;
   if (mode === "timed") state.category = "names";
   chooseGem();
@@ -3021,7 +3113,10 @@ async function registerOfflineWorker() {
   hasActiveServiceWorker = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     const controller = navigator.serviceWorker.controller;
-    if (hasActiveServiceWorker && controller) markUpdateReady();
+    if (hasActiveServiceWorker && controller) {
+      markUpdateReady();
+      reloadAfterAppliedUpdate();
+    }
     hasActiveServiceWorker = Boolean(controller);
     offlineWorker = controller || offlineWorker;
   });
@@ -3235,6 +3330,28 @@ function markUpdateReady() {
   showUpdateFeedback("updateReady");
 }
 
+function reloadAfterAppliedUpdate() {
+  if (updateReloadScheduled) return;
+  const reloadKey = "lernstein-update-reload-at";
+  try {
+    const previousReload = Number(sessionStorage.getItem(reloadKey));
+    if (Number.isFinite(previousReload) && Date.now() - previousReload < 30_000) return;
+    sessionStorage.setItem(reloadKey, String(Date.now()));
+  } catch {
+    // The per-document guard still prevents duplicate reloads when storage is unavailable.
+  }
+  updateReloadScheduled = true;
+  window.location.reload();
+}
+
+function handleUpdateAction() {
+  if (updateReady) {
+    window.location.reload();
+    return;
+  }
+  if (!updateCheckInProgress) void checkForUpdates();
+}
+
 function watchInstallingWorker(registration) {
   const worker = registration.installing;
   if (!worker) return;
@@ -3250,6 +3367,7 @@ function watchInstallingWorker(registration) {
 }
 
 async function checkForUpdates() {
+  if (updateCheckInProgress || updateReady) return;
   updateCheckInProgress = true;
   updateInstalling = false;
   updateInstallFailed = false;
@@ -3323,7 +3441,7 @@ function wireControls() {
       event.preventDefault();
       if (window.location.hash !== link.hash) window.history.pushState(null, "", link.hash);
     }
-    if (link.dataset.mode) switchMode(link.dataset.mode);
+    if (link.dataset.mode) switchMode(link.dataset.mode, { forceTimedNames: startsTimedQuiz });
     if (startsTimedQuiz) startRound();
     syncTopbarCurrentLink(link.hash);
     const isMobile = window.matchMedia("(max-width: 1016px)").matches;
@@ -3374,6 +3492,11 @@ function wireControls() {
       if (!panel.matches(":hover")) setTopbarPanelOpen(panel, false);
     });
     trigger?.addEventListener("click", () => {
+      if (panel === ui.updateControl) {
+        setTopbarPanelOpen(panel, true);
+        handleUpdateAction();
+        return;
+      }
       const isOpen = panel.classList.contains("is-open");
       const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       setTopbarPanelOpen(panel, lastPointerType === "touch" || !canHover ? !isOpen : true);
@@ -3498,9 +3621,15 @@ function wireControls() {
     renderSensitivityTable(ui.sensitivitySearch.value);
     renderWorkshopSensitivityTable(ui.workshopSensitivitySearch.value);
     renderProgress();
+    updateGreeting();
   });
   ui.themeButton.addEventListener("click", () => {
-    state.theme = state.theme === "light" ? "dark" : "light";
+    state.theme = getEffectiveTheme() === "light" ? "dark" : "light";
+    setTheme();
+    persist();
+  });
+  ui.themePreference.addEventListener("change", () => {
+    state.theme = ui.themePreference.value;
     setTheme();
     persist();
   });
@@ -3534,13 +3663,7 @@ function wireControls() {
     ui.importFile.value = "";
   });
   ui.resetButton.addEventListener("click", resetData);
-  ui.checkUpdatesButton.addEventListener("click", () => {
-    if (updateReady) {
-      window.location.reload();
-      return;
-    }
-    checkForUpdates();
-  });
+  ui.checkUpdatesButton.addEventListener("click", handleUpdateAction);
   ui.offlineRetryButton.addEventListener("click", () => {
     if (!offlineWorker) {
       setOfflineStatus("error");
@@ -3551,6 +3674,11 @@ function wireControls() {
   });
   window.addEventListener("offline", () => setOfflineStatus("offline"));
   window.addEventListener("online", () => setOfflineStatus("online"));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    setTheme();
+    updateGreeting();
+  });
   updateViewportInsets();
   window.addEventListener("resize", updateViewportInsets);
   window.visualViewport?.addEventListener("resize", updateViewportInsets);
@@ -3602,12 +3730,13 @@ async function start() {
     if (!Array.isArray(data) || data.length === 0) throw new Error("Dataset is empty or malformed");
     gemstones = data.filter((gem) => gem.name?.de && gem.name?.en && gem.properties && gem.source?.de && gem.source?.en);
     if (gemstones.length !== data.length) throw new Error("Dataset contains invalid gemstone records");
+    collectionSearchIndex = StateStore.buildGemSearchIndex(gemstones);
     ui.appLoadingProgress.hidden = true;
     photoPackTotal = gemstones.reduce((total, gem) => total + (gem.gallery || []).filter((image) => image.available && image.path).length, 0);
     updatePhotoPackUI();
     ui.collectionCount.textContent = String(gemstones.length);
     const startsTimedQuiz = window.location.hash === "#quiz-section";
-    if (startsTimedQuiz) switchMode("timed");
+    if (startsTimedQuiz) switchMode("timed", { forceTimedNames: true });
     updateGoalControls();
     showRoundSetup();
     if (startsTimedQuiz) startRound();

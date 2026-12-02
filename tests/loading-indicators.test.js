@@ -50,6 +50,7 @@ test("async content paths show and clear their loading bars", () => {
 test("update and offline-cache bars use reported work counts without changing cache fallback behavior", () => {
   assert.match(app, /function setUpdateProgress\(completed, total\)/);
   assert.match(app, /ui\.updateProgress\.removeAttribute\("value"\)/);
+  assert.match(serviceWorker, /if \(url\.pathname\.endsWith\("\/version\.json"\)\) throw error/);
   assert.match(app, /type === "APP_UPDATE_PROGRESS"/);
   assert.match(serviceWorker, /type: "APP_UPDATE_PROGRESS"[\s\S]*?completed: CORE_FILES\.length \+ completedImages[\s\S]*?total: CORE_FILES\.length \+ totalImages/);
   assert.match(serviceWorker, /type: "OFFLINE_CACHE_PROGRESS"[\s\S]*?completedImages/);
